@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+import Llamada from '../components/Llamada.astro';
+import { soluciones } from '../data/soluciones';
+
+const casos = [
+  {
+    id: 'cae',
+    tipo: 'Proyecto de CAYSAM, en piloto',
+    titulo: 'Software de CAE',
+    reto: 'Un expediente TRA020 de unos 100 vehículos se lleva cerca de 40 horas de técnico entre hojas de cálculo, plantillas y facturas.',
+    hecho: 'Una plataforma que lleva el expediente del alta al paquete para la verificadora: flota y datos diarios por API, consulta a la DGT, lectura de documentos con IA, cálculo trazado y el FOR1 oficial relleno.',
+    cifra: '1.492,7',
+    cifraTexto: 'MWh al año en el expediente de demostración, con datos ficticios',
+    puntos: 92,
+    marcados: [14, 37, 52, 79],
+    enlace: { href: '/software-cae/', texto: 'Ver el software de CAE' },
+  },
+  {
+    id: 'tasacion',
+    tipo: 'Experiencia del equipo',
+    titulo: 'Automatizaciones en una sociedad de tasación',
+    reto: 'Visitas, documentación y altas de encargos que se gestionaban a mano, una por una.',
+    hecho: 'Automatizaciones que reciben el encargo, piden la documentación que falta, agendan la visita y dan de alta el expediente. Las personas se ocupan de las excepciones.',
+    cifra: '9.878',
+    cifraTexto: 'gestiones resueltas solas en septiembre de 2026',
+    puntos: 99,
+    marcados: [],
+  },
+  {
+    id: 'streaming',
+    tipo: 'Experiencia del equipo',
+    titulo: 'Una aplicación de televisión a gran escala',
+    reto: 'Una aplicación de vídeo que usan millones de personas en el móvil, la web y el televisor, y que no puede fallar.',
+    hecho: 'Desarrollo dentro del equipo de producto, con especial cuidado en el rendimiento y la accesibilidad. De ahí viene nuestra forma de escribir código que aguante.',
+    cifra: '9 años',
+    cifraTexto: 'desarrollando software para millones de usuarios',
+    puntos: 0,
+    marcados: [],
+  },
+];
+---
+
+<Base
+  titulo="Proyectos"
+  descripcion="Lo que hemos construido, de dónde viene la experiencia del equipo y lo que se puede llegar a hacer con software a medida."
+>
+  <section class="cabeza-pro tema-crema">
+    <div class="contenedor">
+      <h1 class="t-h1">Proyectos hechos y proyectos posibles.</h1>
+      <p class="t-entrada">
+        El software de CAE es el primer proyecto de CAYSAM. Los otros dos vienen de la experiencia de cada uno: de ahí
+        sacamos cómo trabajamos.
+      </p>
+    </div>
+  </section>
+
+  {
+    casos.map((c, i) => (
+      <section class={`caso seccion ${i % 2 === 0 ? 'tema-noche' : 'tema-piedra'}`} id={c.id} aria-labelledby={`caso-${c.id}`}>
+        <div class="contenedor caso__rejilla">
+          <header class="caso__cabeza">
+            <p class="t-dato t-2">{c.tipo}</p>
+            <h2 class="t-h2" id={`caso-${c.id}`}>
+              {c.titulo}
+            </h2>
+          </header>
+          <dl class="caso__texto">
+            <div>
+              <dt class="t-dato t-2">El problema</dt>
+              <dd class="t-entrada">{c.reto}</dd>
+            </div>
+            <div>
+              <dt class="t-dato t-2">Qué se hizo</dt>
+              <dd class="t-texto">{c.hecho}</dd>
+            </div>
+          </dl>
+          <div class="caso__cifra">
+            {c.puntos > 0 && (
+              <div class="caso__puntos" aria-hidden="true">
+                {Array.from({ length: c.puntos }, (_, k) => (
+                  <i class={c.marcados.includes(k + 1) ? 'hueco' : ''} />
+                ))}
+              </div>
+            )}
+            <p class="t-cifra">{c.cifra}</p>
+            <p class="t-peq t-2">{c.cifraTexto}</p>
+            {c.enlace && (
+              <a class="boton boton--principal" href={c.enlace.href}>
+                {c.enlace.texto}
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Lo que se puede llegar a hacer.</h2>
+        <p class="t-texto">
+          Seis ideas que salen una y otra vez cuando hablamos con empresas. <a class="enlace" href="/soluciones/">Ver las soluciones</a>
+        </p>
+      </div>
+      <ul class="posibles">
+        {
+          soluciones.map((s) => (
+            <li class="posible">
+              <h3 class="t-h3">{s.titulo}</h3>
+              <p class="t-texto">{s.ejemplo}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="El siguiente proyecto puede ser el tuyo."
+    texto="Empezamos con una llamada de 30 minutos para entender qué se hace a mano y si merece la pena construir algo."
+  />
+</Base>
+
+<style>
+  .cabeza-pro {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: clamp(56px, 7vw, 104px);
+  }
+  .cabeza-pro .contenedor {
+    display: grid;
+    gap: 24px;
+  }
+  .cabeza-pro .t-h1 {
+    max-width: 12em;
+  }
+
+  .caso__rejilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 40px;
+  }
+  .caso__cabeza {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 12px;
+  }
+  .caso__cabeza .t-h2 {
+    max-width: 14em;
+  }
+  .caso__texto {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+  .caso__texto > div {
+    display: grid;
+    gap: 10px;
+    border-top: 1px solid var(--linea);
+    padding-top: 16px;
+  }
+  .caso__texto .t-entrada {
+    color: var(--texto);
+  }
+  .caso__cifra {
+    grid-column: 8 / -1;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    justify-items: start;
+  }
+  .caso__cifra .t-cifra {
+    font-size: clamp(3rem, 1.4rem + 6vw, 7.5rem);
+  }
+  .caso__puntos {
+    display: grid;
+    grid-template-columns: repeat(23, 1fr);
+    gap: 5px;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  .caso__puntos i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .caso__puntos i.hueco {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  #tasacion .caso__puntos {
+    grid-template-columns: repeat(33, 1fr);
+  }
+  @media (max-width: 900px) {
+    .caso__texto,
+    .caso__cifra {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .posibles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px clamp(16px, 2vw, 32px);
+  }
+  .posible {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  @media (max-width: 900px) {
+    .posibles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .posibles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

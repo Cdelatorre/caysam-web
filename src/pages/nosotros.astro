@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import RetratoPuntos from '../components/RetratoPuntos.astro';
+import Llamada from '../components/Llamada.astro';
+import { equipo } from '../data/equipo';
+
+const union = [
+  { t: 'EPSA', d: 'Clientes, expedientes y experiencia en ahorro energético.' },
+  { t: 'CAYSAM', d: 'Entendemos el trabajo del consultor y lo convertimos en herramientas.', centro: true },
+  { t: 'Software e IA', d: 'Plataforma propia, integraciones y automatizaciones.' },
+];
+const compromisos = [
+  { t: 'Hablas con quien programa.', d: 'Sin intermediarios. La persona que te escucha en el diagnóstico es la que escribe el código.' },
+  { t: 'Propuestas por escrito, con horas.', d: 'Antes de empezar sabes qué se va a hacer, cuándo y cuántas horas de tu equipo liberará.' },
+  { t: 'Tus datos siguen siendo tuyos.', d: 'Los tratamos solo para lo acordado, dentro de la Unión Europea, y te los devolvemos cuando quieras.' },
+];
+---
+
+<Base
+  titulo="Nosotros"
+  descripcion="CAYSAM nace de la unión entre EPSA y un equipo de software e inteligencia artificial. Tres personas que entienden el trabajo antes de programarlo."
+>
+  <section class="cabeza-nos tema-crema">
+    <div class="contenedor cabeza-nos__rejilla">
+      <h1 class="t-h1">Un equipo pequeño que entiende el trabajo antes de programarlo.</h1>
+      <p class="t-entrada">
+        CAYSAM nace de la unión entre EPSA, con sus clientes y su experiencia en ahorro energético, y un equipo de
+        software e inteligencia artificial. Empezamos por los expedientes CAE porque es donde más horas se pierden.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <h2 class="t-h2 union__titulo">La unión entre EPSA y el software.</h2>
+      <ol class="union">
+        {
+          union.map((u) => (
+            <li class={`union__nodo ${u.centro ? 'union__nodo--centro' : ''}`}>
+              <h3 class="t-h2">{u.t}</h3>
+              <p>{u.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Quién construye esto.</h2>
+        <p class="t-texto">Procesos, software y fichas CAE: cada uno pone una pieza.</p>
+      </div>
+      <ul class="equipo-completo">
+        {
+          equipo.map((p, i) => (
+            <li class="miembro">
+              <RetratoPuntos iniciales={p.iniciales} semilla={i * 2} />
+              <div class="miembro__texto">
+                <h3 class="t-h3">{p.nombre}</h3>
+                <p class="t-dato t-2">{p.papel}</p>
+                <p class="t-texto">{p.bio}</p>
+              </div>
+              <p class="miembro__cifra">
+                <span class="t-cifra">{p.cifra}</span>
+                <span class="t-peq t-2">{p.cifraTexto}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Cómo es trabajar con nosotros.</h2>
+        <p class="t-texto">Tres compromisos que puedes pedirnos por escrito.</p>
+      </div>
+      <ul class="compromisos">
+        {
+          compromisos.map((c) => (
+            <li>
+              <h3 class="t-h3">{c.t}</h3>
+              <p class="t-texto">{c.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="Conócenos en una llamada."
+    texto="30 minutos para contarnos qué se hace a mano en tu empresa. Sin presentaciones comerciales: preguntas y respuestas."
+  />
+</Base>
+
+<style>
+  .cabeza-nos {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: var(--sep);
+  }
+  .cabeza-nos__rejilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 32px;
+    align-items: end;
+  }
+  .cabeza-nos__rejilla .t-h1 {
+    grid-column: 1 / span 8;
+  }
+  .cabeza-nos__rejilla .t-entrada {
+    grid-column: 9 / -1;
+  }
+  @media (max-width: 1000px) {
+    .cabeza-nos__rejilla .t-h1,
+    .cabeza-nos__rejilla .t-entrada {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .union__titulo {
+    margin-bottom: clamp(40px, 5vw, 80px);
+    max-width: 12em;
+  }
+  .union {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(36px, 4vw, 64px);
+    position: relative;
+  }
+  .union::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    border-top: 2px dotted rgb(246 244 239 / 0.4);
+  }
+  .union__nodo {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radio-panel);
+    background: var(--noche-2);
+    min-height: 260px;
+  }
+  .union__nodo p {
+    color: var(--niebla);
+    font-size: var(--t-entrada);
+    line-height: 1.4;
+  }
+  .union__nodo--centro {
+    background: var(--naranja);
+    color: var(--noche);
+  }
+  .union__nodo--centro p {
+    color: #2b2118;
+  }
+  @media (max-width: 900px) {
+    .union {
+      grid-template-columns: 1fr;
+    }
+    .union::before {
+      left: 50%;
+      right: auto;
+      top: 4%;
+      bottom: 4%;
+      border-top: 0;
+      border-left: 2px dotted rgb(246 244 239 / 0.4);
+    }
+    .union__nodo {
+      min-height: 0;
+    }
+  }
+
+  .equipo-completo {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+  }
+  .miembro {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+  .miembro__texto {
+    display: grid;
+    gap: 8px;
+  }
+  .miembro__cifra {
+    display: grid;
+    gap: 6px;
+    border-top: 1px solid var(--linea);
+    padding-top: 16px;
+  }
+  .miembro__cifra .t-cifra {
+    font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem);
+  }
+  @media (max-width: 900px) {
+    .equipo-completo {
+      grid-template-columns: 1fr;
+      max-width: 460px;
+    }
+  }
+
+  .compromisos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(16px, 2vw, 32px);
+  }
+  .compromisos li {
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  @media (max-width: 900px) {
+    .compromisos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+import Logo from './Logo.astro';
+import { piePagina, sitio } from '../data/sitio';
+const anio = 2026;
+---
+
+<footer class="pie tema-noche">
+  <div class="contenedor">
+    <div class="pie__arriba">
+      <p class="t-h2 pie__frase">Si en tu empresa algo se hace a mano, cuéntanoslo.</p>
+      <div class="pie__contacto">
+        <a href="/contacto/" class="boton boton--principal">Hablemos</a>
+        <a href={`mailto:${sitio.correo}`} class="enlace">{sitio.correo}</a>
+      </div>
+    </div>
+
+    <div class="pie__columnas">
+      <div class="pie__marca-peq">
+        <Logo />
+        <p class="t-peq t-2">Software de CAE y desarrollos a medida.<br />{sitio.ciudad}.</p>
+      </div>
+      {
+        piePagina.map((col) => (
+          <nav class="pie__col" aria-label={col.titulo}>
+            <p class="t-dato t-2">{col.titulo}</p>
+            <ul>
+              {col.enlaces.map((e) => (
+                <li>
+                  <a href={e.href}>{e.texto}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+
+    <div class="pie__legal t-peq t-2">
+      <p>© {anio} CAYSAM</p>
+      <ul>
+        <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
+        <li><a href="/legal/privacidad/">Privacidad</a></li>
+        <li><a href="/legal/cookies/">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="marca-gigante pie__marca" aria-hidden="true">CAYSAM</p>
+</footer>
+
+<style>
+  .pie {
+    padding-top: var(--sep);
+    overflow: hidden;
+  }
+  .pie__arriba {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 32px;
+    align-items: end;
+    padding-bottom: clamp(56px, 7vw, 112px);
+  }
+  .pie__frase {
+    grid-column: 1 / span 8;
+    max-width: 14em;
+  }
+  .pie__contacto {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    justify-self: end;
+  }
+  .pie__columnas {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr);
+    gap: 32px;
+    padding-block: 40px;
+    border-top: 1px solid var(--linea);
+  }
+  .pie__marca-peq {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .pie__col {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .pie__col ul {
+    display: grid;
+    gap: 8px;
+  }
+  .pie__col a,
+  .pie__legal a {
+    text-decoration: none;
+    font-size: var(--t-peq);
+  }
+  .pie__col a:hover,
+  .pie__legal a:hover {
+    text-decoration: underline;
+  }
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 24px;
+    border-top: 1px solid var(--linea);
+  }
+  .pie__legal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .pie__marca {
+    color: var(--noche-2);
+    margin-top: clamp(24px, 4vw, 48px);
+    margin-bottom: -0.11em;
+  }
+  @media (max-width: 900px) {
+    .pie__frase,
+    .pie__contacto {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+    .pie__columnas {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .pie__marca-peq {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

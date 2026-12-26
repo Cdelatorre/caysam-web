@@ -1,0 +1,954 @@
+[
+ {
+  "codigo": "AGR010",
+  "sector": "agropecuario",
+  "version": "V1.0",
+  "titulo": "Pantallas térmicas en invernaderos",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/agrario/Ficha%20AGR010.pdf"
+ },
+ {
+  "codigo": "AGR020",
+  "sector": "agropecuario",
+  "version": "V1.0",
+  "titulo": "Recuperación del calor del proceso de preenfriamiento de la leche para usos térmicos en la explotación ganadera",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/agrario/Ficha%20AGR020.pdf"
+ },
+ {
+  "codigo": "IND010",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Mejora del aislamiento de tuberías y superficies planas de instalaciones y equipos utilizados en procesos industriales para temperaturas de más de 60°",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND010.pdf"
+ },
+ {
+  "codigo": "IND020",
+  "sector": "industria",
+  "version": "V1.2",
+  "titulo": "Sustitución del refrigerante de una instalación frigorífica existente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND020%20V1.2.pdf"
+ },
+ {
+  "codigo": "IND030",
+  "sector": "industria",
+  "version": "V1.2",
+  "titulo": "Sustitución del compresor o compresores de un sistema de refrigeración de una instalación frigorífica existente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/IND030%20V1.2.pdf"
+ },
+ {
+  "codigo": "IND040",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución de caldera de combustión existente por bomba de calor",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND040.pdf"
+ },
+ {
+  "codigo": "IND050",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución del sistema de iluminación por sistema con fuentes luminosas y/o luminarias tipo LED",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND050.pdf"
+ },
+ {
+  "codigo": "IND060",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución de generador para climatización por bomba de calor de accionamiento eléctrico",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND060.pdf"
+ },
+ {
+  "codigo": "IND070",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución de bomba de alta presión por una bomba de pistones axiales",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND070.pdf"
+ },
+ {
+  "codigo": "IND080",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Instalación de una cámara isobárica o intercambiador de presión (CIP)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND080.pdf"
+ },
+ {
+  "codigo": "IND081",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución del recuperador, cámara isobárica o intercambiador de presión (CIP)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND081.pdf"
+ },
+ {
+  "codigo": "IND090",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución o reemplazo de compresor de aire por uno más eficiente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND090.pdf"
+ },
+ {
+  "codigo": "IND110",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Recuperación de calor de un compresor para uso de calefacción",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND110.pdf"
+ },
+ {
+  "codigo": "IND120",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución de quemador modulante de caldera de combustión de gas",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND120.pdf"
+ },
+ {
+  "codigo": "IND140",
+  "sector": "industria",
+  "version": "V1.2",
+  "titulo": "Sustitución, ampliación o nueva instalación de una planta frigorífica de alta eficiencia con un sistema de refrigeración indirecta.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND140%20V1.2.pdf"
+ },
+ {
+  "codigo": "IND150",
+  "sector": "industria",
+  "version": "V1.2",
+  "titulo": "Sustitución, ampliación o nueva instalación frigorífica de alta eficiencia con sistemas frigorífico de refrigeración directa",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND150%20V1.2.pdf"
+ },
+ {
+  "codigo": "IND160",
+  "sector": "industria",
+  "version": "V1.2",
+  "titulo": "Nueva instalación o sustitución de una unidad de condensación para baja y media temperatura para un aparato o sistema refrigerado directo.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND160%20V1.2.pdf"
+ },
+ {
+  "codigo": "IND170",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Sustitución de motores eléctricos de inducción",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND170.pdf"
+ },
+ {
+  "codigo": "IND180",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Mejora de eficiencia o sustitución de intercambiador/es de calor para la reducción de la resistividad térmica en sistemas industriales",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND180.pdf"
+ },
+ {
+  "codigo": "IND190",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "División de líneas de evaporación en una instalación frigorífica centralizada",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND190%20V1.1.pdf"
+ },
+ {
+  "codigo": "IND200",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Implantación de sistemas economizadores en instalación frigorífica centralizada.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND200%20V1.1.pdf"
+ },
+ {
+  "codigo": "IND210",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Reducción de la presión de condensación en instalación frigorífica por cambio a tecnología más eficiente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND210%20V1.1.pdf"
+ },
+ {
+  "codigo": "IND220",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Aumento de la presión de evaporación por cambio a una tecnología más eficiente en una instalación frigorífica existente.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND220%20V1.1.pdf"
+ },
+ {
+  "codigo": "IND230",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Recuperación de calor desde procesos exotérmicos a otros procesos endotérmicos de la misma planta",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND230.pdf"
+ },
+ {
+  "codigo": "IND240",
+  "sector": "industria",
+  "version": "V1.1",
+  "titulo": "Implantación de un variador de velocidad en un motor eléctrico existente para sistemas dinámicos sin modulación.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/IND240%20V1.1.pdf"
+ },
+ {
+  "codigo": "IND250",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Sustitución total o parcial de la instalación térmica por tecnología solar térmica",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND250.pdf"
+ },
+ {
+  "codigo": "IND260",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Sustitución de un Sistema de Alimentación Ininterrumpida (SAI)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND260.pdf"
+ },
+ {
+  "codigo": "IND270",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Sustitución de transporte neumático de sólidos por sistema de transporte mecánico",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND270.pdf"
+ },
+ {
+  "codigo": "IND280",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Sustitución de bomba por otra más eficiente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND280.pdf"
+ },
+ {
+  "codigo": "IND290",
+  "sector": "industria",
+  "version": "V1.0",
+  "titulo": "Recuperación de calor en circuito frigorífico",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/industrial/Ficha%20IND290.pdf"
+ },
+ {
+  "codigo": "RES010",
+  "sector": "residencial",
+  "version": "V1.2",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios de viviendas con superficie afectada mayor del 25 %",
+  "estado": "estima",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/RES010%20v1.2.pdf"
+ },
+ {
+  "codigo": "RES010S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios de viviendas con superficie afectada mayor del 25%, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES010S.pdf"
+ },
+ {
+  "codigo": "RES011",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios de viviendas con superficie afectada mayor del 25 % (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES011.pdf"
+ },
+ {
+  "codigo": "RES011S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios de vivienda con superficie afectada mayor del 25 % (Canarias), para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES011S.pdf"
+ },
+ {
+  "codigo": "RES020",
+  "sector": "residencial",
+  "version": "V1.2",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios de viviendas con superficie afectada inferior o igual al 25 % de la envolvente térmica final",
+  "estado": "estima",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/RES020%20V1.2.pdf"
+ },
+ {
+  "codigo": "RES020S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios de viviendas con superficie afectada inferior o igual al 25 % de la envolvente térmica final, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES020S.pdf"
+ },
+ {
+  "codigo": "RES021",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios de viviendas con superficie afectada inferior o igual al 25 % de la envolvente térmica final (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES021.pdf"
+ },
+ {
+  "codigo": "RES021S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios de viviendas con superficie afectada inferior o igual al 25 % de la envolvente térmica final (Canarias), para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES021S.pdf"
+ },
+ {
+  "codigo": "RES022",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación de buhardillas o desvanes no habitables de edificios de viviendas",
+  "estado": "estima",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/RES022%20V1.0.pdf"
+ },
+ {
+  "codigo": "RES030",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Nueva implantación, sustitución o ampliación de instalación térmica en un edificio y piscina con tecnología solar térmica",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES030.pdf"
+ },
+ {
+  "codigo": "RES030S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Nueva implantación, sustitución o ampliación de instalación térmica en un edificio y piscina con tecnología solar térmica, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES030S.pdf"
+ },
+ {
+  "codigo": "RES040",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Sistema de automatización y control para viviendas y edificios (BACS1)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES040.pdf"
+ },
+ {
+  "codigo": "RES040S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Sistema de automatización y control para viviendas y edificios (BACS1), para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES040S.pdf"
+ },
+ {
+  "codigo": "RES050",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Adquisición de frigoríficos de alta eficiencia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES050.pdf"
+ },
+ {
+  "codigo": "RES050S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Adquisición de frigoríficos de alta eficiencia, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES050S.pdf"
+ },
+ {
+  "codigo": "RES051",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Adquisición de frigorífico-congelador de alta eficiencia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES051.pdf"
+ },
+ {
+  "codigo": "RES051S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Adquisición de frigorífico-congelador de alta eficiencia, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES051S.pdf"
+ },
+ {
+  "codigo": "RES052",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Adquisición de congelador de alta eficiencia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES052.pdf"
+ },
+ {
+  "codigo": "RES052S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Adquisición de congelador de alta eficiencia, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES052S.pdf"
+ },
+ {
+  "codigo": "RES053",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Adquisición de lavadoras de alta eficiencia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES053.pdf"
+ },
+ {
+  "codigo": "RES053S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Adquisición de lavadoras de alta eficiencia, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES053S.pdf"
+ },
+ {
+  "codigo": "RES054",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Adquisición de lavavajillas de alta eficiencia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES054.pdf"
+ },
+ {
+  "codigo": "RES054S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Adquisición de lavavajillas de alta eficiencia, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES054S.pdf"
+ },
+ {
+  "codigo": "RES060",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Sustitución de caldera de combustión por una bomba de calor de accionamiento eléctrico.",
+  "estado": "estima",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES060.pdf"
+ },
+ {
+  "codigo": "RES060S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Sustitución de caldera combustible fósil por una bomba de calor tipo aire-aire o aire-agua, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES060S.pdf"
+ },
+ {
+  "codigo": "RES070",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Renovación o sustitución de ventanas en edificios de viviendas",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES070.pdf"
+ },
+ {
+  "codigo": "RES070S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Renovación o sustitución de ventanas en edificios de viviendas, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES070S.pdf"
+ },
+ {
+  "codigo": "RES071",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Renovación o sustitución de ventanas en edificios de viviendas (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES071.pdf"
+ },
+ {
+  "codigo": "RES071S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Renovación o sustitución de ventanas en edificios de viviendas (Canarias), para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES071S.pdf"
+ },
+ {
+  "codigo": "RES080",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Rehabilitación profunda de edificios de viviendas",
+  "estado": "estima",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES080.pdf"
+ },
+ {
+  "codigo": "RES080S",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Rehabilitación profunda de un edificio de viviendas, para la lucha contra la pobreza energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES080S.pdf"
+ },
+ {
+  "codigo": "RES090",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática A3 o A4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES090.pdf"
+ },
+ {
+  "codigo": "RES091",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática B3 o B4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES091.pdf"
+ },
+ {
+  "codigo": "RES092",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática C1, C2, C3 o C4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES092.pdf"
+ },
+ {
+  "codigo": "RES093",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática D1, D2 o D3",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES093.pdf"
+ },
+ {
+  "codigo": "RES094",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática E1",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES094.pdf"
+ },
+ {
+  "codigo": "RES095",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática A3 o A4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES095.pdf"
+ },
+ {
+  "codigo": "RES096",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática B3 o B4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES096.pdf"
+ },
+ {
+  "codigo": "RES097",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática C1, C2, C3 o C4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES097.pdf"
+ },
+ {
+  "codigo": "RES098",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática D1, D2 o D3",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES098.pdf"
+ },
+ {
+  "codigo": "RES099",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios residenciales ubicados en la zona climática E1",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES099.pdf"
+ },
+ {
+  "codigo": "RES210",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Sustitución de calderas individuales/colectiva en edificio residencial por conexión a una red de calor",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES210.pdf"
+ },
+ {
+  "codigo": "RES220",
+  "sector": "residencial",
+  "version": "V1.1",
+  "titulo": "Sustitución de un sistema de ventilación existente (natural o mecánica) sin o con recuperación de calor por un sistema de ventilación mecánica controlada con recuperación de calor de alta eficiencia en edificios residenciales.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/RES220%20v1.1.pdf"
+ },
+ {
+  "codigo": "RES230",
+  "sector": "residencial",
+  "version": "V1.0",
+  "titulo": "Sustitución de sistema de ventilación existente (natural o mecánica) por un sistema de ventilación mecánica controlada de simple flujo higrorregulable",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/residencial/Ficha%20RES230.pdf"
+ },
+ {
+  "codigo": "TER010",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios terciarios existentes con superficie afectada mayor del 25%",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER010.pdf"
+ },
+ {
+  "codigo": "TER011",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la envolvente térmica de edificios terciarios existentes con superficie afectada mayor del 25% (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER011.pdf"
+ },
+ {
+  "codigo": "TER020",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios terciarios con superficie afectada inferior o igual del 25 % de la envolvente térmica final",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER020.pdf"
+ },
+ {
+  "codigo": "TER021",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Rehabilitación de la parte opaca de la envolvente térmica de edificios terciarios con superficie afectada inferior o igual del 25 % de la envolvente térmica final (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER021.pdf"
+ },
+ {
+  "codigo": "TER030",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución del sistema de iluminación por sistema con fuentes luminosas y/o luminarias tipo LED",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER030.pdf"
+ },
+ {
+  "codigo": "TER040",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución de generador de climatización por bomba de calor de accionamiento eléctrico.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER040.pdf"
+ },
+ {
+  "codigo": "TER050",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sistema de automatización y control para edificios del sector terciario (BACS1)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER050.pdf"
+ },
+ {
+  "codigo": "TER060",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Renovación o sustitución de ventanas en edificios terciarios existentes",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER060.pdf"
+ },
+ {
+  "codigo": "TER061",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Renovación o sustitución de ventanas en edificios existentes (Canarias)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER061.pdf"
+ },
+ {
+  "codigo": "TER070",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Nueva implantación, sustitución o ampliación de instalación térmica en un edificio y piscina con tecnología solar térmica",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER070.pdf"
+ },
+ {
+  "codigo": "TER080",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Rehabilitación profunda de un edificio terciario existente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER080.pdf"
+ },
+ {
+  "codigo": "TER090",
+  "sector": "terciario",
+  "version": "V1.2",
+  "titulo": "Sustitución del refrigerante de una instalación frigorífica existente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER090%20v1.2.pdf"
+ },
+ {
+  "codigo": "TER100",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución de caldera de combustión existente por bomba de calor de accionamiento eléctrico.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER100.pdf"
+ },
+ {
+  "codigo": "TER110",
+  "sector": "terciario",
+  "version": "V1.2",
+  "titulo": "Sustitución del compresor o compresores de un sistema de refrigeración de una instalación frigorífica existente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER110%20V1.2.pdf"
+ },
+ {
+  "codigo": "TER120",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución de quemador modulante de caldera de combustión de gas",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER120.pdf"
+ },
+ {
+  "codigo": "TER140",
+  "sector": "terciario",
+  "version": "V1.2",
+  "titulo": "Sustitución, ampliación o nueva instalación de una planta frigorífica de alta eficiencia con un sistema de refrigeración indirecta.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER140%20V1.2.pdf"
+ },
+ {
+  "codigo": "TER150",
+  "sector": "terciario",
+  "version": "V1.2",
+  "titulo": "Sustitución, ampliación o nueva instalación frigorífica de alta eficiencia con sistemas frigorífico de refrigeración directa",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER150%20V1.2.pdf"
+ },
+ {
+  "codigo": "TER160",
+  "sector": "terciario",
+  "version": "V1.2",
+  "titulo": "Nueva instalación o sustitución de una unidad de condensación para baja y media temperatura para un aparato o sistema refrigerado directo.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER160%20V1.2.pdf"
+ },
+ {
+  "codigo": "TER170",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática A3 o A4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER170.pdf"
+ },
+ {
+  "codigo": "TER171",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática B3 o B4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER171.pdf"
+ },
+ {
+  "codigo": "TER172",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática C1, C2, C3 o C4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER172.pdf"
+ },
+ {
+  "codigo": "TER173",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática D1, D2 o D3",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER173.pdf"
+ },
+ {
+  "codigo": "TER174",
+  "sector": "terciario",
+  "version": "V0.1",
+  "titulo": "Hibridación en modo paralelo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática E1",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER174.pdf"
+ },
+ {
+  "codigo": "TER175",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática A3 o A4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER175.pdf"
+ },
+ {
+  "codigo": "TER176",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática B3 o B4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER176.pdf"
+ },
+ {
+  "codigo": "TER177",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática C1, C2, C3 o C4",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER177.pdf"
+ },
+ {
+  "codigo": "TER178",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática D1, D2 o D3",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER178.pdf"
+ },
+ {
+  "codigo": "TER179",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Hibridación en modo alternativo de caldera/s de combustión con bomba de calor de accionamiento eléctrico en edificios no residenciales ubicados en la zona climática E1",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER179.pdf"
+ },
+ {
+  "codigo": "TER180",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución de las luminarias del sistema de iluminación exterior permanente en horario nocturno",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER180%20V1.1.pdf"
+ },
+ {
+  "codigo": "TER181",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de las luminarias del sistema de iluminación permanente en túneles del vial funcional",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER181%20V1.0.pdf"
+ },
+ {
+  "codigo": "TER182",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de las luminarias del sistema de iluminación exterior temporal en horario nocturno de zonas deportivas al aire libre, aparcamientos exteriores u otras zonas abiertas.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER182%20V1.0.pdf"
+ },
+ {
+  "codigo": "TER190",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Reformado de aparatos de refrigeración de venta directa",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER190.pdf"
+ },
+ {
+  "codigo": "TER200",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de aparato de refrigeración con función de venta directa",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER200.pdf"
+ },
+ {
+  "codigo": "TER210",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de calderas individuales/colectiva en edificio terciario por conexión a una red de calor",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER210.pdf"
+ },
+ {
+  "codigo": "TER220",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Sustitución de un sistema de ventilación existente (natural o mecánica) sin o con recuperación de calor, por un sistema de ventilación mecánica con recuperación de calor de alta eficiencia en edificios no residenciales",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER220%20V1.1.pdf"
+ },
+ {
+  "codigo": "TER240",
+  "sector": "terciario",
+  "version": "V1.1",
+  "titulo": "Implantación de un variador de velocidad en un motor eléctrico existente para sistemas dinámicos sin modulación.",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/TER240%20V1.1.pdf"
+ },
+ {
+  "codigo": "TER260",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de un Sistema de Alimentación Ininterrumpida (SAI)",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER260.pdf"
+ },
+ {
+  "codigo": "TER280",
+  "sector": "terciario",
+  "version": "V1.0",
+  "titulo": "Sustitución de bomba por otra más eficiente",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/terciario/Ficha%20TER280.pdf"
+ },
+ {
+  "codigo": "TRA010",
+  "sector": "transporte",
+  "version": "V1.0",
+  "titulo": "Sustitución en vehículos a motor de sus neumáticos por otros de mayor eficiencia energética",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/Ficha%20TRA010.pdf"
+ },
+ {
+  "codigo": "TRA020",
+  "sector": "transporte",
+  "version": "V2.0",
+  "titulo": "Sistema de ayuda a la conducción eficiente con retroalimentación al conductor en flota de transporte",
+  "estado": "calcula",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/TRA020%20V2.0.pdf"
+ },
+ {
+  "codigo": "TRA030",
+  "sector": "transporte",
+  "version": "V1.2",
+  "titulo": "Vehículo compartido en trayectos de largo recorrido",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/TRA030%20v1.2%20BOE%20AUTORE.pdf"
+ },
+ {
+  "codigo": "TRA040",
+  "sector": "transporte",
+  "version": "V2.0",
+  "titulo": "Movilidad colaborativa en trayectos habituales de corta distancia",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/Ficha_TRA040_V2.0.pdf"
+ },
+ {
+  "codigo": "TRA050",
+  "sector": "transporte",
+  "version": "V1.1",
+  "titulo": "Sustitución de vehículo de combustión por un vehículo eléctrico puro",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/TRA050%20v1.1.pdf"
+ },
+ {
+  "codigo": "TRA050.E",
+  "sector": "transporte",
+  "version": "V2.0",
+  "titulo": "Sustitución de un vehículo de combustión o híbrido por un vehículo eléctrico puro por entidades privadas o públicas",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/TRA050_E_%20V2.0%20-%20BOE%20agosto%202026.pdf"
+ },
+ {
+  "codigo": "TRA050.P",
+  "sector": "transporte",
+  "version": "V2.0",
+  "titulo": "Sustitución de un vehículo de combustión o híbrido por un vehículo eléctrico puro por una persona física sin actividad económica",
+  "estado": "catalogo",
+  "url": "https://www.miteco.gob.es/content/dam/miteco/es/energia/files-1/Eficiencia/CAE/catalogo-vigente/fichas-autocompletables/transporte/TRA050_P%20V2.0%20-%20BOE%20agosto%202026.pdf"
+ }
+]

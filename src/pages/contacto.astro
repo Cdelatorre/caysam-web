@@ -1,0 +1,326 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio } from '../data/sitio';
+
+const despues = [
+  { t: 'Te respondemos', d: sitio.respuesta },
+  { t: 'Hablamos 30 minutos', d: 'Nos cuentas qué se hace a mano y te preguntamos lo necesario para entenderlo.' },
+  { t: 'Te proponemos algo por escrito', d: 'Si merece la pena construirlo: alcance, plazos y horas que liberaría. Si no, también te lo decimos.' },
+];
+---
+
+<Base
+  titulo="Contacto"
+  descripcion="Cuéntanos qué se hace a mano en tu empresa o en tu consultora. Te respondemos en un día laborable."
+>
+  <section class="contacto tema-crema">
+    <div class="contenedor contacto__rejilla">
+      <div class="contacto__texto">
+        <h1 class="t-h1">Cuéntanos qué se hace a mano.</h1>
+        <p class="t-entrada">
+          Una consultora con expedientes CAE, una empresa con flota o un equipo que copia datos entre programas: todo nos
+          sirve para empezar.
+        </p>
+        <dl class="contacto__datos">
+          <div>
+            <dt class="t-dato t-2">Correo</dt>
+            <dd><a class="enlace" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></dd>
+          </div>
+          <div>
+            <dt class="t-dato t-2">Dónde</dt>
+            <dd>{sitio.ciudad}, y en remoto en toda España</dd>
+          </div>
+          <div>
+            <dt class="t-dato t-2">Respuesta</dt>
+            <dd>{sitio.respuesta}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <form class="formulario" id="formulario" data-formulario novalidate data-correo={sitio.correo}>
+        <div class="formulario__resumen" role="alert" data-resumen hidden tabindex="-1"></div>
+
+        <div class="campo-f">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error" />
+          <p class="campo-f__error" id="f-nombre-error" hidden>Escribe tu nombre.</p>
+        </div>
+        <div class="campo-f">
+          <label for="f-correo">Correo</label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" required aria-describedby="f-correo-error" />
+          <p class="campo-f__error" id="f-correo-error" hidden>Escribe un correo válido, como nombre@empresa.es.</p>
+        </div>
+        <div class="campo-f">
+          <label for="f-empresa">Empresa <span class="t-2">(opcional)</span></label>
+          <input id="f-empresa" name="empresa" type="text" autocomplete="organization" />
+        </div>
+        <fieldset class="campo-f campo-f--opciones">
+          <legend>Escribes como</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="perfil" value="Consultora de CAE" checked /><span>Consultora de CAE</span></label>
+            <label class="opcion"><input type="radio" name="perfil" value="Empresa" /><span>Empresa</span></label>
+            <label class="opcion"><input type="radio" name="perfil" value="Otro" /><span>Otro</span></label>
+          </div>
+        </fieldset>
+        <div class="campo-f">
+          <label for="f-mensaje">¿Qué te gustaría dejar de hacer a mano?</label>
+          <textarea id="f-mensaje" name="mensaje" rows="5" required aria-describedby="f-mensaje-error f-mensaje-ayuda"></textarea>
+          <p class="t-peq t-2" id="f-mensaje-ayuda">Por ejemplo: «Cuadramos los km de 80 camiones en Excel cada trimestre».</p>
+          <p class="campo-f__error" id="f-mensaje-error" hidden>Cuéntanos en una frase qué te gustaría resolver.</p>
+        </div>
+        <div class="campo-f campo-f--casilla">
+          <label>
+            <input type="checkbox" name="privacidad" required aria-describedby="f-privacidad-error" />
+            <span>He leído la <a class="enlace" href="/legal/privacidad/">política de privacidad</a> y acepto que uséis estos datos para responderme.</span>
+          </label>
+          <p class="campo-f__error" id="f-privacidad-error" hidden>Para responderte necesitamos que aceptes la política de privacidad.</p>
+        </div>
+        <button class="boton boton--oscuro formulario__enviar" type="submit">Preparar el correo</button>
+        <p class="t-peq t-2">Se abrirá tu programa de correo con el mensaje escrito, listo para enviar.</p>
+        <p class="formulario__hecho" role="status" data-hecho hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <h2 class="t-h2 despues__titulo">Qué pasa después.</h2>
+      <ol class="despues">
+        {
+          despues.map((d, i) => (
+            <li>
+              <span class="despues__num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="t-h3">{d.t}</h3>
+              <p class="t-texto">{d.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+  const resumen = form.querySelector<HTMLElement>('[data-resumen]')!;
+  const hecho = form.querySelector<HTMLElement>('[data-hecho]')!;
+  const correoDestino = form.dataset.correo!;
+
+  type Campo = HTMLInputElement | HTMLTextAreaElement;
+  const validar = (el: Campo) => {
+    const err = document.getElementById(`${el.id || 'f-privacidad'}-error`);
+    let ok = true;
+    if (el instanceof HTMLInputElement && el.type === 'checkbox') ok = el.checked;
+    else if (el.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+    else ok = el.value.trim().length > 0;
+    el.setAttribute('aria-invalid', String(!ok));
+    if (err) err.hidden = ok;
+    return ok;
+  };
+  const campos = () => [...form.querySelectorAll<Campo>('[required]')];
+
+  campos().forEach((el) => {
+    el.addEventListener('blur', () => {
+      if (el.getAttribute('aria-invalid') !== null) validar(el);
+    });
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') validar(el);
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const malos = campos().filter((el) => !validar(el));
+    if (malos.length) {
+      resumen.hidden = false;
+      resumen.textContent =
+        malos.length === 1 ? 'Falta 1 dato por completar. Está marcado debajo.' : `Faltan ${malos.length} datos por completar. Están marcados debajo.`;
+      resumen.focus();
+      return;
+    }
+    resumen.hidden = true;
+    const d = new FormData(form);
+    const asunto = `Contacto web: ${d.get('perfil')}${d.get('empresa') ? `, ${d.get('empresa')}` : ''}`;
+    const cuerpo = [`Nombre: ${d.get('nombre')}`, `Correo: ${d.get('correo')}`, `Empresa: ${d.get('empresa') || '—'}`, `Escribe como: ${d.get('perfil')}`, '', String(d.get('mensaje'))].join('\n');
+    window.location.href = `mailto:${correoDestino}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+    hecho.hidden = false;
+    hecho.textContent = `Hemos abierto tu programa de correo con el mensaje. Si no se ha abierto, escríbenos a ${correoDestino}.`;
+  });
+</script>
+
+<style>
+  .contacto {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: var(--sep);
+  }
+  .contacto__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .contacto__texto {
+    display: grid;
+    gap: 28px;
+  }
+  .contacto__datos {
+    display: grid;
+    margin-top: 12px;
+  }
+  .contacto__datos > div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--linea);
+  }
+  @media (max-width: 900px) {
+    .contacto__rejilla {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .formulario {
+    background: #fff;
+    border-radius: var(--radio-panel);
+    padding: clamp(24px, 3vw, 48px);
+    display: grid;
+    gap: 22px;
+  }
+  .formulario__resumen {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid #8a2a0a;
+    color: #8a2a0a;
+    font-weight: 560;
+  }
+  .campo-f {
+    display: grid;
+    gap: 8px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .campo-f > label,
+  .campo-f legend {
+    font-weight: 560;
+    font-size: var(--t-peq);
+  }
+  .campo-f legend {
+    margin-bottom: 8px;
+  }
+  .campo-f input[type='text'],
+  .campo-f input[type='email'],
+  .campo-f textarea {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgb(14 23 38 / 0.22);
+    background: var(--crema);
+    font-size: var(--t-base);
+  }
+  .campo-f textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .campo-f input:focus-visible,
+  .campo-f textarea:focus-visible {
+    outline: 2px solid var(--noche);
+    outline-offset: 1px;
+  }
+  .campo-f [aria-invalid='true'] {
+    border-color: #8a2a0a;
+    border-width: 2px;
+  }
+  .campo-f__error {
+    color: #8a2a0a;
+    font-size: var(--t-peq);
+    font-weight: 560;
+  }
+  .campo-f--casilla label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: var(--t-peq);
+  }
+  .campo-f--casilla input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--noche);
+    flex: none;
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .opcion {
+    position: relative;
+  }
+  .opcion input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .opcion span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(14 23 38 / 0.22);
+    font-weight: 520;
+  }
+  .opcion input:checked + span {
+    background: var(--noche);
+    color: var(--crema);
+    border-color: var(--noche);
+  }
+  .opcion input:focus-visible + span {
+    outline: 2px solid var(--noche);
+    outline-offset: 3px;
+  }
+  .formulario__enviar {
+    justify-self: start;
+  }
+  .formulario__hecho {
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--piedra);
+    font-weight: 540;
+  }
+
+  .despues__titulo {
+    margin-bottom: clamp(40px, 5vw, 72px);
+  }
+  .despues {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(16px, 2vw, 32px);
+  }
+  .despues li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  .despues__num {
+    font-size: clamp(3rem, 2rem + 3vw, 5rem);
+    font-stretch: var(--ancho-marca);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+  @media (max-width: 900px) {
+    .despues {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

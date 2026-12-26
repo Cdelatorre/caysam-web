@@ -1,0 +1,439 @@
+---
+// Los 180 días de medición de la TRA020: 90 antes y 90 después de la activación.
+// Cada columna es un día de la flota de ejemplo (litros consumidos, datos ficticios); cada punto, unos 40 litros.
+interface Props {
+  titulo?: string;
+  entrada?: string;
+}
+const {
+  titulo = 'Un expediente CAE, del alta al dictamen',
+  entrada = 'La ficha TRA020 exige medir 90 días antes y 90 después de activar el sistema. Esto es lo que hace el software en ese tiempo.',
+} = Astro.props;
+
+// Serie determinista: misma imagen en cada compilación
+let s = 20261226;
+const azar = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const PASO = 6;
+const BASE = 252; // múltiplo de PASO para que los puntos casen con la trama
+const HUECO = 12; // separación en la activación
+const dias = Array.from({ length: 180 }, (_, i) => {
+  const post = i >= 90;
+  const dia = (i + 3) % 7; // 0 = domingo
+  let h = 19 + Math.round(azar() * 9);
+  if (dia === 6) h = Math.round(h * 0.6);
+  if (dia === 0) h = azar() < 0.55 ? 0 : 1 + Math.round(azar() * 2);
+  if (post) h = Math.round(h * 0.94);
+  return { i, h, x: i * PASO + (post ? HUECO : 0) };
+});
+const media = (a: typeof dias) => a.reduce((t, d) => t + d.h, 0) / a.length;
+const mediaPre = media(dias.slice(0, 90));
+const mediaPost = media(dias.slice(90));
+const yPre = BASE - mediaPre * PASO;
+const yPost = BASE - mediaPost * PASO;
+const ANCHO = 180 * PASO + HUECO;
+const xAct = 90 * PASO + HUECO / 2;
+const DIA_FALTA = 132; // día 133: un vehículo deja de enviar datos
+
+const pasos = [
+  { t: 'Alta', d: 'Cliente, sede y ficha. La viabilidad sale en minutos, con tres escenarios de ahorro.' },
+  { t: 'Flota', d: 'Los vehículos llegan de la telemetría o de un Excel, con los datos de la DGT por matrícula.' },
+  { t: 'Medición', d: '90 días antes y 90 después de la activación, vehículo a vehículo y día a día.' },
+  { t: 'Cálculo', d: 'La fórmula oficial y los filtros del Anexo II, con cada cifra trazada hasta su origen.' },
+  { t: 'Revisión', d: 'La IA lee facturas y certificados; una persona los valida. Solo el revisor congela el cálculo.' },
+  { t: 'Entrega', d: 'PLA1, PLA2, PLA3, el FOR1 oficial relleno, el informe y el ZIP para la verificadora.' },
+];
+---
+
+<section class="l180 tema-noche" data-l180 aria-labelledby="l180-titulo">
+  <div class="l180__fijo">
+    <div class="contenedor l180__dentro">
+      <header class="l180__cabeza">
+        <h2 class="t-h2" id="l180-titulo">{titulo}</h2>
+        <p class="t-entrada">{entrada}</p>
+      </header>
+
+      <div class="l180__grafico">
+        <div class="l180__marcador t-dato" aria-hidden="true">
+          <span data-contador>Día 180 de 180</span>
+          <span class="t-2" data-fase>Medición completa</span>
+        </div>
+        <svg
+          class="l180__svg"
+          viewBox={`0 0 ${ANCHO} 292`}
+          role="img"
+          aria-label="Consumo diario de una flota de ejemplo durante 180 días: 90 antes y 90 después de la activación. Después de la activación el consumo medio baja alrededor de un 6 %."
+          style="--dia: 180"
+        >
+          <defs>
+            <pattern id="l180-trama" width={PASO} height={PASO} patternUnits="userSpaceOnUse">
+              <circle cx={PASO / 2} cy={PASO / 2} r="1.75" fill="currentColor"></circle>
+            </pattern>
+          </defs>
+
+          <rect x="0" y={BASE + 6} width={ANCHO} height={PASO} fill="url(#l180-trama)" opacity="0.22"></rect>
+
+          <g class="l180__dias">
+            {
+              dias.map((d) =>
+                d.h > 0 ? (
+                  <rect
+                    class="l180__dia"
+                    x={d.x}
+                    y={BASE - d.h * PASO}
+                    width={PASO}
+                    height={d.h * PASO}
+                    fill="url(#l180-trama)"
+                    style={`--i:${d.i + 1}`}
+                  />
+                ) : null,
+              )
+            }
+          </g>
+
+          <g class="l180__activacion">
+            <line x1={xAct} x2={xAct} y1="14" y2={BASE + 18} stroke="#FF8A3D" stroke-width="2"></line>
+            <circle cx={xAct} cy="14" r="6" fill="#FF8A3D"></circle>
+            <text x={xAct + 14} y="19" class="l180__txt">Activación</text>
+          </g>
+
+          <g class="l180__falta" data-capa="falta">
+            <circle cx={dias[DIA_FALTA].x + PASO / 2} cy={BASE - dias[DIA_FALTA].h * PASO - 12} r="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"></circle>
+            <line x1={dias[DIA_FALTA].x + PASO / 2} x2={dias[DIA_FALTA].x + PASO / 2} y1={BASE - dias[DIA_FALTA].h * PASO - 18} y2="52" stroke="currentColor" stroke-width="1" opacity="0.5"></line>
+            <text x={dias[DIA_FALTA].x - 6} y="44" text-anchor="end" class="l180__txt">Día 133: un vehículo no envía datos y sale del cálculo</text>
+          </g>
+
+          <g class="l180__medias" data-capa="calculo">
+            <rect x={xAct + HUECO / 2} y={yPre} width={ANCHO - xAct - HUECO / 2} height={yPost - yPre} fill="#FF8A3D" opacity="0.42"></rect>
+            <line x1="0" x2={xAct - HUECO / 2} y1={yPre} y2={yPre} stroke="currentColor" stroke-width="2"></line>
+            <line x1={xAct + HUECO / 2} x2={ANCHO} y1={yPre} y2={yPre} stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"></line>
+            <line x1={xAct + HUECO / 2} x2={ANCHO} y1={yPost} y2={yPost} stroke="currentColor" stroke-width="2"></line>
+          </g>
+
+          <text x="0" y="288" class="l180__txt l180__txt--tenue">Día 1</text>
+          <text x={xAct - 10} y="288" text-anchor="end" class="l180__txt l180__txt--tenue">90 días antes</text>
+          <text x={xAct + 10} y="288" class="l180__txt l180__txt--tenue">90 días después</text>
+          <text x={ANCHO} y="288" text-anchor="end" class="l180__txt l180__txt--tenue">Día 180</text>
+        </svg>
+        <ul class="l180__leyenda t-dato">
+          <li><span class="l180__clave"></span>Consumo antes: 32,4 l/100 km</li>
+          <li><span class="l180__clave l180__clave--despues"></span>Consumo después: 30,5 l/100 km</li>
+          <li><span class="l180__clave l180__clave--ahorro"></span>Ahorro: 5,9 %, dentro del límite del 20 %</li>
+        </ul>
+      </div>
+
+      <ol class="l180__pasos">
+        {
+          pasos.map((p, i) => (
+            <li class="l180__paso" data-paso={i}>
+              <button type="button" class="l180__paso-boton" data-ir={i}>
+                <span class="l180__num t-dato">{String(i + 1).padStart(2, '0')}</span>
+                <span class="l180__paso-titulo">{p.t}</span>
+              </button>
+              <p class="l180__paso-texto">
+                <strong class="l180__titulo-movil">{p.t}. </strong>
+                {p.d}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { reducido, ScrollTrigger, lenis } from '../scripts/movimiento';
+
+  // tramos del recorrido: [inicio, fin] en tanto por uno del desplazamiento fijo
+  const TRAMOS: [number, number][] = [
+    [0, 0.1],
+    [0.1, 0.2],
+    [0.2, 0.7],
+    [0.7, 0.82],
+    [0.82, 0.91],
+    [0.91, 1],
+  ];
+
+  document.querySelectorAll<HTMLElement>('[data-l180]').forEach((raiz) => {
+    if (reducido) return; // estado final estático
+    const svg = raiz.querySelector<SVGSVGElement>('.l180__svg')!;
+    const contador = raiz.querySelector<HTMLElement>('[data-contador]')!;
+    const fase = raiz.querySelector<HTMLElement>('[data-fase]')!;
+    const pasos = [...raiz.querySelectorAll<HTMLElement>('[data-paso]')];
+    raiz.dataset.animado = '';
+    let activo = -1;
+
+    function pintar(p: number) {
+      const paso = TRAMOS.findIndex(([a, b]) => p >= a && p < b);
+      const n = paso === -1 ? TRAMOS.length - 1 : paso;
+      const [a, b] = TRAMOS[2];
+      const dia = Math.max(0, Math.min(180, ((p - a) / (b - a)) * 180));
+      svg.style.setProperty('--dia', dia.toFixed(2));
+      const d = Math.round(dia);
+      contador.textContent = `Día ${d} de 180`;
+      fase.textContent = d === 0 ? 'Medición sin empezar' : d < 90 ? 'Antes de la activación' : d < 180 ? 'Después de la activación' : 'Medición completa';
+      raiz.dataset.falta = dia > 133 ? 'si' : 'no';
+      raiz.dataset.calculo = n >= 3 ? 'si' : 'no';
+      raiz.dataset.activacion = dia >= 90 ? 'si' : 'no';
+      if (n !== activo) {
+        activo = n;
+        pasos.forEach((el, i) => {
+          el.classList.toggle('es-activo', i === n);
+          el.classList.toggle('es-hecho', i < n);
+        });
+      }
+    }
+
+    const st = ScrollTrigger.create({
+      trigger: raiz,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => pintar(self.progress),
+    });
+    pintar(0);
+
+    raiz.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const i = Number(b.dataset.ir);
+        const [ini, fin] = TRAMOS[i];
+        const objetivo = st.start + (st.end - st.start) * (ini + (fin - ini) * (i === 2 ? 0.98 : 0.4));
+        if (lenis) lenis.scrollTo(objetivo, { duration: 1.2 });
+        else window.scrollTo({ top: objetivo, behavior: 'smooth' });
+      });
+    });
+  });
+</script>
+
+<style>
+  .l180 {
+    --alto-recorrido: 420vh;
+  }
+  .l180__dentro {
+    display: grid;
+    gap: clamp(28px, 4vh, 48px);
+  }
+  .l180__fijo {
+    padding-block: var(--sep);
+  }
+  .l180__cabeza {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 16px;
+    align-items: end;
+  }
+  .l180__cabeza h2 {
+    grid-column: 1 / span 7;
+  }
+  .l180__cabeza p {
+    grid-column: 9 / span 4;
+    font-size: var(--t-base);
+  }
+  .l180__grafico {
+    position: relative;
+  }
+  .l180__marcador {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+    min-height: 1.3em;
+  }
+  .l180__svg {
+    width: 100%;
+    height: auto;
+    color: var(--crema);
+    overflow: visible;
+  }
+  .l180__txt {
+    font-family: var(--fuente);
+    font-size: 13px;
+    font-stretch: var(--ancho-dato);
+    font-weight: 540;
+    fill: currentColor;
+  }
+  .l180__txt--tenue {
+    fill: var(--niebla);
+  }
+  .l180__leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-top: 14px;
+    min-height: 1.3em;
+  }
+  .l180__leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .l180__clave {
+    width: 22px;
+    height: 0;
+    border-top: 2px solid var(--crema);
+  }
+  .l180__clave--despues {
+    border-top-style: solid;
+    width: 22px;
+    box-shadow: 0 -5px 0 -3px transparent;
+  }
+  .l180__clave--ahorro {
+    height: 10px;
+    border: 0;
+    background: rgb(255 138 61 / 0.7);
+  }
+
+  .l180__pasos {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 clamp(12px, 1.6vw, 24px);
+    counter-reset: paso;
+  }
+  .l180__paso {
+    border-top: 1px solid var(--linea);
+    padding-top: 14px;
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+  .l180__paso-boton {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: var(--t-entrada);
+    font-weight: 540;
+    font-stretch: var(--ancho-titular);
+    letter-spacing: -0.02em;
+    cursor: default;
+  }
+  .l180__num {
+    color: var(--niebla);
+  }
+  .l180__paso-texto {
+    font-size: var(--t-peq);
+    color: var(--niebla);
+    max-width: 22em;
+  }
+  .l180__titulo-movil {
+    display: none;
+    color: var(--crema);
+    font-weight: 600;
+  }
+
+  /* Con movimiento: el bloque se queda fijo y se recorre al bajar */
+  .l180[data-animado] {
+    height: var(--alto-recorrido);
+  }
+  .l180[data-animado] .l180__fijo {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--cabecera) + 12px) 32px;
+  }
+  .l180[data-animado] .l180__dentro {
+    width: 100%;
+  }
+  .l180[data-animado] .l180__dia {
+    opacity: clamp(0, calc(var(--dia) - var(--i) + 1), 1);
+  }
+  .l180[data-animado] .l180__activacion,
+  .l180[data-animado] .l180__falta,
+  .l180[data-animado] .l180__medias,
+  .l180[data-animado] .l180__leyenda {
+    opacity: 0;
+    transition: opacity 0.45s var(--suave);
+  }
+  .l180[data-activacion='si'] .l180__activacion,
+  .l180[data-falta='si'] .l180__falta,
+  .l180[data-calculo='si'] .l180__medias,
+  .l180[data-calculo='si'] .l180__leyenda {
+    opacity: 1;
+  }
+  .l180[data-animado] .l180__paso-boton {
+    cursor: pointer;
+  }
+  .l180[data-animado] .l180__paso {
+    transition: border-color 0.3s;
+  }
+  .l180[data-animado] .l180__paso-titulo,
+  .l180[data-animado] .l180__num {
+    color: rgb(246 244 239 / 0.42);
+    transition: color 0.3s;
+  }
+  .l180[data-animado] .l180__paso-texto {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.35s var(--suave),
+      transform 0.35s var(--suave);
+  }
+  .l180[data-animado] .l180__paso.es-hecho {
+    border-top-color: rgb(246 244 239 / 0.5);
+  }
+  .l180[data-animado] .l180__paso.es-hecho .l180__paso-titulo {
+    color: rgb(246 244 239 / 0.7);
+  }
+  .l180[data-animado] .l180__paso.es-activo {
+    border-top: 2px solid var(--naranja);
+    padding-top: 13px;
+  }
+  .l180[data-animado] .l180__paso.es-activo .l180__paso-titulo,
+  .l180[data-animado] .l180__paso.es-activo .l180__num {
+    color: var(--crema);
+  }
+  .l180[data-animado] .l180__paso.es-activo .l180__paso-texto {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    .l180__cabeza h2,
+    .l180__cabeza p {
+      grid-column: 1 / -1;
+    }
+    .l180__pasos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 18px;
+    }
+    .l180__txt {
+      font-size: 22px;
+    }
+    .l180__falta text,
+    .l180__medias text {
+      display: none;
+    }
+    .l180[data-animado] .l180__pasos {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      position: relative;
+      padding-bottom: 5.5em;
+    }
+    .l180[data-animado] .l180__paso-titulo {
+      display: none;
+    }
+    .l180[data-animado] .l180__titulo-movil {
+      display: inline;
+    }
+    .l180[data-animado] .l180__paso-texto {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 3.6em;
+      max-width: none;
+    }
+    .l180[data-animado] .l180__paso-boton {
+      font-size: var(--t-base);
+      min-height: 44px;
+      width: 100%;
+    }
+    .l180[data-animado] .l180__paso-texto {
+      font-size: var(--t-base);
+    }
+  }
+</style>

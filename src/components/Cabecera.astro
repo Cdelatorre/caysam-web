@@ -1,0 +1,219 @@
+---
+import Logo from './Logo.astro';
+import { navegacion, sitio } from '../data/sitio';
+const ruta = Astro.url.pathname;
+---
+
+<header class="cabecera">
+  <div class="cabecera__barra">
+    <a href="/" class="cabecera__logo" aria-label="CAYSAM, inicio"><Logo /></a>
+    <nav class="cabecera__nav" aria-label="Principal">
+      <ul>
+        {
+          navegacion.map((n) => (
+            <li>
+              <a href={n.href} aria-current={ruta.startsWith(n.href) ? 'page' : undefined}>
+                {n.texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href="/contacto/" class="boton boton--principal cabecera__cta">Hablemos</a>
+    <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu-movil">
+      <span class="cabecera__menu-icono" aria-hidden="true"></span>
+      <span class="cabecera__menu-texto">Menú</span>
+    </button>
+  </div>
+
+  <div class="menu-movil tema-noche" id="menu-movil" hidden>
+    <nav aria-label="Principal (móvil)">
+      <ul class="menu-movil__lista">
+        <li><a href="/">Inicio</a></li>
+        {
+          navegacion.map((n) => (
+            <li>
+              <a href={n.href} aria-current={ruta.startsWith(n.href) ? 'page' : undefined}>
+                {n.texto}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/fichas/">Las 119 fichas</a></li>
+      </ul>
+    </nav>
+    <div class="menu-movil__pie">
+      <a href="/contacto/" class="boton boton--principal">Hablemos</a>
+      <a href={`mailto:${sitio.correo}`} class="enlace">{sitio.correo}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { lenis } from '../scripts/movimiento';
+
+  const boton = document.querySelector<HTMLButtonElement>('.cabecera__menu');
+  const menu = document.getElementById('menu-movil');
+
+  function cerrar(devolverFoco = true) {
+    if (!boton || !menu) return;
+    boton.setAttribute('aria-expanded', 'false');
+    menu.hidden = true;
+    document.documentElement.classList.remove('menu-abierto');
+    lenis?.start();
+    if (devolverFoco) boton.focus();
+  }
+  function abrir() {
+    if (!boton || !menu) return;
+    boton.setAttribute('aria-expanded', 'true');
+    menu.hidden = false;
+    document.documentElement.classList.add('menu-abierto');
+    lenis?.stop();
+    menu.querySelector<HTMLAnchorElement>('a')?.focus();
+  }
+  boton?.addEventListener('click', () => (menu?.hidden ? abrir() : cerrar()));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !menu.hidden) cerrar();
+  });
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) cerrar(false);
+  });
+  window.matchMedia('(min-width: 1121px)').addEventListener('change', (e) => {
+    if (e.matches && menu && !menu.hidden) cerrar(false);
+  });
+</script>
+
+<style>
+  .cabecera {
+    position: fixed;
+    top: 14px;
+    left: var(--margen);
+    right: var(--margen);
+    z-index: 100;
+    --foco: var(--crema);
+    --linea: rgb(246 244 239 / 0.2);
+    --texto: var(--crema);
+    color: var(--crema);
+  }
+  .cabecera__barra {
+    max-width: calc(var(--max) - 2 * var(--margen));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 60px;
+    padding: 0 6px 0 18px;
+    border-radius: 999px;
+    background: rgb(14 23 38 / 0.8);
+    border: 1px solid rgb(246 244 239 / 0.09);
+    backdrop-filter: blur(18px) saturate(1.3);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  }
+  .cabecera__logo {
+    text-decoration: none;
+    margin-right: auto;
+    border-radius: 999px;
+  }
+  .cabecera__nav ul {
+    display: flex;
+    gap: 2px;
+  }
+  .cabecera__nav a {
+    display: block;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: var(--t-peq);
+    font-weight: 500;
+    text-decoration: none;
+    color: rgb(246 244 239 / 0.78);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .cabecera__nav a:hover {
+    color: var(--crema);
+    background: rgb(246 244 239 / 0.07);
+  }
+  .cabecera__nav a[aria-current='page'] {
+    color: var(--crema);
+    background: rgb(246 244 239 / 0.12);
+  }
+  .cabecera__cta {
+    min-height: 48px;
+    padding-inline: 1.25em;
+  }
+  .cabecera__menu {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 18px 0 16px;
+    border-radius: 999px;
+    border: 1px solid rgb(246 244 239 / 0.2);
+    background: transparent;
+    font-size: var(--t-peq);
+    font-weight: 560;
+  }
+  .cabecera__menu-icono {
+    width: 16px;
+    height: 8px;
+    border-top: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+  }
+  .cabecera__menu[aria-expanded='true'] .cabecera__menu-icono {
+    height: 0;
+    border-bottom: 0;
+  }
+
+  .menu-movil {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    padding: calc(var(--cabecera) + 32px) var(--margen) 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+  }
+  .menu-movil[hidden] {
+    display: none;
+  }
+  .menu-movil__lista a {
+    display: block;
+    padding: 10px 0;
+    font-size: clamp(1.75rem, 7vw, 2.75rem);
+    font-stretch: 112%;
+    font-weight: 520;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration: none;
+    border-bottom: 1px solid var(--linea);
+  }
+  .menu-movil__lista a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  .menu-movil__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 1120px) {
+    .cabecera__nav {
+      display: none;
+    }
+    .cabecera__menu {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 520px) {
+    .cabecera__cta {
+      display: none;
+    }
+  }
+</style>

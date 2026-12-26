@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titulo="Página no encontrada" descripcion="Esta página no existe.">
+  <section class="no-existe tema-noche">
+    <div class="contenedor">
+      <p class="t-cifra no-existe__cifra" aria-hidden="true">404</p>
+      <h1 class="t-h2">Esta página no existe.</h1>
+      <p class="t-entrada">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+      <div class="botones">
+        <a class="boton boton--principal" href="/">Ir al inicio</a>
+        <a class="boton boton--linea" href="/contacto/">Escríbenos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .no-existe {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--cabecera) + 48px);
+    padding-bottom: 96px;
+  }
+  .no-existe .contenedor {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .no-existe__cifra {
+    color: var(--noche-3);
+  }
+</style>

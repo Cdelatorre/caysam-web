@@ -1,0 +1,54 @@
+---
+// Hueco para la foto: una silueta en trama de puntos. Se sustituye por el retrato real cuando lo haya.
+interface Props {
+  iniciales: string;
+  semilla?: number;
+}
+const { iniciales, semilla = 1 } = Astro.props;
+const N = 26;
+const paso = 100 / N;
+const puntos: { x: number; y: number; r: number }[] = [];
+for (let j = 0; j < N; j++) {
+  for (let i = 0; i < N; i++) {
+    const x = (i + 0.5) * paso;
+    const y = (j + 0.5) * paso;
+    const cabeza = ((x - 50) / 17) ** 2 + ((y - 40 + semilla) / 20) ** 2;
+    const hombros = ((x - 50) / 38) ** 2 + ((y - 100) / 30) ** 2;
+    const dentro = cabeza < 1 || hombros < 1;
+    const luz = 1 - Math.min(1, Math.hypot(x - 34, y - 26) / 90);
+    const r = dentro ? 0.55 + luz * 1.35 : 0.42;
+    puntos.push({ x, y, r });
+  }
+}
+---
+
+<div class="retrato">
+  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+    {puntos.map((p) => <circle cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r={p.r.toFixed(2)} />)}
+  </svg>
+  <span class="retrato__iniciales t-dato">{iniciales}</span>
+</div>
+
+<style>
+  .retrato {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radio-tarjeta);
+    background: var(--panel-2);
+    overflow: hidden;
+    display: grid;
+    place-items: end center;
+  }
+  .retrato svg {
+    width: 100%;
+    height: auto;
+    fill: var(--texto);
+    opacity: 0.85;
+  }
+  .retrato__iniciales {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    color: var(--texto-2);
+  }
+</style>

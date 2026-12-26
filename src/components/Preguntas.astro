@@ -1,0 +1,100 @@
+---
+interface Props {
+  titulo?: string;
+  preguntas: { p: string; r: string }[];
+  tema?: 'crema' | 'piedra' | 'noche';
+}
+const { titulo = 'Preguntas frecuentes', preguntas, tema = 'crema' } = Astro.props;
+const id = `faq-${titulo.length}-${preguntas.length}`;
+---
+
+<section class={`seccion tema-${tema}`} aria-labelledby={id}>
+  <div class="contenedor faq">
+    <div class="faq__cabeza">
+      <h2 class="t-h2" id={id}>{titulo}</h2>
+      <p class="t-texto">
+        ¿No está tu pregunta? <a href="/contacto/" class="enlace">Escríbenos</a> y te contesta quien lo ha construido.
+      </p>
+    </div>
+    <div class="faq__lista">
+      {
+        preguntas.map((q) => (
+          <details class="faq__item">
+            <summary class="faq__pregunta">
+              <span>{q.p}</span>
+              <span class="faq__signo" aria-hidden="true" />
+            </summary>
+            <p class="faq__respuesta t-texto">{q.r}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 6vw, 112px);
+  }
+  .faq__cabeza {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+  .faq__item {
+    border-top: 1px solid var(--linea);
+  }
+  .faq__item:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .faq__pregunta {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    cursor: pointer;
+    font-size: var(--t-entrada);
+    font-weight: 520;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .faq__pregunta::-webkit-details-marker {
+    display: none;
+  }
+  .faq__signo {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    position: relative;
+  }
+  .faq__signo::before,
+  .faq__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.25s var(--suave);
+  }
+  .faq__signo::after {
+    transform: rotate(90deg);
+  }
+  .faq__item[open] .faq__signo::after {
+    transform: rotate(0deg);
+  }
+  .faq__respuesta {
+    padding: 0 0 26px;
+    max-width: 40em;
+  }
+  @media (max-width: 900px) {
+    .faq {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

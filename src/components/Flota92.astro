@@ -1,0 +1,140 @@
+---
+// Los 92 camiones del expediente de ejemplo (datos ficticios): 88 entran en el cálculo y 4 quedan fuera con su motivo.
+const fuera: Record<number, { motivo: string; ref: string }> = {
+  14: { motivo: 'Los km varían un 46 % entre antes y después: el límite es menos del 40 %.', ref: 'Anexo II.1.a' },
+  37: { motivo: 'Le falta un día de datos en los 90 días posteriores a la activación.', ref: 'Medición de 90 + 90 días' },
+  52: { motivo: 'Ahorro del 24,3 %, mayor que el 20 % que admite la ficha.', ref: 'Anexo II.1.b' },
+  79: { motivo: 'Sus repostajes del periodo no tienen registro automático: solo hay tickets.', ref: 'Registro de repostajes' },
+};
+const vehiculos = Array.from({ length: 92 }, (_, i) => ({ n: i + 1, fuera: fuera[i + 1] }));
+const pad = (n: number) => String(n).padStart(3, '0');
+---
+
+<div class="flota" data-flota>
+  <ul class="flota__rejilla" aria-label="92 camiones: 88 dentro del cálculo y 4 fuera">
+    {
+      vehiculos.map((v) =>
+        v.fuera ? (
+          <li>
+            <button
+              type="button"
+              class="flota__punto flota__punto--fuera"
+              data-motivo={v.fuera.motivo}
+              data-ref={v.fuera.ref}
+              data-nombre={`Vehículo ${pad(v.n)}`}
+              aria-label={`Vehículo ${pad(v.n)}, fuera del cálculo. ${v.fuera.motivo} ${v.fuera.ref}.`}
+            />
+          </li>
+        ) : (
+          <li class="flota__punto" aria-hidden="true" />
+        ),
+      )
+    }
+  </ul>
+  <div class="flota__leyenda">
+    <p class="flota__clave t-dato"><span class="flota__muestra"></span> Dentro del cálculo: 88</p>
+    <p class="flota__clave t-dato"><span class="flota__muestra flota__muestra--fuera"></span> Fuera, con su motivo: 4</p>
+  </div>
+  <div class="flota__motivo" aria-live="polite">
+    <p class="t-dato" data-nombre>Cuatro vehículos fuera</p>
+    <p class="flota__motivo-texto" data-texto>Pasa el cursor por los puntos vacíos o tócalos para ver por qué no entran.</p>
+    <p class="t-dato t-2" data-ref></p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flota]').forEach((raiz) => {
+    const nombre = raiz.querySelector<HTMLElement>('[data-nombre]')!;
+    const texto = raiz.querySelector<HTMLElement>('[data-texto]')!;
+    const ref = raiz.querySelector<HTMLElement>('[data-ref]')!;
+    const botones = raiz.querySelectorAll<HTMLButtonElement>('.flota__punto--fuera');
+    const mostrar = (b: HTMLButtonElement) => {
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      nombre.textContent = `${b.dataset.nombre}: fuera del cálculo`;
+      texto.textContent = b.dataset.motivo ?? '';
+      ref.textContent = b.dataset.ref ?? '';
+    };
+    botones.forEach((b) => {
+      b.addEventListener('mouseenter', () => mostrar(b));
+      b.addEventListener('focus', () => mostrar(b));
+      b.addEventListener('click', () => mostrar(b));
+    });
+  });
+</script>
+
+<style>
+  .flota {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 24px clamp(24px, 4vw, 72px);
+    align-items: start;
+  }
+  .flota__rejilla {
+    grid-row: span 2;
+    display: grid;
+    grid-template-columns: repeat(23, minmax(0, 1fr));
+    gap: clamp(6px, 0.9vw, 12px);
+  }
+  .flota__punto {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--texto);
+  }
+  button.flota__punto {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 2px solid var(--texto);
+    position: relative;
+  }
+  button.flota__punto::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+  button.flota__punto[aria-pressed='true'] {
+    border-color: var(--naranja);
+    background: rgb(255 138 61 / 0.25);
+  }
+  .flota__leyenda {
+    display: grid;
+    gap: 8px;
+  }
+  .flota__clave {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .flota__muestra {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--texto);
+  }
+  .flota__muestra--fuera {
+    background: transparent;
+    border: 2px solid var(--texto);
+  }
+  .flota__motivo {
+    border-top: 1px solid var(--linea);
+    padding-top: 16px;
+    display: grid;
+    gap: 8px;
+    min-height: 9.5em;
+    align-content: start;
+  }
+  .flota__motivo-texto {
+    font-size: var(--t-entrada);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 900px) {
+    .flota {
+      grid-template-columns: 1fr;
+    }
+    .flota__rejilla {
+      grid-row: auto;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+</style>

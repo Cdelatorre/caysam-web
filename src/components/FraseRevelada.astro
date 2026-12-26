@@ -1,0 +1,52 @@
+---
+// Frase que se enciende palabra a palabra al bajar. Sin movimiento, se ve entera desde el principio.
+interface Props {
+  texto: string;
+  tema?: 'noche' | 'crema' | 'piedra';
+}
+const { texto, tema = 'noche' } = Astro.props;
+const palabras = texto.split(' ');
+---
+
+<section class={`frase tema-${tema}`} data-frase>
+  <div class="contenedor">
+    <p class="frase__texto">
+      {palabras.map((p) => <span class="frase__palabra">{p} </span>)}
+    </p>
+  </div>
+</section>
+
+<script>
+  import { reducido, gsap } from '../scripts/movimiento';
+
+  if (!reducido) {
+    document.querySelectorAll<HTMLElement>('[data-frase]').forEach((raiz) => {
+      const palabras = raiz.querySelectorAll('.frase__palabra');
+      gsap.fromTo(
+        palabras,
+        { opacity: 0.18 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.12,
+          scrollTrigger: { trigger: raiz, start: 'top 75%', end: 'bottom 55%', scrub: true },
+        },
+      );
+    });
+  }
+</script>
+
+<style>
+  .frase {
+    padding-block: clamp(72px, 12vw, 200px);
+  }
+  .frase__texto {
+    font-size: clamp(2.25rem, 1.2rem + 4.6vw, 6rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 15em;
+    text-wrap: balance;
+  }
+</style>

@@ -1,0 +1,291 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroFlujo from '../components/HeroFlujo.astro';
+import Anillo360 from '../components/Anillo360.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Llamada from '../components/Llamada.astro';
+import { soluciones } from '../data/soluciones';
+
+const principios = [
+  { t: 'La IA propone; una persona decide.', d: 'Los agentes leen, ordenan y sugieren. Lo que cambia datos o sale fuera de la empresa lo valida alguien.' },
+  { t: 'Cada cifra se puede explicar.', d: 'Todo lo que calcula el sistema dice de dónde sale, para que puedas defenderlo ante un cliente o un auditor.' },
+  { t: 'Se conecta con lo que ya usas.', d: 'No te pedimos que cambies de CRM ni de ERP. Construimos alrededor, por API.' },
+  { t: 'Medimos las horas ahorradas.', d: 'Cada propuesta dice cuántas horas libera, y al cabo de unos meses comprobamos si se cumple.' },
+];
+
+const preguntas = [
+  {
+    p: '¿Cuánto tarda un desarrollo?',
+    r: 'Un prototipo con tus datos suele estar en dos o tres semanas. Un sistema completo depende del alcance; la propuesta lo dice por escrito antes de empezar.',
+  },
+  {
+    p: '¿Tengo que cambiar de CRM o de ERP?',
+    r: 'No. Nos conectamos a lo que ya usáis. Si una herramienta no tiene API, buscamos otra forma de leerla, como sus exportaciones o el correo.',
+  },
+  {
+    p: '¿Qué hacéis con nuestros datos?',
+    r: 'Los tratamos como encargados del tratamiento, en servidores dentro de la Unión Europea y con acceso solo para quien lo necesita. Antes de empezar firmamos el contrato de encargo.',
+  },
+  {
+    p: '¿Qué IA usáis?',
+    r: 'Sobre todo Claude, de Anthropic, para leer documentos y para los agentes. Elegimos el modelo según la tarea y nunca lo dejamos decidir solo lo que cambia datos.',
+  },
+  {
+    p: '¿Y después de la entrega?',
+    r: 'Seguimos: formación, soporte con quien lo programó y una revisión de las horas ahorradas. El 360 vuelve a empezar con la siguiente mejora.',
+  },
+];
+---
+
+<Base
+  titulo="Soluciones a medida"
+  descripcion="Desarrollos a medida para comercial, finanzas, datos y documentos, conectados al CRM y al ERP que ya usas. Con IA donde ahorra tiempo y una persona donde hace falta criterio."
+>
+  <section class="cabeza-sol tema-noche">
+    <div class="contenedor cabeza-sol__rejilla">
+      <div class="cabeza-sol__texto">
+        <h1 class="t-h1">Si se hace a mano, se puede construir.</h1>
+        <p class="t-entrada">
+          Desarrollos a medida conectados al CRM, al ERP y al correo que ya usas. Con inteligencia artificial donde ahorra
+          tiempo, y una persona donde hace falta criterio.
+        </p>
+        <div class="botones">
+          <a class="boton boton--principal" href="/contacto/">Cuéntanos tu caso</a>
+          <a class="boton boton--linea" href="#areas">Ver las seis áreas</a>
+        </div>
+      </div>
+      <div class="cabeza-sol__flujo">
+        <HeroFlujo fuentes={['CRM', 'ERP', 'Correo', 'Hojas de cálculo', 'Documentos', 'Webs y boletines']} salida="Un sistema que trabaja solo" />
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">El 360: seis fases que vuelven a empezar.</h2>
+        <p class="t-texto">
+          Así trabajamos en cada proyecto, también en el software de CAE. Elige una fase para ver qué hacemos y qué recibes.
+        </p>
+      </div>
+      <Anillo360 />
+    </div>
+  </section>
+
+  <section class="seccion tema-crema" id="areas">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Seis áreas donde se pierden horas.</h2>
+        <p class="t-texto">Ejemplos de lo que se puede construir. Cada empresa tiene los suyos: los encontramos en el diagnóstico.</p>
+      </div>
+      <ol class="areas">
+        {
+          soluciones.map((s) => (
+            <li class="area" id={s.id}>
+              <h3 class="t-h2 area__titulo">{s.titulo}</h3>
+              <p class="area__resumen t-entrada">{s.resumen}</p>
+              <dl class="area__detalle">
+                <div>
+                  <dt class="t-dato t-2">Por ejemplo</dt>
+                  <dd>{s.ejemplo}</dd>
+                </div>
+                <div>
+                  <dt class="t-dato t-2">Se conecta con</dt>
+                  <dd>{s.conecta}</dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Cuatro reglas que no cambiamos.</h2>
+        <p class="t-texto">Las aprendimos haciendo expedientes CAE, donde cada número se revisa. Valen para cualquier proyecto.</p>
+      </div>
+      <ul class="principios">
+        {
+          principios.map((p) => (
+            <li>
+              <h3 class="t-h3">{p.t}</h3>
+              <p class="t-texto">{p.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema">
+    <div class="contenedor diagnostico">
+      <div class="pila" style="--pila: 1.5rem">
+        <h2 class="t-h2">Empieza por un diagnóstico.</h2>
+        <p class="t-entrada">
+          Una sesión con quienes usan el CRM y el ERP a diario. Salimos con una lista de tareas manuales, las horas que se
+          van en cada una y lo que costaría automatizarlas.
+        </p>
+        <a class="boton boton--oscuro" href="/contacto/">Pide el diagnóstico</a>
+      </div>
+      <ol class="diagnostico__pasos">
+        <li>
+          <span class="t-dato t-2">Antes</span>
+          <p>Nos cuentas en una llamada a qué se dedica el equipo y qué herramientas usa.</p>
+        </li>
+        <li>
+          <span class="t-dato t-2">En la sesión</span>
+          <p>Vemos a las personas trabajar con sus pantallas y apuntamos cada paso que se repite.</p>
+        </li>
+        <li>
+          <span class="t-dato t-2">Después</span>
+          <p>Recibes un documento con lo que conviene automatizar primero, lo que no, y por qué.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <Preguntas preguntas={preguntas} tema="piedra" />
+
+  <Llamada
+    titulo="¿Qué tarea te gustaría no volver a hacer?"
+    texto="Cuéntanosla. Si se puede automatizar, te decimos cómo y cuántas horas liberaría. Si no, también te lo decimos."
+    boton="Cuéntanos tu caso"
+  />
+</Base>
+
+<style>
+  .cabeza-sol {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: var(--sep);
+  }
+  .cabeza-sol__rejilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 40px;
+    align-items: center;
+  }
+  .cabeza-sol__texto {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: 28px;
+  }
+  .cabeza-sol__flujo {
+    grid-column: 7 / -1;
+    height: clamp(320px, 44vh, 480px);
+  }
+  @media (max-width: 1000px) {
+    .cabeza-sol__texto,
+    .cabeza-sol__flujo {
+      grid-column: 1 / -1;
+    }
+    .cabeza-sol__flujo {
+      height: 340px;
+    }
+  }
+
+  .areas {
+    display: grid;
+  }
+  .area {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+      'titulo resumen'
+      'titulo detalle';
+    gap: 16px clamp(24px, 4vw, 72px);
+    padding-block: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--linea);
+  }
+  .area:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .area__titulo {
+    grid-area: titulo;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  }
+  .area__resumen {
+    grid-area: resumen;
+    color: var(--texto);
+  }
+  .area__detalle {
+    grid-area: detalle;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .area__detalle > div {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .area__detalle dd {
+    color: var(--texto-2);
+  }
+  @media (max-width: 800px) {
+    .area {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'titulo' 'resumen' 'detalle';
+    }
+    .area__detalle {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .principios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px clamp(16px, 2vw, 32px);
+  }
+  .principios li {
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  @media (max-width: 1000px) {
+    .principios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .principios {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .diagnostico {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(40px, 6vw, 112px);
+    align-items: start;
+  }
+  .diagnostico .boton {
+    justify-self: start;
+  }
+  .diagnostico__pasos {
+    display: grid;
+  }
+  .diagnostico__pasos li {
+    display: grid;
+    gap: 8px;
+    padding-block: 22px;
+    border-top: 1px solid var(--linea);
+  }
+  .diagnostico__pasos li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .diagnostico__pasos p {
+    font-size: var(--t-entrada);
+    line-height: 1.4;
+  }
+  @media (max-width: 900px) {
+    .diagnostico {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

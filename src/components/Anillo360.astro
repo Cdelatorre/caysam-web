@@ -1,0 +1,224 @@
+---
+// El 360: seis fases que vuelven a empezar. Cada fase dice qué hacemos y qué recibe el cliente.
+const fases = [
+  {
+    t: 'Entender',
+    hacemos: 'Nos sentamos con quien hace el trabajo y medimos cuántas horas se van en cada tarea.',
+    recibes: 'Un mapa del proceso con las horas que se pierden y dónde.',
+  },
+  {
+    t: 'Diseñar',
+    hacemos: 'Decidimos qué conviene automatizar y qué no, y cuánto tiempo ahorraría cada cosa.',
+    recibes: 'Una propuesta por escrito: alcance, plazos y horas que se liberan.',
+  },
+  {
+    t: 'Construir',
+    hacemos: 'Programamos en entregas cortas y te enseñamos cada una funcionando.',
+    recibes: 'Un prototipo con tus datos en pocas semanas.',
+  },
+  {
+    t: 'Conectar',
+    hacemos: 'Lo unimos al CRM, al ERP, al correo y a las API que ya usas.',
+    recibes: 'Un solo sistema, sin copiar datos de un programa a otro.',
+  },
+  {
+    t: 'Acompañar',
+    hacemos: 'Formamos al equipo y resolvemos lo que surge en el uso diario.',
+    recibes: 'Soporte directo con quien lo ha programado.',
+  },
+  {
+    t: 'Mejorar',
+    hacemos: 'Comparamos las horas reales con las previstas y ajustamos.',
+    recibes: 'Un informe de ahorro y la siguiente mejora, propuesta.',
+  },
+];
+const R = 150;
+const C = 180;
+// 60 puntos: 10 por fase, con un hueco entre fases
+const puntos = Array.from({ length: 60 }, (_, i) => {
+  const fase = Math.floor(i / 10);
+  const k = i % 10;
+  const a = ((fase * 60 + 4 + k * 5.8) * Math.PI) / 180 - Math.PI / 2;
+  return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), fase };
+});
+const inicioFase = (f: number) => {
+  const a = ((f * 60 + 4) * Math.PI) / 180 - Math.PI / 2;
+  return { x: C + R * Math.cos(a), y: C + R * Math.sin(a) };
+};
+---
+
+<div class="anillo" data-anillo>
+  <div class="anillo__grafico">
+    <svg viewBox="0 0 360 360" aria-hidden="true" focusable="false">
+      {puntos.map((p) => <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="3.1" class="anillo__punto" data-fase={p.fase} />)}
+      {
+        fases.map((_, f) => {
+          const p = inicioFase(f);
+          return <circle cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r="8" class="anillo__marca" data-marca={f} />;
+        })
+      }
+    </svg>
+    <div class="anillo__centro">
+      <p class="t-dato t-2" data-num>Fase 1 de 6</p>
+      <p class="anillo__titulo" data-titulo>{fases[0].t}</p>
+    </div>
+  </div>
+
+  <div class="anillo__lado">
+    <div class="anillo__botones" role="group" aria-label="Fases del 360">
+      {
+        fases.map((f, i) => (
+          <button type="button" class="anillo__boton" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="t-dato">{String(i + 1).padStart(2, '0')}</span> {f.t}
+          </button>
+        ))
+      }
+    </div>
+    <dl class="anillo__detalle" aria-live="polite">
+      <div>
+        <dt class="t-dato t-2">Qué hacemos</dt>
+        <dd class="t-h3" data-hacemos>{fases[0].hacemos}</dd>
+      </div>
+      <div>
+        <dt class="t-dato t-2">Qué recibes</dt>
+        <dd class="anillo__recibes" data-recibes>{fases[0].recibes}</dd>
+      </div>
+    </dl>
+  </div>
+  <script is:inline type="application/json" data-fases set:html={JSON.stringify(fases)} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-anillo]').forEach((raiz) => {
+    const fases = JSON.parse(raiz.querySelector('[data-fases]')!.textContent!) as { t: string; hacemos: string; recibes: string }[];
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('.anillo__boton')];
+    const num = raiz.querySelector<HTMLElement>('[data-num]')!;
+    const titulo = raiz.querySelector<HTMLElement>('[data-titulo]')!;
+    const hacemos = raiz.querySelector<HTMLElement>('[data-hacemos]')!;
+    const recibes = raiz.querySelector<HTMLElement>('[data-recibes]')!;
+    function activar(i: number) {
+      raiz.style.setProperty('--fase', String(i));
+      raiz.dataset.fase = String(i);
+      botones.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      num.textContent = `Fase ${i + 1} de 6`;
+      titulo.textContent = fases[i].t;
+      hacemos.textContent = fases[i].hacemos;
+      recibes.textContent = fases[i].recibes;
+    }
+    botones.forEach((b, i) => b.addEventListener('click', () => activar(i)));
+    activar(0);
+  });
+</script>
+
+<style>
+  .anillo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+  }
+  .anillo__grafico {
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+    justify-self: center;
+  }
+  .anillo__punto {
+    fill: currentColor;
+    opacity: 0.22;
+    transition: opacity 0.35s var(--suave);
+  }
+  .anillo__marca {
+    fill: var(--naranja);
+    opacity: 0;
+    transition: opacity 0.35s var(--suave);
+  }
+  .anillo__centro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 6px;
+  }
+  .anillo__titulo {
+    font-size: clamp(1.75rem, 1rem + 2.4vw, 3rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 540;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .anillo__lado {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+  .anillo__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .anillo__boton {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    background: transparent;
+    font-weight: 540;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s;
+  }
+  .anillo__boton:hover {
+    border-color: currentColor;
+  }
+  .anillo__boton[aria-pressed='true'] {
+    background: var(--texto);
+    color: var(--fondo);
+    border-color: var(--texto);
+  }
+  .anillo__detalle {
+    display: grid;
+    gap: 24px;
+    min-height: 15em;
+    align-content: start;
+  }
+  .anillo__detalle > div {
+    display: grid;
+    gap: 8px;
+    border-top: 1px solid var(--linea);
+    padding-top: 14px;
+  }
+  .anillo__recibes {
+    font-size: var(--t-entrada);
+    color: var(--texto-2);
+  }
+  /* fase activa: sus puntos y los anteriores encendidos, marca naranja al inicio */
+  .anillo[data-fase='0'] .anillo__punto[data-fase='0'],
+  .anillo[data-fase='1'] .anillo__punto:is([data-fase='0'], [data-fase='1']),
+  .anillo[data-fase='2'] .anillo__punto:is([data-fase='0'], [data-fase='1'], [data-fase='2']),
+  .anillo[data-fase='3'] .anillo__punto:not([data-fase='4'], [data-fase='5']),
+  .anillo[data-fase='4'] .anillo__punto:not([data-fase='5']),
+  .anillo[data-fase='5'] .anillo__punto {
+    opacity: 1;
+  }
+  .anillo[data-fase='0'] [data-marca='0'],
+  .anillo[data-fase='1'] [data-marca='1'],
+  .anillo[data-fase='2'] [data-marca='2'],
+  .anillo[data-fase='3'] [data-marca='3'],
+  .anillo[data-fase='4'] [data-marca='4'],
+  .anillo[data-fase='5'] [data-marca='5'] {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .anillo {
+      grid-template-columns: 1fr;
+    }
+    .anillo__grafico {
+      max-width: 340px;
+    }
+  }
+</style>

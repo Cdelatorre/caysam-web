@@ -1,0 +1,384 @@
+---
+import Base from '../layouts/Base.astro';
+import Llamada from '../components/Llamada.astro';
+import fichas from '../data/fichas.json';
+
+const sectores = [
+  { id: 'residencial', nombre: 'Residencial' },
+  { id: 'terciario', nombre: 'Terciario' },
+  { id: 'industria', nombre: 'Industria' },
+  { id: 'transporte', nombre: 'Transporte' },
+  { id: 'agropecuario', nombre: 'Agropecuario' },
+];
+const nombreSector = Object.fromEntries(sectores.map((s) => [s.id, s.nombre]));
+const cuenta = (campo: 'sector' | 'estado', v: string) => fichas.filter((f) => f[campo] === v).length;
+const estados = [
+  { id: 'calcula', nombre: 'Calcula', texto: 'Cálculo oficial y documentos, de principio a fin' },
+  { id: 'estima', nombre: 'Estima', texto: 'Estima el ahorro; el cálculo oficial está en desarrollo' },
+  { id: 'catalogo', nombre: 'En catálogo', texto: 'Cargada con su PDF oficial, lista para modelar' },
+];
+const nombreEstado = Object.fromEntries(estados.map((e) => [e.id, e.nombre]));
+---
+
+<Base
+  titulo="Las 119 fichas"
+  descripcion="Las 119 fichas vigentes del catálogo de CAE del MITECO, por sector, y lo que el software de CAYSAM hace hoy con cada una."
+>
+  <section class="cabeza-fichas tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-fichas__texto">
+        <h1 class="t-h1">Las 119 fichas del catálogo, en un solo sitio.</h1>
+        <p class="t-entrada">
+          Cada punto es una ficha vigente del MITECO. La de conducción eficiente en flotas ya calcula de principio a fin;
+          cinco de residencial estiman el ahorro; el resto está cargado con su PDF oficial.
+        </p>
+      </div>
+      <div class="mapa" aria-hidden="true">
+        {
+          sectores.map((s) => (
+            <div class="mapa__sector">
+              <p class="t-dato t-2">
+                {s.nombre} <span class="nums">{cuenta('sector', s.id)}</span>
+              </p>
+              <div class="mapa__puntos">
+                {fichas
+                  .filter((f) => f.sector === s.id)
+                  .map((f) => (
+                    <span class={`mapa__punto mapa__punto--${f.estado}`} title={`${f.codigo}: ${f.titulo}`} />
+                  ))}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <ul class="leyenda t-dato">
+        {
+          estados.map((e) => (
+            <li>
+              <span class={`mapa__punto mapa__punto--${e.id}`} />
+              {e.nombre}: {e.texto} (<span class="nums">{cuenta('estado', e.id)}</span>)
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema" aria-labelledby="buscar-titulo">
+    <div class="contenedor">
+      <h2 class="solo-lector" id="buscar-titulo">Buscar fichas</h2>
+      <form class="filtros" data-filtros role="search" aria-label="Filtrar fichas">
+        <label class="filtros__buscar">
+          <span class="t-dato t-2">Buscar por código o título</span>
+          <input type="search" name="q" placeholder="TRA020, bomba de calor, iluminación…" autocomplete="off" />
+        </label>
+        <fieldset class="filtros__grupo">
+          <legend class="t-dato t-2">Sector</legend>
+          <div class="filtros__chips">
+            <label class="chip"><input type="radio" name="sector" value="" checked /><span>Todos</span></label>
+            {
+              sectores.map((s) => (
+                <label class="chip">
+                  <input type="radio" name="sector" value={s.id} />
+                  <span>
+                    {s.nombre} <span class="nums t-2">{cuenta('sector', s.id)}</span>
+                  </span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset class="filtros__grupo">
+          <legend class="t-dato t-2">En el software</legend>
+          <div class="filtros__chips">
+            <label class="chip"><input type="radio" name="estado" value="" checked /><span>Todas</span></label>
+            {
+              estados.map((e) => (
+                <label class="chip">
+                  <input type="radio" name="estado" value={e.id} />
+                  <span>{e.nombre}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </form>
+
+      <p class="recuento t-peq" aria-live="polite" data-recuento>119 fichas</p>
+
+      <ul class="fichas" data-lista>
+        {
+          fichas.map((f) => (
+            <li class="ficha" data-sector={f.sector} data-estado={f.estado} data-texto={`${f.codigo} ${f.titulo}`.toLowerCase()}>
+              <span class="ficha__codigo">{f.codigo}</span>
+              <span class="ficha__titulo">{f.titulo}</span>
+              <span class="ficha__meta t-dato t-2">
+                {nombreSector[f.sector]}, {f.version}
+              </span>
+              <span
+                class={`estado ${f.estado === 'calcula' ? 'estado--activo' : f.estado === 'estima' ? 'estado--hecho' : 'estado--pendiente'}`}
+              >
+                {nombreEstado[f.estado]}
+              </span>
+              {f.url ? (
+                <a class="ficha__pdf enlace t-peq" href={f.url} rel="noopener" target="_blank">
+                  PDF oficial<span class="solo-lector"> de {f.codigo} (se abre en otra pestaña)</span>
+                </a>
+              ) : (
+                <span />
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <div class="vacio" data-vacio hidden>
+        <p class="t-h3">Ninguna ficha coincide con la búsqueda.</p>
+        <p class="t-texto">Prueba con otro término o quita algún filtro.</p>
+        <button type="button" class="boton boton--linea" data-limpiar>Quitar filtros</button>
+      </div>
+      <p class="t-dato t-2 fuente">
+        Fuente: catálogo de fichas vigentes del MITECO. Los títulos son los oficiales.
+      </p>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="¿Tu ficha todavía no calcula? Dinos cuál."
+    texto="Priorizamos las fichas que piden nuestros clientes. Si tienes expedientes de una en concreto, la modelamos con su PDF oficial y tus casos reales."
+    boton="Pide una ficha"
+  />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-lista] > li')];
+  const recuento = document.querySelector<HTMLElement>('[data-recuento]')!;
+  const vacio = document.querySelector<HTMLElement>('[data-vacio]')!;
+  const quitarTildes = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function filtrar() {
+    const datos = new FormData(form);
+    const q = quitarTildes(String(datos.get('q') ?? '').trim().toLowerCase());
+    const sector = String(datos.get('sector') ?? '');
+    const estado = String(datos.get('estado') ?? '');
+    let n = 0;
+    for (const li of items) {
+      const ok =
+        (!sector || li.dataset.sector === sector) &&
+        (!estado || li.dataset.estado === estado) &&
+        (!q || quitarTildes(li.dataset.texto ?? '').includes(q));
+      li.hidden = !ok;
+      if (ok) n++;
+    }
+    recuento.textContent = n === 1 ? '1 ficha' : `${n} fichas`;
+    vacio.hidden = n > 0;
+  }
+  form.addEventListener('input', filtrar);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('[data-limpiar]')?.addEventListener('click', () => {
+    form.reset();
+    filtrar();
+    form.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
+  });
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) {
+    (form.elements.namedItem('q') as HTMLInputElement).value = params.get('q')!;
+    filtrar();
+  }
+</script>
+
+<style>
+  .cabeza-fichas {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: clamp(64px, 8vw, 120px);
+  }
+  .cabeza-fichas__texto {
+    display: grid;
+    gap: 24px;
+    max-width: 52rem;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+  .mapa {
+    display: grid;
+    grid-template-columns: 44fr 38fr 28fr 7fr 4fr;
+    gap: clamp(16px, 2vw, 32px);
+    align-items: end;
+  }
+  .mapa__sector {
+    display: grid;
+    gap: 12px;
+  }
+  .mapa__puntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(5px, 0.6vw, 9px);
+  }
+  .mapa__punto {
+    display: inline-block;
+    width: clamp(12px, 1.4vw, 20px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid rgb(246 244 239 / 0.45);
+    flex: none;
+  }
+  .mapa__punto--estima {
+    background: var(--crema);
+    border-color: var(--crema);
+  }
+  .mapa__punto--calcula {
+    background: var(--naranja);
+    border-color: var(--naranja);
+    box-shadow: 0 0 0 4px rgb(255 138 61 / 0.25);
+  }
+  .leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--linea);
+  }
+  .leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .leyenda .mapa__punto {
+    width: 12px;
+  }
+  @media (max-width: 900px) {
+    .mapa {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .filtros {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--linea);
+  }
+  .filtros__buscar {
+    display: grid;
+    gap: 8px;
+    max-width: 640px;
+  }
+  .filtros__buscar input {
+    min-height: 56px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    background: #fff;
+    font-size: var(--t-entrada);
+  }
+  .filtros__buscar input:focus-visible {
+    outline: 2px solid var(--noche);
+    outline-offset: 2px;
+  }
+  .filtros__grupo {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .filtros__grupo legend {
+    margin-bottom: 10px;
+  }
+  .filtros__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    position: relative;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chip > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    font-weight: 520;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+  .chip input:checked + span {
+    background: var(--noche);
+    color: var(--crema);
+    border-color: var(--noche);
+  }
+  .chip input:checked + span .t-2 {
+    color: var(--niebla);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--noche);
+    outline-offset: 3px;
+  }
+  .chip:hover > span {
+    border-color: var(--noche);
+  }
+  .recuento {
+    margin-block: 20px 8px;
+    color: var(--texto-2);
+  }
+  .ficha {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) 11rem 9.5rem 7rem;
+    align-items: center;
+    gap: 8px 20px;
+    padding-block: 16px;
+    border-top: 1px solid var(--linea);
+  }
+  .ficha[hidden] {
+    display: none;
+  }
+  .ficha__codigo {
+    font-stretch: var(--ancho-dato);
+    font-weight: 620;
+    font-size: var(--t-entrada);
+    letter-spacing: 0.01em;
+  }
+  .ficha__titulo {
+    max-width: 52em;
+  }
+  .ficha__pdf {
+    justify-self: end;
+  }
+  .vacio {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding-block: 48px;
+    border-top: 1px solid var(--linea);
+  }
+  .fuente {
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) {
+    .ficha {
+      grid-template-columns: 6rem minmax(0, 1fr);
+    }
+    .ficha__meta {
+      grid-column: 2;
+    }
+    .ficha .estado {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .ficha__pdf {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+</style>

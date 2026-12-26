@@ -1,0 +1,324 @@
+---
+import Base from '../layouts/Base.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Llamada from '../components/Llamada.astro';
+
+const tuyo = [
+  'Decidir si el cliente merece la pena',
+  'Elegir la fecha de activación con el cliente',
+  'Resolver los casos dudosos de la ficha',
+  'Hablar con la verificadora',
+  'Revisar, firmar y presentar',
+];
+const delSoftware = [
+  'Traer la flota y sus datos diarios',
+  'Cuadrar km, litros y repostajes',
+  'Aplicar la fórmula y los filtros del Anexo II',
+  'Leer facturas y certificados y cruzarlos con la flota',
+  'Rellenar PLA, Anexo I y FOR1, y montar el ZIP',
+];
+const roles = [
+  { t: 'Técnico', d: 'Da de alta el expediente, importa la flota, revisa los avisos y confirma lo que ha leído la IA.' },
+  { t: 'Revisor', d: 'Repasa el cálculo y lo congela. Solo el revisor puede hacerlo, y lo congelado ya no cambia.' },
+  { t: 'Dirección', d: 'Ve el estado de todos los expedientes, los MWh previstos y lo que bloquea cada uno.' },
+];
+const formas = [
+  {
+    t: 'Piloto',
+    para: 'Para probar con un cliente real.',
+    incluye: ['Un expediente de transporte de principio a fin', 'Acompañamiento nuestro en cada paso', 'Medición de las horas reales frente a las de hoy'],
+    boton: 'Propón un cliente',
+  },
+  {
+    t: 'Despacho',
+    para: 'Para el uso diario de tu equipo.',
+    incluye: ['Expedientes sin límite de las fichas que calculan', 'Usuarios por papel: técnico, revisor y dirección', 'Soporte con quien lo ha programado'],
+    boton: 'Pide condiciones',
+  },
+  {
+    t: 'A medida',
+    para: 'Para fichas o conexiones propias.',
+    incluye: ['Modelado de la ficha que más tramitas', 'Conexión con tu telemetría, CRM o ERP', 'Tus plantillas e informes con tu marca'],
+    boton: 'Cuéntanos qué necesitas',
+  },
+];
+const preguntas = [
+  {
+    p: '¿Mis técnicos tienen que aprender mucho?',
+    r: 'El recorrido es el mismo que ya hacéis: alta, flota, medición, cálculo, revisión y entrega. En una sesión de formación se hace un expediente entero.',
+  },
+  {
+    p: '¿Qué ve la verificadora?',
+    r: 'Lo mismo que hoy, pero sin huecos: documentos oficiales con las mismas cifras, adjuntos con los nombres del FOR1 y un informe que explica cada vehículo excluido con su referencia.',
+  },
+  {
+    p: '¿Puedo usar mis plantillas o mi marca?',
+    r: 'Las plantillas oficiales se rellenan tal cual. El informe del gestor y la propuesta de viabilidad pueden llevar tu marca.',
+  },
+  {
+    p: '¿Y los datos de mis clientes?',
+    r: 'Son tuyos. Nosotros los tratamos como encargados, en servidores dentro de la Unión Europea, y los conductores van seudonimizados.',
+  },
+  {
+    p: '¿Cuánto cuesta?',
+    r: 'Depende del número de expedientes y de las fichas que uses. El piloto sirve para medirlo: con las horas reales sobre la mesa, te proponemos un precio.',
+  },
+];
+---
+
+<Base
+  titulo="Para consultoras de CAE"
+  descripcion="Software para consultoras de eficiencia energética que tramitan CAE: más expedientes con el mismo equipo, sin perder el control técnico."
+>
+  <section class="cabeza-con tema-noche">
+    <div class="contenedor cabeza-con__rejilla">
+      <div class="cabeza-con__texto">
+        <p class="t-dato t-2">Para consultoras de eficiencia energética</p>
+        <h1 class="t-h1">Más expedientes con el mismo equipo.</h1>
+        <p class="t-entrada">
+          El software prepara el expediente con la fórmula oficial y los filtros de la ficha. Tu técnico revisa, decide y
+          firma. Lo que antes eran semanas de Excel se queda en horas de revisión.
+        </p>
+        <div class="botones">
+          <a class="boton boton--principal" href="/contacto/">Pide una demo</a>
+          <a class="boton boton--linea" href="/software-cae/#estimador">Calcula un cliente</a>
+        </div>
+      </div>
+      <figure class="reloj" aria-label="Horas de técnico por expediente: 40 hoy, 8 con la herramienta. Estimación propia.">
+        <div class="reloj__fila">
+          <span class="t-dato t-2">Hoy, por expediente</span>
+          <span class="reloj__cifra">40 h</span>
+          <span class="reloj__puntos" aria-hidden="true">{Array.from({ length: 40 }, () => <i />)}</span>
+        </div>
+        <div class="reloj__fila">
+          <span class="t-dato t-2">Con la herramienta</span>
+          <span class="reloj__cifra">8 h</span>
+          <span class="reloj__puntos reloj__puntos--ahora" aria-hidden="true">{Array.from({ length: 8 }, () => <i />)}</span>
+        </div>
+        <figcaption class="t-dato t-2">Estimación propia para unos 100 vehículos. Se confirmará en el piloto.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Lo que sigue siendo tuyo, y lo que ya no.</h2>
+        <p class="t-texto">El criterio técnico no se automatiza. El trabajo de copiar, cuadrar y rellenar, sí.</p>
+      </div>
+      <div class="reparto">
+        <div class="reparto__col">
+          <h3 class="t-h3">Tu equipo</h3>
+          <ul class="lista-filetes">{tuyo.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="reparto__col reparto__col--software">
+          <h3 class="t-h3">El software</h3>
+          <ul class="lista-filetes">{delSoftware.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Cada persona, con su papel.</h2>
+        <p class="t-texto">Nadie ve ni toca más de lo que le corresponde, y queda registrado quién hizo qué.</p>
+      </div>
+      <ol class="roles">
+        {
+          roles.map((r, i) => (
+            <li class="rol">
+              <span class="t-dato t-2">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="t-h2 rol__titulo">{r.t}</h3>
+              <p class="t-texto">{r.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Tres formas de empezar.</h2>
+        <p class="t-texto">La mayoría empieza por el piloto: un cliente real, con nosotros al lado, y las horas medidas.</p>
+      </div>
+      <ul class="formas">
+        {
+          formas.map((f, i) => (
+            <li class={`forma ${i === 0 ? 'forma--destacada' : ''}`}>
+              <h3 class="t-h2">{f.t}</h3>
+              <p class="t-entrada">{f.para}</p>
+              <ul class="forma__lista">
+                {f.incluye.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              <a class={`boton ${i === 0 ? 'boton--principal' : 'boton--linea'} forma__boton`} href="/contacto/">
+                {f.boton}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Preguntas preguntas={preguntas} />
+
+  <Llamada
+    titulo="Trae un cliente. Te devolvemos su estimación."
+    texto="Con cinco datos de su flota te enseñamos los MWh de los tres escenarios y los vehículos en riesgo de quedar fuera."
+    boton="Pide una demo"
+  />
+</Base>
+
+<style>
+  .cabeza-con {
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-bottom: var(--sep);
+  }
+  .cabeza-con__rejilla {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 48px;
+    align-items: end;
+  }
+  .cabeza-con__texto {
+    grid-column: 1 / span 7;
+    display: grid;
+    gap: 24px;
+  }
+  .reloj {
+    grid-column: 9 / -1;
+    margin: 0;
+    display: grid;
+    gap: 28px;
+  }
+  .reloj__fila {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    align-items: baseline;
+    border-top: 1px solid var(--linea);
+    padding-top: 16px;
+  }
+  .reloj__cifra {
+    font-size: clamp(2.5rem, 1.4rem + 3vw, 4.5rem);
+    font-stretch: var(--ancho-marca);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+  .reloj__puntos {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 6px;
+  }
+  .reloj__puntos i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--crema);
+  }
+  .reloj__puntos--ahora i {
+    background: var(--naranja);
+  }
+  @media (max-width: 1000px) {
+    .cabeza-con__texto,
+    .reloj {
+      grid-column: 1 / -1;
+    }
+    .reloj {
+      max-width: 520px;
+    }
+  }
+
+  .reparto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2vw, 32px);
+  }
+  .reparto__col {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+    padding: clamp(24px, 3vw, 48px);
+    border-radius: var(--radio-panel);
+    background: #fff;
+  }
+  .reparto__col--software {
+    background: var(--noche);
+    color: var(--crema);
+    --linea: rgb(246 244 239 / 0.16);
+  }
+  .reparto__col li {
+    font-size: var(--t-entrada);
+    line-height: 1.35;
+  }
+  @media (max-width: 800px) {
+    .reparto {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(16px, 2vw, 32px);
+  }
+  .rol {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  .rol__titulo {
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+  }
+  @media (max-width: 900px) {
+    .roles {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .formas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .forma {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radio-panel);
+    border: 1px solid var(--linea);
+  }
+  .forma--destacada {
+    background: var(--noche-2);
+    border-color: transparent;
+  }
+  .forma__lista {
+    display: grid;
+    gap: 0;
+  }
+  .forma__lista li {
+    padding-block: 12px;
+    border-top: 1px solid var(--linea);
+    color: var(--texto-2);
+  }
+  .forma__boton {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+  @media (max-width: 1000px) {
+    .formas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
