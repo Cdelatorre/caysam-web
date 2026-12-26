@@ -1,0 +1,256 @@
+---
+// Una semana de oficina de 40 horas: cada punto es un cuarto de hora. Semana ilustrativa, no medida en un cliente.
+// Lo repetitivo (14 h) se enciende en naranja; al elegir una tarea, solo quedan encendidos sus puntos.
+const tareas = [
+  { id: 'copiar', t: 'Copiar datos entre programas', h: 4 },
+  { id: 'buscar', t: 'Buscar documentos e información', h: 3 },
+  { id: 'informes', t: 'Preparar informes a mano', h: 3 },
+  { id: 'esperar', t: 'Pedir datos por correo y esperar respuesta', h: 2 },
+  { id: 'cuadrar', t: 'Revisar y cuadrar cifras', h: 2 },
+];
+const dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+// [día, primer cuarto de hora, cuartos, tarea]
+const bloques: [number, number, number, string][] = [
+  [0, 0, 8, 'informes'],
+  [0, 14, 4, 'copiar'],
+  [0, 24, 2, 'buscar'],
+  [1, 2, 4, 'copiar'],
+  [1, 12, 4, 'esperar'],
+  [1, 26, 2, 'buscar'],
+  [2, 0, 4, 'copiar'],
+  [2, 8, 4, 'buscar'],
+  [2, 18, 4, 'cuadrar'],
+  [3, 4, 4, 'copiar'],
+  [3, 20, 4, 'esperar'],
+  [3, 28, 4, 'buscar'],
+  [4, 4, 4, 'cuadrar'],
+  [4, 24, 4, 'informes'],
+];
+const rejilla: string[][] = dias.map(() => Array(32).fill(''));
+for (const [d, ini, n, t] of bloques) for (let k = 0; k < n; k++) rejilla[d][ini + k] = t;
+const horas = Array.from({ length: 8 }, (_, h) => h);
+const totalRepetitivo = tareas.reduce((s, t) => s + t.h, 0);
+---
+
+<div class="semana" data-semana>
+  <figure class="semana__figura">
+    <div class="semana__rejilla" aria-hidden="true">
+      <span class="semana__eje t-dato t-2">9:00</span>
+      <span class="semana__eje semana__eje--fin t-dato t-2">17:00</span>
+      {
+        rejilla.map((fila, d) => (
+          <div class="semana__fila">
+            <span class="semana__dia t-dato t-2">{dias[d].slice(0, 1)}</span>
+            <span class="semana__puntos">
+              {horas.map((h) => (
+                <span class="semana__hora">
+                  {fila.slice(h * 4, h * 4 + 4).map((t) => (
+                    <i class:list={['semana__punto', { 'semana__punto--rep': t }]} data-t={t || undefined} />
+                  ))}
+                </span>
+              ))}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    <figcaption class="solo-lector">
+      Semana de 40 horas en la que {totalRepetitivo} horas se dedican a tareas repetitivas: {
+        tareas.map((t) => `${t.t.toLowerCase()}, ${t.h} horas`).join('; ')
+      }.
+    </figcaption>
+  </figure>
+
+  <div class="semana__lado">
+    <p class="semana__total">
+      <span class="t-cifra nums">{totalRepetitivo} h</span>
+      <span class="t-texto">de 40 se van en tareas que un sistema puede hacer solo o casi solo.</span>
+    </p>
+    <ul class="semana__tareas" role="list">
+      {
+        tareas.map((t) => (
+          <li>
+            <button type="button" class="semana__tarea" data-tarea={t.id} aria-pressed="false">
+              <span class="semana__muestra" aria-hidden="true" />
+              <span class="semana__tarea-texto">{t.t}</span>
+              <span class="t-dato nums">{t.h} h</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="t-dato t-2">Semana ilustrativa. En el diagnóstico la medimos con tu equipo.</p>
+  </div>
+</div>
+
+<script>
+  import { reducido, gsap } from '../scripts/movimiento';
+
+  document.querySelectorAll<HTMLElement>('[data-semana]').forEach((raiz) => {
+    const botones = [...raiz.querySelectorAll<HTMLButtonElement>('[data-tarea]')];
+    const elegir = (id: string | null) => {
+      raiz.dataset.elegida = id ?? '';
+      botones.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tarea === id)));
+      raiz.querySelectorAll<HTMLElement>('.semana__punto--rep').forEach((p) => {
+        p.classList.toggle('es-elegido', id !== null && p.dataset.t === id);
+      });
+    };
+    botones.forEach((b) => {
+      b.addEventListener('click', () => elegir(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.tarea!));
+      b.addEventListener('mouseenter', () => {
+        if (!raiz.dataset.elegida) raiz.dataset.vista = b.dataset.tarea!;
+        raiz.querySelectorAll<HTMLElement>('.semana__punto--rep').forEach((p) => p.classList.toggle('es-visto', p.dataset.t === b.dataset.tarea));
+      });
+      b.addEventListener('mouseleave', () => {
+        delete raiz.dataset.vista;
+        raiz.querySelectorAll('.es-visto').forEach((p) => p.classList.remove('es-visto'));
+      });
+    });
+
+    // Un solo momento: al entrar en pantalla, lo repetitivo se enciende de izquierda a derecha
+    if (reducido) return;
+    raiz.dataset.animado = '';
+    const reps = raiz.querySelectorAll('.semana__punto--rep');
+    new IntersectionObserver(
+      ([e], obs) => {
+        if (!e.isIntersecting) return;
+        obs.disconnect();
+        gsap.to(reps, {
+          backgroundColor: '#ff8a3d',
+          opacity: 1,
+          duration: 0.35,
+          ease: 'power1.out',
+          stagger: { each: 0.012, from: 'start' },
+          onComplete: () => {
+            gsap.set(reps, { clearProps: 'backgroundColor,opacity' });
+            delete raiz.dataset.animado;
+          },
+        });
+      },
+      { threshold: 0.45 },
+    ).observe(raiz.querySelector('.semana__rejilla')!);
+  });
+</script>
+
+<style>
+  .semana {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 40px clamp(32px, 5vw, 96px);
+    align-items: center;
+  }
+  .semana__rejilla {
+    position: relative;
+    display: grid;
+    gap: clamp(10px, 1.4vw, 18px);
+    padding-top: 28px;
+  }
+  .semana__eje {
+    position: absolute;
+    top: 0;
+    left: 2.2em;
+  }
+  .semana__eje--fin {
+    left: auto;
+    right: 0;
+  }
+  .semana__fila {
+    display: grid;
+    grid-template-columns: 1.6em 1fr;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .semana__puntos {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: clamp(6px, 0.9vw, 14px);
+  }
+  .semana__hora {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(2px, 0.35vw, 6px);
+  }
+  .semana__punto {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--texto);
+    opacity: 0.16;
+    transition:
+      opacity 0.25s var(--suave),
+      transform 0.25s var(--suave);
+  }
+  .semana__punto--rep {
+    background: var(--naranja);
+    opacity: 1;
+  }
+  .semana[data-animado] .semana__punto--rep {
+    background: var(--texto);
+    opacity: 0.16;
+  }
+  .semana[data-elegida]:not([data-elegida='']) .semana__punto--rep:not(.es-elegido),
+  .semana[data-vista] .semana__punto--rep:not(.es-visto) {
+    opacity: 0.22;
+  }
+  .semana__punto.es-elegido,
+  .semana__punto.es-visto {
+    transform: scale(1.25);
+  }
+
+  .semana__lado {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+  .semana__total {
+    display: grid;
+    gap: 10px;
+  }
+  .semana__total .t-cifra {
+    font-size: clamp(3.5rem, 1.6rem + 5vw, 6.5rem);
+  }
+  .semana__tareas {
+    display: grid;
+  }
+  .semana__tareas li {
+    border-top: 1px solid var(--linea);
+  }
+  .semana__tareas li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .semana__tarea {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 12px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-size: var(--t-peq);
+  }
+  .semana__muestra {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--texto);
+  }
+  .semana__tarea:hover .semana__tarea-texto {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .semana__tarea[aria-pressed='true'] {
+    font-weight: 600;
+  }
+  .semana__tarea[aria-pressed='true'] .semana__muestra {
+    background: var(--naranja);
+    border-color: var(--naranja);
+  }
+  @media (max-width: 1000px) {
+    .semana {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,377 @@
+---
+// El método 360 al bajar: el anillo se completa grado a grado y cada 60° empieza una fase.
+// Con «reducir movimiento» (o sin JavaScript) se ve el anillo completo y las seis fases abiertas.
+import { fases } from '../data/metodo';
+
+interface Props {
+  titulo?: string;
+  entrada?: string;
+  tema?: 'noche' | 'piedra';
+}
+const {
+  titulo = 'Damos la vuelta completa: de entender el problema a mejorarlo cada trimestre.',
+  entrada = 'No entregamos un programa y desaparecemos. Cada fase deja algo por escrito, y la última alimenta la siguiente vuelta.',
+  tema = 'noche',
+} = Astro.props;
+
+const C = 200;
+const R = 172;
+const puntos = Array.from({ length: 72 }, (_, i) => {
+  const a = ((i * 5 - 90) * Math.PI) / 180;
+  return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), g: i * 5, inicio: i % 12 === 0 };
+});
+const etiquetas = fases.map((f, i) => {
+  const a = ((i * 60 + 30 - 90) * Math.PI) / 180;
+  return { t: f.t, x: C + (R - 48) * Math.cos(a), y: C + (R - 48) * Math.sin(a) };
+});
+const n2 = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class={`r360 tema-${tema}`} data-r360 aria-labelledby="r360-titulo">
+  <div class="r360__fijo">
+    <div class="contenedor r360__dentro">
+      <div class="r360__cabeza">
+        <h2 class="t-h2" id="r360-titulo">{titulo}</h2>
+        <p class="t-texto">{entrada}</p>
+      </div>
+
+      <div class="r360__cuerpo">
+        <div class="r360__grafico">
+          <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false" data-svg>
+            {
+              puntos.map((p) => (
+                <circle
+                  cx={p.x.toFixed(1)}
+                  cy={p.y.toFixed(1)}
+                  r={p.inicio ? 4.6 : 3}
+                  class:list={['r360__punto', { 'r360__punto--inicio': p.inicio }]}
+                  style={`--a:${p.g}`}
+                />
+              ))
+            }
+            {
+              etiquetas.map((e, i) => (
+                <text x={e.x.toFixed(1)} y={e.y.toFixed(1)} class="r360__etiqueta" style={`--a:${i * 60}`}>
+                  {e.t}
+                </text>
+              ))
+            }
+            <g class="r360__cabezal">
+              <circle cx={C} cy={C - R} r="9" />
+            </g>
+          </svg>
+          <div class="r360__centro">
+            <p class="r360__grados nums" data-grados>360°</p>
+            <p class="t-dato t-2" data-estado>Seis fases y vuelta a empezar</p>
+          </div>
+        </div>
+
+        <ol class="r360__fases">
+          {
+            fases.map((f, i) => (
+              <li class="r360__fase" data-fase-i={i}>
+                <button type="button" class="r360__ir" data-ir={i}>
+                  <span class="t-dato r360__num">{n2(i + 1)}</span>
+                  <span class="r360__nombre">{f.t}</span>
+                  <span class="t-dato t-2 r360__dur">{f.duracion}</span>
+                </button>
+                <div class="r360__detalle">
+                  <p class="r360__hacemos">{f.hacemos}</p>
+                  <p class="t-peq t-2">
+                    <strong class="r360__clave">Recibes:</strong> {f.recibes}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { reducido, ScrollTrigger, lenis } from '../scripts/movimiento';
+
+  document.querySelectorAll<HTMLElement>('[data-r360]').forEach((raiz) => {
+    if (reducido) return;
+    const svg = raiz.querySelector<SVGSVGElement>('[data-svg]')!;
+    const grados = raiz.querySelector<HTMLElement>('[data-grados]')!;
+    const estado = raiz.querySelector<HTMLElement>('[data-estado]')!;
+    const items = [...raiz.querySelectorAll<HTMLElement>('[data-fase-i]')];
+    const nombres = items.map((li) => li.querySelector('.r360__nombre')!.textContent!);
+    raiz.dataset.animado = '';
+    let activa = -1;
+
+    function pintar(p: number) {
+      const g = Math.min(360, Math.max(0, p * 380));
+      svg.style.setProperty('--g', g.toFixed(1));
+      grados.textContent = `${Math.round(g)}°`;
+      const f = Math.min(5, Math.floor(g / 60));
+      estado.textContent = g >= 360 ? 'Y vuelta a empezar' : `Fase ${f + 1} de 6: ${nombres[f]}`;
+      raiz.dataset.completo = g >= 360 ? 'si' : 'no';
+      if (f !== activa) {
+        activa = f;
+        items.forEach((li, i) => {
+          li.classList.toggle('es-activa', i === f);
+          li.classList.toggle('es-hecha', i < f);
+        });
+      }
+    }
+
+    const st = ScrollTrigger.create({
+      trigger: raiz,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => pintar(self.progress),
+    });
+    pintar(0);
+
+    raiz.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const i = Number(b.dataset.ir);
+        const objetivo = st.start + (st.end - st.start) * (((i * 60 + 30) / 360) * (360 / 380));
+        if (lenis) lenis.scrollTo(objetivo, { duration: 1.1 });
+        else window.scrollTo({ top: objetivo, behavior: 'smooth' });
+      });
+    });
+  });
+</script>
+
+<style>
+  .r360 {
+    --alto-recorrido: 380vh;
+  }
+  .r360__fijo {
+    padding-block: var(--sep);
+  }
+  .r360__dentro {
+    display: grid;
+    gap: clamp(28px, 5vh, 64px);
+  }
+  .r360__cabeza {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(16px, 2vw, 32px);
+    row-gap: 16px;
+    align-items: end;
+  }
+  .r360__cabeza h2 {
+    grid-column: 1 / span 8;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem);
+  }
+  .r360__cabeza p {
+    grid-column: 9 / span 4;
+  }
+  .r360__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(32px, 6vw, 112px);
+    align-items: center;
+  }
+
+  .r360__grafico {
+    position: relative;
+    width: min(100%, 56vh, 500px);
+    justify-self: center;
+  }
+  .r360__punto {
+    fill: currentColor;
+  }
+  .r360__punto--inicio {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .r360__etiqueta {
+    fill: var(--texto-2);
+    font-size: 12px;
+    font-weight: 540;
+    font-stretch: 90%;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .r360__cabezal {
+    display: none;
+  }
+  .r360__cabezal circle {
+    fill: var(--naranja);
+  }
+  .r360__centro {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 22%;
+  }
+  .r360__grados {
+    font-size: clamp(3rem, 1.6rem + 4.6vw, 6rem);
+    font-stretch: var(--ancho-marca);
+    font-weight: 560;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+  }
+
+  .r360__fases {
+    display: grid;
+  }
+  .r360__fase {
+    border-top: 1px solid var(--linea);
+  }
+  .r360__fase:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .r360__ir {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2.6em 1fr auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+  }
+  .r360__nombre {
+    font-size: var(--t-h3);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .r360__ir:hover .r360__nombre {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+  }
+  .r360__detalle {
+    display: grid;
+    gap: 10px;
+    padding: 0 0 18px calc(2.6em + 12px);
+  }
+  .r360__hacemos {
+    font-size: var(--t-entrada);
+    line-height: 1.4;
+    max-width: 30em;
+  }
+  .r360__clave {
+    color: var(--texto);
+    font-weight: 600;
+  }
+
+  /* Con movimiento: el bloque se queda fijo y el anillo se completa al bajar */
+  .r360[data-animado] {
+    height: var(--alto-recorrido);
+  }
+  .r360[data-animado] .r360__fijo {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: calc(var(--cabecera) + 16px) 32px;
+  }
+  .r360[data-animado] .r360__dentro {
+    width: 100%;
+  }
+  .r360[data-animado] .r360__punto {
+    opacity: clamp(0.16, calc(0.16 + (var(--g) - var(--a)) * 0.21), 1);
+  }
+  .r360[data-animado] .r360__etiqueta {
+    opacity: clamp(0.35, calc(0.35 + (var(--g) - var(--a)) * 0.05), 1);
+  }
+  .r360[data-animado] .r360__cabezal {
+    display: block;
+    transform-box: view-box;
+    transform-origin: 200px 200px;
+    transform: rotate(calc(var(--g) * 1deg));
+  }
+  .r360[data-animado][data-completo='si'] .r360__cabezal {
+    display: none;
+  }
+  .r360[data-animado] .r360__fase:not(.es-activa) .r360__detalle {
+    display: none;
+  }
+  .r360[data-animado] .r360__fase:not(.es-activa) .r360__nombre {
+    color: var(--texto-2);
+  }
+  .r360[data-animado] .r360__fase.es-hecha .r360__num::before {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 0.05em;
+  }
+  .r360[data-animado] .r360__fase.es-activa .r360__num {
+    color: var(--texto);
+  }
+
+  @media (max-height: 760px) and (min-width: 901px) {
+    .r360[data-animado] .r360__cabeza p {
+      display: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .r360__cabeza h2,
+    .r360__cabeza p {
+      grid-column: 1 / -1;
+    }
+    .r360__cuerpo {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .r360__grafico {
+      width: min(100%, 360px);
+    }
+    .r360[data-animado] .r360__cabeza p {
+      display: none;
+    }
+    .r360[data-animado] .r360__cabeza h2 {
+      font-size: clamp(1.5rem, 1rem + 2.4vw, 2rem);
+    }
+    .r360[data-animado] .r360__grafico {
+      width: min(62vw, 34vh, 280px);
+    }
+    /* números en fila y solo el texto de la fase activa */
+    .r360[data-animado] .r360__fases {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      column-gap: 6px;
+    }
+    .r360[data-animado] .r360__fase {
+      display: contents;
+    }
+    .r360[data-animado] .r360__ir {
+      grid-row: 1;
+      grid-template-columns: 1fr;
+      justify-items: center;
+      padding: 10px 0;
+      border-top: 2px solid var(--linea);
+    }
+    .r360[data-animado] .r360__fase.es-activa .r360__ir,
+    .r360[data-animado] .r360__fase.es-hecha .r360__ir {
+      border-top-color: currentColor;
+    }
+    .r360[data-animado] .r360__nombre,
+    .r360[data-animado] .r360__dur {
+      display: none;
+    }
+    .r360[data-animado] .r360__fase.es-hecha .r360__num::before {
+      display: none;
+    }
+    .r360[data-animado] .r360__detalle {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      padding: 12px 0 0;
+    }
+    .r360[data-animado] .r360__hacemos {
+      font-size: var(--t-base);
+    }
+  }
+</style>

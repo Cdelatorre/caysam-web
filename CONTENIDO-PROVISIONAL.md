@@ -1,6 +1,6 @@
 # Contenido provisional
 
-Todo lo que hay en esta lista se inventó para maquetar la web y **hay que confirmarlo o cambiarlo antes de publicarla**. Lo demás sale de la presentación «EPSA · Software de CAE, residencial y desarrollos a medida» (23/12/2026) o del catálogo oficial del MITECO.
+Todo lo que hay en esta lista se inventó para maquetar la web y **hay que confirmarlo o cambiarlo antes de publicarla**. Lo demás sale de la presentación «EPSA · Software de CAE, residencial y desarrollos a medida» (23/12/2026).
 
 ## Bloquea la publicación
 
@@ -8,41 +8,42 @@ Todo lo que hay en esta lista se inventó para maquetar la web y **hay que confi
 |---|---|---|
 | Titular legal (razón social, NIF, domicilio, registro) | `src/pages/legal/*` (marcado como `[PENDIENTE]`) | Decidir a nombre de quién va la web |
 | Textos legales | Aviso legal, privacidad y cookies | Revisión de un abogado; plazos de conservación y lista de encargados |
-| Nombre de EPSA y «En piloto con EPSA» | Inicio, software de CAE, empresas, nosotros | Permiso de EPSA para usar su nombre |
+| Nombre de EPSA | Caso CAE (`src/data/casos.ts`), Nosotros, biografía de Javier | Permiso escrito de EPSA. La página de casos dice que los proyectos se cuentan «con su permiso»: tiene que ser verdad antes de publicar |
 | Dominio `caysam.es` y correo `hola@caysam.es` | `src/data/sitio.ts`, `astro.config.mjs` | Registrar el dominio y crear el buzón |
-| Formulario de contacto | `src/pages/contacto.astro` | Hoy abre el programa de correo del visitante (`mailto:`). Si se quiere envío directo, hace falta un servicio de formularios o un endpoint |
+| Formulario de contacto y envío del diagnóstico | `contacto.astro`, `diagnostico.astro` | Hoy abren el programa de correo del visitante (`mailto:`). Para envío directo hace falta un servicio de formularios o un endpoint |
 
 ## Personas y terceros
 
-- **Fotos del equipo**: hay un retrato de puntos de relleno (`RetratoPuntos.astro`). Faltan las fotos y el visto bueno de Ángel, Carlos y Javier para salir con su cifra.
-- **Biografías**: reescritas sin nombres de empresas. Telefónica, Movistar Plus+, Valum y Movildata **no se nombran** hasta tener permiso escrito; donde salían, se describen de forma genérica.
-- **Proyectos**: el caso de la sociedad de tasación (9.878 gestiones en septiembre de 2026) y el de la aplicación de televisión son experiencia personal. Confirmar con cada uno qué se puede contar. Se ha quitado a propósito la fecha de la próxima versión de la app, que salía en la presentación.
+- **Fotos del equipo**: hay un retrato de puntos de relleno (`RetratoPuntos.astro`). Faltan las fotos y el visto bueno de Ángel, Carlos y Javier para salir con su nombre y su cifra.
+- **Biografías** (`src/data/equipo.ts`): sin nombres de empresas. Telefónica, Movistar Plus+, Valum y Movildata **no se nombran** hasta tener permiso escrito.
+- **Casos de «Experiencia del equipo»** (tasación y aplicación de televisión): la cifra sale de la presentación, pero el «punto de partida» y «qué se construyó» son genéricos e inventados. Ángel y Carlos tienen que validarlos y comprobar qué permiten contar sus contratos actuales. Se ha quitado a propósito la fecha de la próxima versión de la app, que salía en la presentación.
 
 ## Oferta y compromisos (inventados)
 
-- **Tres formas de empezar** (Piloto, Despacho, A medida) en `consultores.astro`. Sin precios.
-- **El 360** y sus seis fases (Entender, Diseñar, Construir, Conectar, Acompañar, Mejorar) en `Anillo360.astro`.
-- **Diagnóstico** en una sesión, en `soluciones.astro`.
-- **Compromisos** («Hablas con quien programa», «Propuestas por escrito, con horas», «Tus datos siguen siendo tuyos») en `nosotros.astro`.
-- **Reglas** de `soluciones.astro` (la IA propone y una persona decide, etc.).
-- **Plazos**: «prototipo en dos o tres semanas», «respondemos en un día laborable».
-- **Ejemplos de las seis áreas** en `src/data/soluciones.ts`: son ilustrativos, no proyectos entregados.
+- **Los seis servicios** y todo su contenido (ejemplos, «hoy / con CAYSAM», señales, qué construimos, qué medimos y preguntas) en `src/data/servicios.ts`. Son ilustrativos, no proyectos entregados.
+- **Las seis fases del 360** y sus plazos («1 a 2 semanas», «3 a 10 semanas»…) en `src/data/metodo.ts`.
+- **Tres formas de trabajar** (proyecto cerrado, equipo por meses, mantenimiento y mejora) y **lo que no hacemos** en `metodo.astro`. Sin precios.
+- **Llamada de diagnóstico gratuita** de 30 minutos («es gratis y no te compromete a nada») en varias páginas.
+- **Principios** (`servicios/index.astro`) y **compromisos** (`nosotros.astro`).
+- **Sectores** y **áreas de empresa** (`src/data/sectores.ts`, `src/data/areas.ts`): situaciones habituales, no clientes.
+- **Plazos**: «las automatizaciones sencillas, entre dos y tres semanas», «respondemos en un día laborable».
 
 ## Afirmaciones que hay que poder sostener
 
-- «Servidores dentro de la Unión Europea» y «conductores seudonimizados» (preguntas frecuentes de varias páginas). La presentación lista el entorno definitivo en la UE como pendiente.
-- «Firmamos el contrato de encargo antes de empezar».
-- «Usamos sobre todo Claude, de Anthropic».
-- «Hoy se conecta por API con una plataforma de telemetría».
+- «Servidores dentro de la Unión Europea» (preguntas de servicios y compromisos de Nosotros).
+- «Trabajamos con proveedores que no usan tus datos para entrenar sus modelos» (preguntas de IA).
+- «No subcontratamos el desarrollo» y «quien diseña la solución es quien la programa».
+- «El código, los datos y la documentación quedan a tu nombre».
 
 ## Cifras
 
-- **Expediente de demostración**: 92 camiones, 88 dentro y 1.492,7 MWh/año salen de la presentación (datos ficticios). Inventados para la web: el detalle del vehículo 017, los cuatro motivos de exclusión de `Flota92.astro`, los consumos de 32,4 y 30,5 l/100 km, y la serie diaria del gráfico de 180 días.
-- **Horas**: 40 h → 8 h y 768/1.920/3.840 h son la estimación propia de la presentación y se presentan como tal.
-- **Estimador**: usa la fórmula de TRA020 V2.0 y los factores de conversión de la app (`engine/reference.py`). Es una estimación, y lo dice.
+- **Semana de 40 horas** (`Semana40.astro`): las 14 horas repetitivas y su reparto son ilustrativos, y lo dice.
+- **Calculadora** (`diagnostico.astro`): los escenarios del 30, 50 y 70 % automatizable y las 1.720 horas al año por persona son supuestos propios. Se presenta como estimación orientativa.
+- **Caso CAE**: las 8 h frente a 40 son la estimación de la presentación y se presentan como tal; 119 fichas y 6 pasos salen de la presentación. Los 180 días y los 92 camiones son el expediente de demostración con datos ficticios (los cuatro motivos de exclusión y la serie diaria se inventaron para la web).
+- **9.878 gestiones** y **9 años**: salen de la presentación.
 
 ## Pendiente técnico
 
 - Imagen para compartir en redes (`og:image`).
 - Analítica: no hay ninguna, y por eso no hay aviso de cookies. Si se añade, hace falta el aviso.
-- Capturas reales de la app: ahora hay fragmentos de interfaz hechos en HTML.
+- `astro check` no se ha pasado (requiere instalar `@astrojs/check`).

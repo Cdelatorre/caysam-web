@@ -1,38 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroFlujo from '../components/HeroFlujo.astro';
-import Linea180 from '../components/Linea180.astro';
+import Semana40 from '../components/Semana40.astro';
 import FraseRevelada from '../components/FraseRevelada.astro';
-import Flota92 from '../components/Flota92.astro';
-import Anillo360 from '../components/Anillo360.astro';
+import Recorrido360 from '../components/Recorrido360.astro';
+import SelectorArea from '../components/SelectorArea.astro';
 import RetratoPuntos from '../components/RetratoPuntos.astro';
 import Llamada from '../components/Llamada.astro';
 import { equipo } from '../data/equipo';
-import { soluciones } from '../data/soluciones';
+import { servicios } from '../data/servicios';
+import { casos, tipoCaso } from '../data/casos';
+import { sectores } from '../data/sectores';
 
-const capacidades = [
-  { t: 'Conocimiento técnico', d: 'Fichas CAE, normativa y lo que revisa la verificadora.' },
-  { t: 'Programación', d: 'Plataformas web, aplicaciones y conexiones por API.' },
-  { t: 'Inteligencia artificial', d: 'Lectura de documentos y agentes, siempre con la revisión de una persona.' },
-  { t: 'Nuevas herramientas', d: 'Vemos dónde se pierden horas, lo proponemos y lo construimos.' },
-];
+const temasCaso = ['tema-noche', 'tema-piedra', 'tema-noche'];
 ---
 
 <Base
   titulo="CAYSAM"
-  descripcion="CAYSAM construye software para consultoras y empresas: el software que hace los expedientes CAE y desarrollos a medida conectados al CRM y al ERP."
+  descripcion="CAYSAM revisa cómo trabaja tu empresa y construye lo que falta: automatización, inteligencia artificial, software a medida e integraciones para cualquier área."
 >
   <section class="portada tema-noche">
     <div class="contenedor portada__rejilla">
       <div class="portada__texto">
-        <h1 class="t-h1">Lo que tu equipo hace a mano, convertido en software.</h1>
+        <h1 class="t-h1">Revisamos cómo trabaja tu empresa y construimos lo que falta.</h1>
         <p class="t-entrada">
-          Plataformas, integraciones y agentes de IA para consultoras y empresas. Empezamos por lo más laborioso: los
-          expedientes de Certificados de Ahorro Energético.
+          Automatización, inteligencia artificial, software a medida e integraciones para cualquier área: comercial,
+          operaciones, finanzas, personas o dirección. Del diagnóstico al uso diario, y después seguimos mejorándolo.
         </p>
         <div class="botones">
-          <a class="boton boton--principal" href="/contacto/">Hablemos</a>
-          <a class="boton boton--linea" href="/software-cae/">Ver el software de CAE</a>
+          <a class="boton boton--principal" href="/diagnostico/">Pide un diagnóstico</a>
+          <a class="boton boton--linea" href="/servicios/">Ver servicios</a>
         </div>
       </div>
       <div class="portada__flujo">
@@ -45,84 +42,33 @@ const capacidades = [
   <section class="seccion tema-crema">
     <div class="contenedor">
       <div class="cabeza-seccion">
-        <h2 class="t-h2">Entendemos el trabajo y lo convertimos en herramientas.</h2>
+        <h2 class="t-h2">¿Dónde se va la semana de tu equipo?</h2>
         <p class="t-texto">
-          Una parte del equipo viene del ahorro energético y la otra del software. Sabemos qué revisa una verificadora y
-          también cómo se conecta una API.
+          En una semana de oficina, buena parte del tiempo se dedica a mover información de un sitio a otro. Es lo primero
+          que medimos, porque es lo primero que se puede recuperar.
         </p>
       </div>
-      <ul class="capacidades">
-        {
-          capacidades.map((c) => (
-            <li>
-              <h3 class="t-h3">{c.t}</h3>
-              <p class="t-texto">{c.d}</p>
-            </li>
-          ))
-        }
-      </ul>
+      <Semana40 />
     </div>
   </section>
 
-  <Linea180 />
-  <FraseRevelada texto="Los 180 días de medición no se acortan. El trabajo del consultor, sí." />
+  <FraseRevelada texto="Casi ninguna empresa necesita más programas. Necesita que los que ya tiene trabajen juntos." />
 
   <section class="seccion tema-crema">
     <div class="contenedor">
       <div class="cabeza-seccion">
-        <h2 class="t-h2">Un expediente de ejemplo, con 92 camiones.</h2>
+        <h2 class="t-h2">Seis formas de quitar trabajo manual.</h2>
         <p class="t-texto">
-          El software hace el trabajo técnico. El consultor revisa, decide y consigue las firmas.
-          <a href="/software-cae/" class="enlace">Cómo funciona</a>
+          Casi siempre se combinan: una automatización necesita una integración, y unos buenos datos necesitan las dos.
+          <a href="/servicios/" class="enlace">Ver todos los servicios</a>
         </p>
       </div>
-      <dl class="cifras">
-        <div>
-          <dt class="t-texto">camiones traídos de la telemetría, con su equipo y su historial</dt>
-          <dd class="t-cifra">92</dd>
-        </div>
-        <div>
-          <dt class="t-texto">entran en el cálculo; los otros 4 quedan fuera, cada uno con su motivo</dt>
-          <dd class="t-cifra">88</dd>
-        </div>
-        <div>
-          <dt class="t-texto">MWh al año certificables, con el cálculo cerrado y el paquete listo</dt>
-          <dd class="t-cifra">1.492,7</dd>
-        </div>
-      </dl>
-      <Flota92 />
-      <p class="t-dato t-2 nota">Expediente de demostración con datos ficticios.</p>
-    </div>
-  </section>
-
-  <section class="seccion tema-piedra">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">360: del diagnóstico al uso diario.</h2>
-        <p class="t-texto">
-          No entregamos un programa y desaparecemos. Entendemos el proceso, lo construimos, lo conectamos con lo que ya
-          usas y seguimos midiendo si de verdad ahorra horas.
-        </p>
-      </div>
-      <Anillo360 />
-    </div>
-  </section>
-
-  <section class="seccion tema-crema">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">Lo que hemos hecho con los CAE se puede hacer en comercial, finanzas y datos.</h2>
-        <p class="t-texto">
-          Desarrollos a medida conectados al CRM y al ERP que ya utilizas.
-          <a href="/soluciones/" class="enlace">Ver las soluciones</a>
-        </p>
-      </div>
-      <ul class="soluciones lista-filetes">
+      <ul class="servicios lista-filetes">
         {
-          soluciones.map((s) => (
+          servicios.map((s) => (
             <li>
-              <a href={`/soluciones/#${s.id}`} class="soluciones__fila">
-                <span class="t-h3">{s.titulo}</span>
+              <a href={`/servicios/${s.slug}/`} class="servicios__fila">
+                <span class="servicios__titulo">{s.titulo}</span>
                 <span class="t-texto">{s.resumen}</span>
               </a>
             </li>
@@ -132,34 +78,86 @@ const capacidades = [
     </div>
   </section>
 
-  <section class="seccion seccion--pegada-arriba tema-crema">
-    <div class="contenedor caminos">
-      <a href="/consultores/" class="camino tema-noche">
-        <span class="t-dato t-2">Para consultoras de CAE</span>
-        <span class="t-h2">Más expedientes con el mismo equipo.</span>
-        <span class="t-texto">
-          El software prepara el expediente con la fórmula oficial y los filtros de la ficha. Tu técnico revisa y firma.
-        </span>
-        <span class="boton boton--principal camino__boton">Ver cómo trabaja una consultora</span>
-      </a>
-      <a href="/empresas/" class="camino tema-piedra">
-        <span class="t-dato t-2">Para empresas</span>
-        <span class="t-h2">Certifica tu ahorro y deja de copiar datos a mano.</span>
-        <span class="t-texto">
-          Si tu flota o tus edificios ahorran energía, ese ahorro se puede certificar. Y lo que tu equipo hace a mano, se
-          puede automatizar.
-        </span>
-        <span class="boton boton--oscuro camino__boton">Ver qué ganas como empresa</span>
-      </a>
+  <Recorrido360 />
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Elige un área de tu empresa.</h2>
+        <p class="t-texto">Lo que solemos encontrar en cada una y lo que construimos para resolverlo.</p>
+      </div>
+      <SelectorArea />
     </div>
   </section>
 
-  <section class="seccion tema-crema equipo-portada">
+  <section class="seccion tema-crema">
     <div class="contenedor">
       <div class="cabeza-seccion">
-        <h2 class="t-h2">Quién construye esto.</h2>
+        <h2 class="t-h2">Casos.</h2>
         <p class="t-texto">
-          Tres personas que entienden el trabajo antes de programarlo. <a href="/nosotros/" class="enlace">Conócenos</a>
+          Un proyecto de CAYSAM y dos experiencias del equipo antes de fundarla.
+          <a href="/casos/" class="enlace">Ver todos los casos</a>
+        </p>
+      </div>
+      <ol class="pila-casos">
+        {
+          casos.map((c, i) => (
+            <li class={`caso-tarjeta ${temasCaso[i]}`} style={`--i:${i}`}>
+              <a href={`/casos/${c.slug}/`} class="caso-tarjeta__enlace">
+                <div class="caso-tarjeta__arriba">
+                  <span class="t-dato t-2">{c.sector}</span>
+                  <span class={`estado ${c.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[c.tipo]}</span>
+                </div>
+                <div class="caso-tarjeta__cuerpo">
+                  <p class="caso-tarjeta__cifra">
+                    <span class="t-cifra nums">{c.cifras[0].valor}</span>
+                    <span class="t-peq t-2">{c.cifras[0].texto}</span>
+                  </p>
+                  <div class="caso-tarjeta__texto">
+                    <h3 class="t-h3">{c.titulo}</h3>
+                    <p class="t-texto">{c.resumen}</p>
+                    <span class="enlace">Leer el caso</span>
+                  </div>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">El mismo método en cualquier sector.</h2>
+        <p class="t-texto">
+          Lo que cambia de un sector a otro son los documentos y las normas. Las horas perdidas copiando datos se parecen
+          mucho. <a href="/sectores/" class="enlace">Ver sectores</a>
+        </p>
+      </div>
+      <ul class="sectores-lista">
+        {
+          sectores.map((s) => (
+            <li>
+              <a href={`/sectores/#${s.id}`} class:list={['sectores-lista__item', { 'con-caso': s.caso }]}>{s.nombre}{s.caso && <span class="solo-lector"> (con caso publicado)</span>}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sectores-clave t-dato t-2">
+        <span class="sectores-clave__muestra" aria-hidden="true"></span> Con caso publicado
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Quién está detrás.</h2>
+        <p class="t-texto">
+          Procesos, software y producto. La persona que te escucha en el diagnóstico es la que lo construye.
+          <a href="/nosotros/" class="enlace">Conócenos</a>
         </p>
       </div>
       <ul class="equipo">
@@ -184,7 +182,7 @@ const capacidades = [
 
   <Llamada
     titulo="Cuéntanos qué se hace a mano en tu empresa."
-    texto="Una llamada de 30 minutos. Si vemos algo que merezca la pena construir, te lo proponemos por escrito con las horas que ahorraría."
+    texto="Una llamada de 30 minutos. Si vemos algo que merezca la pena construir, te lo proponemos por escrito con las horas que liberaría."
   />
 </Base>
 
@@ -233,111 +231,143 @@ const capacidades = [
     }
   }
 
-  .capacidades {
+  .servicios__fila {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 clamp(16px, 2vw, 32px);
-  }
-  .capacidades li {
-    border-top: 1px solid var(--linea);
-    padding-top: 20px;
-    display: grid;
-    gap: 12px;
-    align-content: start;
-  }
-  @media (max-width: 900px) {
-    .capacidades {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 32px;
-    }
-  }
-  @media (max-width: 560px) {
-    .capacidades {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .cifras {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.7fr);
-    gap: 0 clamp(16px, 2vw, 32px);
-    margin-bottom: clamp(56px, 7vw, 104px);
-  }
-  .cifras > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: 16px;
-    border-top: 1px solid var(--linea);
-    padding-top: 20px;
-  }
-  .cifras dt {
-    max-width: 18em;
-    font-size: var(--t-peq);
-  }
-  .cifras dd {
-    font-size: clamp(3.25rem, 1.2rem + 6.4vw, 7.5rem);
-  }
-  .nota {
-    margin-top: 32px;
-  }
-  @media (max-width: 900px) {
-    .cifras {
-      grid-template-columns: 1fr;
-      row-gap: 28px;
-    }
-  }
-
-  .soluciones__fila {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 8px 32px;
     align-items: baseline;
     text-decoration: none;
     transition: padding-left 0.3s var(--suave);
   }
-  .soluciones__fila:hover {
-    padding-left: 12px;
+  .servicios__titulo {
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
   }
-  .soluciones__fila:hover .t-h3 {
+  .servicios__fila:hover {
+    padding-left: 14px;
+  }
+  .servicios__fila:hover .servicios__titulo {
     text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.16em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
   }
-  @media (max-width: 700px) {
-    .soluciones__fila {
+  @media (max-width: 760px) {
+    .servicios__fila {
       grid-template-columns: 1fr;
     }
   }
 
-  .caminos {
+  /* Casos: tarjetas que se apilan al bajar */
+  .pila-casos {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(12px, 1.6vw, 24px);
+    gap: clamp(16px, 2vw, 24px);
   }
-  .camino {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: clamp(28px, 4vw, 64px);
+  .caso-tarjeta {
+    position: sticky;
+    top: calc(var(--cabecera) + 16px + var(--i) * 18px);
     border-radius: var(--radio-panel);
+    box-shadow: 0 -1px 0 rgb(14 23 38 / 0.06);
+  }
+  .caso-tarjeta__enlace {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    padding: clamp(24px, 3.6vw, 56px);
+    min-height: clamp(380px, 34vw, 480px);
     text-decoration: none;
-    min-height: clamp(420px, 40vw, 560px);
   }
-  .camino .t-h2 {
-    max-width: 11em;
+  .caso-tarjeta__arriba {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
   }
-  .camino__boton {
-    margin-top: auto;
-    align-self: flex-start;
+  .caso-tarjeta__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: end;
+  }
+  .caso-tarjeta__cifra {
+    display: grid;
+    gap: 12px;
+  }
+  .caso-tarjeta__cifra .t-peq {
+    max-width: 22em;
+  }
+  .caso-tarjeta__texto {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .caso-tarjeta__enlace:hover .enlace {
+    text-decoration-color: currentColor;
   }
   @media (max-width: 900px) {
-    .caminos {
+    .caso-tarjeta {
+      position: static;
+    }
+    .caso-tarjeta__cuerpo {
       grid-template-columns: 1fr;
     }
-    .camino {
-      min-height: 0;
-    }
+  }
+
+  /* Sectores: lista grande que corre como un párrafo */
+  .sectores-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 0.5em;
+    font-size: clamp(1.75rem, 1rem + 3vw, 4rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+  .sectores-lista li {
+    display: flex;
+  }
+  .sectores-lista li:not(:last-child)::after {
+    content: ',';
+    color: var(--texto-2);
+  }
+  .sectores-lista__item {
+    color: var(--texto-2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .sectores-lista__item.con-caso {
+    color: var(--texto);
+  }
+  .sectores-lista__item.con-caso::before {
+    content: '';
+    display: inline-block;
+    width: 0.24em;
+    height: 0.24em;
+    margin-right: 0.18em;
+    border-radius: 50%;
+    background: var(--naranja);
+    vertical-align: 0.24em;
+  }
+  .sectores-lista__item:hover {
+    color: var(--texto);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .sectores-clave {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .sectores-clave__muestra {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--naranja);
   }
 
   .equipo {

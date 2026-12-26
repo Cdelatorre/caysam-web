@@ -25,8 +25,8 @@ Una sola familia, **Archivo** (variable, OFL, servida desde la propia web), que 
 
 ## Principios
 
-1. **Los puntos son datos.** Cada trama representa algo real: los 180 días de medición, los 92 camiones, las 119 fichas o las fases del 360.
-2. **Una cosa se mueve a la vez.** La portada (el flujo hacia el punto naranja) y los 180 días al bajar. Nada de animar la entrada de cada sección.
+1. **Los puntos son datos.** Cada trama representa algo: los cuartos de hora de una semana de trabajo, los grados del 360, los 180 días de medición o los 92 camiones del caso CAE.
+2. **Una cosa se mueve a la vez.** La portada (el flujo hacia el punto naranja), la semana que se enciende una sola vez y el 360 al bajar. Nada de animar la entrada de cada sección.
 3. **Cada cifra dice de dónde sale.** Los datos ficticios y las estimaciones se marcan como tales.
 4. **Los estados nunca se comunican solo con color.** La etiqueta `.estado` lleva forma (círculo lleno, vacío o discontinuo) y texto.
 5. **Accesible por defecto.** Con «reducir movimiento» no hay desplazamiento suave ni secciones fijas: todo se ve en su estado final. El foco siempre es visible y los objetivos táctiles miden 44 px o más.
@@ -35,12 +35,14 @@ Una sola familia, **Archivo** (variable, OFL, servida desde la propia web), que 
 
 | Componente | Qué hace |
 |---|---|
-| `HeroFlujo` | Lienzo: fuentes dispersas que convergen en el punto naranja y salen ordenadas |
-| `Linea180` | Los 180 días de TRA020, fijos al bajar, con los seis pasos del expediente |
+| `HeroFlujo` | Lienzo: fuentes dispersas (hojas de cálculo, correos, ERP…) que convergen en el punto naranja y salen ordenadas |
+| `Semana40` | Una semana de 40 horas en cuartos de hora; lo repetitivo se enciende en naranja y cada tarea se puede aislar |
+| `Recorrido360` | El método 360 fijo al bajar: el anillo se completa grado a grado y cada 60° empieza una fase |
+| `SelectorArea` | Pestañas por área de la empresa (accesibles con flechas, Inicio y Fin) |
+| `CabezaPagina` | Cabecera de las páginas interiores con miga de pan |
 | `FraseRevelada` | Una frase que se enciende palabra a palabra al bajar |
-| `Flota92` | Los 92 camiones; los 4 excluidos explican su motivo al pasar o tocar |
-| `Anillo360` | Las seis fases del 360, con lo que hacemos y lo que recibes |
-| `Estimador` | Viabilidad TRA020 en tres escenarios, con los factores de la app |
+| `Linea180` | Los 180 días de la ficha TRA020, fijos al bajar (solo en el caso CAE) |
+| `Flota92` | Los 92 camiones; los 4 excluidos explican su motivo (solo en el caso CAE) |
 | `Preguntas` | Preguntas frecuentes con `<details>` |
 | `Llamada` | Bloque naranja de cierre con una sola acción |
 | `RetratoPuntos` | Hueco para las fotos del equipo |

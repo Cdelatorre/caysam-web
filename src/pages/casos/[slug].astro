@@ -1,0 +1,225 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabezaPagina from '../../components/CabezaPagina.astro';
+import Linea180 from '../../components/Linea180.astro';
+import Flota92 from '../../components/Flota92.astro';
+import Llamada from '../../components/Llamada.astro';
+import { casos, tipoCaso, type Caso } from '../../data/casos';
+import { servicioPorSlug } from '../../data/servicios';
+
+export function getStaticPaths() {
+  return casos.map((c, i) => ({ params: { slug: c.slug }, props: { c, siguiente: casos[(i + 1) % casos.length] } }));
+}
+
+const { c, siguiente } = Astro.props as { c: Caso; siguiente: Caso };
+const esCae = c.slug === 'expedientes-cae';
+---
+
+<Base titulo={c.titulo.replace(/\.$/, '')} descripcion={c.resumen}>
+  <CabezaPagina
+    titulo={c.titulo}
+    entrada={c.entrada}
+    miga={[
+      { href: '/casos/', texto: 'Casos' },
+      { href: `/casos/${c.slug}/`, texto: c.sector },
+    ]}
+  >
+    <span class={`estado ${c.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[c.tipo]}</span>
+  </CabezaPagina>
+
+  <section class="seccion seccion--pegada-arriba tema-crema">
+    <div class="contenedor">
+      <h2 class="solo-lector">Cifras</h2>
+      <dl class:list={['cifras', { 'cifras--una': c.cifras.length === 1 }]}>
+        {
+          c.cifras.map((x) => (
+            <div>
+              <dt class="t-texto">{x.texto}</dt>
+              <dd class="t-cifra nums">{x.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor partida">
+      <h2 class="t-h2">El punto de partida.</h2>
+      <p class="partida__texto">{c.partida}</p>
+    </div>
+  </section>
+
+  {
+    esCae && (
+      <>
+        <Linea180
+          titulo="Un expediente, del alta al paquete final"
+          entrada="La ficha de transporte exige medir 90 días antes y 90 después de activar el sistema de ahorro. Esto es lo que hace la plataforma en ese tiempo."
+        />
+        <section class="seccion tema-crema">
+          <div class="contenedor">
+            <div class="cabeza-seccion">
+              <h2 class="t-h2">Cada exclusión, con su motivo.</h2>
+              <p class="t-texto">
+                En un expediente de ejemplo con 92 camiones, 88 entran en el cálculo. Los otros cuatro quedan fuera y la
+                plataforma dice qué requisito de la ficha incumplen.
+              </p>
+            </div>
+            <Flota92 />
+            <p class="t-dato t-2 nota">Expediente de demostración con datos ficticios.</p>
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  <section class={`seccion ${esCae ? 'tema-piedra' : 'tema-crema'}`}>
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Qué se construyó.</h2>
+        <p class="t-texto">
+          Servicios que intervienen:{' '}
+          {c.servicios.map((x, i) => (<><a class="enlace" href={`/servicios/${x}/`}>{servicioPorSlug(x).titulo.toLowerCase()}</a>{i < c.servicios.length - 2 ? ', ' : i === c.servicios.length - 2 ? ' y ' : '.'}</>))}
+        </p>
+      </div>
+      <ul class="construido">
+        {
+          c.construimos.map((x) => (
+            <li>
+              <h3 class="t-h3">{x.t}</h3>
+              <p class="t-texto">{x.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor resultado">
+      <h2 class="t-dato t-2">El resultado</h2>
+      <p class="resultado__texto">{c.resultado}</p>
+    </div>
+  </section>
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <a href={`/casos/${siguiente.slug}/`} class="siguiente">
+        <span class="t-dato t-2">Siguiente caso</span>
+        <span class="siguiente__titulo">{siguiente.titulo}</span>
+        <span class="t-peq t-2">{siguiente.sector}</span>
+      </a>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="¿Algo parecido en tu empresa?"
+    texto="Cuéntanos qué se hace a mano. En 30 minutos sabremos si hay algo que merezca la pena construir."
+  />
+</Base>
+
+<style>
+  .cifras {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(16px, 2vw, 32px);
+  }
+  .cifras--una {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+  }
+  .cifras > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 16px;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  .cifras dt {
+    max-width: 20em;
+    font-size: var(--t-peq);
+  }
+  @media (max-width: 900px) {
+    .cifras {
+      grid-template-columns: 1fr;
+      row-gap: 28px;
+    }
+  }
+
+  .partida {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .partida__texto {
+    font-size: var(--t-entrada);
+    line-height: 1.45;
+    max-width: 32em;
+  }
+  @media (max-width: 900px) {
+    .partida {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .nota {
+    margin-top: 32px;
+  }
+
+  .construido {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(16px, 2vw, 32px);
+  }
+  .construido li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding-block: 24px;
+    border-top: 1px solid var(--linea);
+  }
+  @media (max-width: 900px) {
+    .construido {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .resultado {
+    display: grid;
+    gap: 24px;
+  }
+  .resultado__texto {
+    font-size: clamp(1.5rem, 1rem + 1.8vw, 2.625rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    max-width: 22em;
+    text-wrap: pretty;
+  }
+
+  .siguiente {
+    display: grid;
+    gap: 12px;
+    padding-block: clamp(24px, 3vw, 40px);
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    text-decoration: none;
+  }
+  .siguiente__titulo {
+    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    max-width: 20em;
+  }
+  .siguiente:hover .siguiente__titulo {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+</style>

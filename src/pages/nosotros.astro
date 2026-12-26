@@ -1,13 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
 import RetratoPuntos from '../components/RetratoPuntos.astro';
 import Llamada from '../components/Llamada.astro';
 import { equipo } from '../data/equipo';
 
 const union = [
-  { t: 'EPSA', d: 'Clientes, expedientes y experiencia en ahorro energético.' },
-  { t: 'CAYSAM', d: 'Entendemos el trabajo del consultor y lo convertimos en herramientas.', centro: true },
-  { t: 'Software e IA', d: 'Plataforma propia, integraciones y automatizaciones.' },
+  { t: 'Procesos y datos', d: 'Saber dónde se pierden las horas y cómo medirlas.' },
+  { t: 'CAYSAM', d: 'Entender el trabajo y convertirlo en sistemas que se usan cada día.', centro: true },
+  { t: 'Software e IA', d: 'Construir plataformas, integraciones y aplicaciones que aguantan el uso real.' },
 ];
 const compromisos = [
   { t: 'Hablas con quien programa.', d: 'Sin intermediarios. La persona que te escucha en el diagnóstico es la que escribe el código.' },
@@ -18,21 +19,17 @@ const compromisos = [
 
 <Base
   titulo="Nosotros"
-  descripcion="CAYSAM nace de la unión entre EPSA y un equipo de software e inteligencia artificial. Tres personas que entienden el trabajo antes de programarlo."
+  descripcion="CAYSAM es un equipo pequeño que une procesos, software e inteligencia artificial para mejorar cómo trabajan las empresas."
 >
-  <section class="cabeza-nos tema-crema">
-    <div class="contenedor cabeza-nos__rejilla">
-      <h1 class="t-h1">Un equipo pequeño que entiende el trabajo antes de programarlo.</h1>
-      <p class="t-entrada">
-        CAYSAM nace de la unión entre EPSA, con sus clientes y su experiencia en ahorro energético, y un equipo de
-        software e inteligencia artificial. Empezamos por los expedientes CAE porque es donde más horas se pierden.
-      </p>
-    </div>
-  </section>
+  <CabezaPagina
+    titulo="Un equipo pequeño que entiende el trabajo antes de programarlo."
+    entrada="CAYSAM une experiencia en procesos de negocio, en software a gran escala y en producto. Empezamos con los expedientes de ahorro energético junto a EPSA, y hoy aplicamos lo aprendido en cualquier empresa."
+    miga={[{ href: '/nosotros/', texto: 'Nosotros' }]}
+  />
 
   <section class="seccion tema-noche">
     <div class="contenedor">
-      <h2 class="t-h2 union__titulo">La unión entre EPSA y el software.</h2>
+      <h2 class="t-h2 union__titulo">Dos oficios que casi nunca trabajan juntos.</h2>
       <ol class="union">
         {
           union.map((u) => (
@@ -43,14 +40,24 @@ const compromisos = [
           ))
         }
       </ol>
+      <div class="historia">
+        <p class="t-entrada">
+          Quien conoce el proceso no suele saber programarlo, y quien programa no suele conocer el proceso. Por eso tantos
+          proyectos de software acaban sin usarse.
+        </p>
+        <p class="t-entrada">
+          Nuestro primer proyecto fue la plataforma de expedientes de CAE con EPSA: un trabajo lleno de normas, datos y
+          documentos. Si funciona ahí, funciona en casi cualquier sitio.
+        </p>
+      </div>
     </div>
   </section>
 
   <section class="seccion tema-crema">
     <div class="contenedor">
       <div class="cabeza-seccion">
-        <h2 class="t-h2">Quién construye esto.</h2>
-        <p class="t-texto">Procesos, software y fichas CAE: cada uno pone una pieza.</p>
+        <h2 class="t-h2">Quiénes somos.</h2>
+        <p class="t-texto">Procesos, software y producto: cada uno pone una pieza, y los tres hablamos con el cliente.</p>
       </div>
       <ul class="equipo-completo">
         {
@@ -99,30 +106,19 @@ const compromisos = [
 </Base>
 
 <style>
-  .cabeza-nos {
-    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
-    padding-bottom: var(--sep);
-  }
-  .cabeza-nos__rejilla {
+  .historia {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(16px, 2vw, 32px);
-    row-gap: 32px;
-    align-items: end;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px clamp(24px, 4vw, 72px);
+    margin-top: clamp(48px, 6vw, 88px);
+    padding-top: 32px;
+    border-top: 1px solid var(--linea);
   }
-  .cabeza-nos__rejilla .t-h1 {
-    grid-column: 1 / span 8;
-  }
-  .cabeza-nos__rejilla .t-entrada {
-    grid-column: 9 / -1;
-  }
-  @media (max-width: 1000px) {
-    .cabeza-nos__rejilla .t-h1,
-    .cabeza-nos__rejilla .t-entrada {
-      grid-column: 1 / -1;
+  @media (max-width: 800px) {
+    .historia {
+      grid-template-columns: 1fr;
     }
   }
-
   .union__titulo {
     margin-bottom: clamp(40px, 5vw, 80px);
     max-width: 12em;

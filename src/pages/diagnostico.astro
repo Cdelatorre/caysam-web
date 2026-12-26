@@ -1,0 +1,520 @@
+---
+import Base from '../layouts/Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
+import { servicios } from '../data/servicios';
+import { sitio } from '../data/sitio';
+
+// Cada situación suma a los servicios que la resuelven
+const situaciones = [
+  { id: 's1', t: 'Copiamos los mismos datos en varios programas.', s: ['integraciones', 'automatizacion'] },
+  { id: 's2', t: 'Recibimos muchos documentos y los tecleamos a mano.', s: ['inteligencia-artificial', 'automatizacion'] },
+  { id: 's3', t: 'Preparar los informes nos lleva días.', s: ['datos', 'automatizacion'] },
+  { id: 's4', t: 'Cada área tiene sus propios números.', s: ['datos', 'integraciones'] },
+  { id: 's5', t: 'Nuestro proceso principal vive en hojas de cálculo.', s: ['software-a-medida'] },
+  { id: 's6', t: 'Parte del equipo trabaja fuera y apunta en papel.', s: ['aplicaciones'] },
+  { id: 's7', t: 'Los clientes llaman para saber cómo va lo suyo.', s: ['software-a-medida', 'aplicaciones'] },
+  { id: 's8', t: 'Nos enteramos tarde de plazos, cobros o incidencias.', s: ['automatizacion', 'datos'] },
+  { id: 's9', t: 'Alguien pasa horas buscando información en webs o correos.', s: ['inteligencia-artificial'] },
+];
+const escenarios = [
+  { id: 'prudente', t: 'Prudente', pct: 30 },
+  { id: 'probable', t: 'Probable', pct: 50 },
+  { id: 'ambicioso', t: 'Ambicioso', pct: 70 },
+];
+const infoServicios = Object.fromEntries(servicios.map((s) => [s.slug, { t: s.titulo, r: s.resumen }]));
+const pasos = [
+  { t: 'Nos envías el resultado', d: 'Con el botón de abajo se prepara un correo con tus cifras y lo que has marcado.' },
+  { t: 'Hablamos 30 minutos', d: 'Repasamos las tareas que más horas se llevan y te preguntamos lo necesario para entenderlas.' },
+  { t: 'Te enviamos una propuesta', d: 'Por escrito: qué haríamos primero, en cuánto tiempo y cuántas horas liberaría. Si no merece la pena, te lo decimos.' },
+];
+---
+
+<Base
+  titulo="Diagnóstico"
+  descripcion="Calcula cuántas horas al año podría recuperar tu equipo automatizando tareas repetitivas y descubre por qué servicio empezar."
+>
+  <CabezaPagina
+    titulo="Calcula cuántas horas podrías recuperar."
+    entrada="Tres datos y una estimación. Después marca las situaciones que te suenan y te decimos por dónde empezaríamos."
+    miga={[{ href: '/diagnostico/', texto: 'Diagnóstico' }]}
+  />
+
+  <div data-diagnostico data-correo={sitio.correo}>
+    <section class="seccion seccion--pegada-arriba tema-crema" aria-labelledby="calc-titulo">
+      <div class="contenedor calc">
+        <form class="calc__datos" data-calc novalidate>
+          <h2 class="t-h3" id="calc-titulo">Tu equipo</h2>
+          <div class="campo-c">
+            <label for="c-personas">Personas que hacen tareas repetitivas</label>
+            <input id="c-personas" name="personas" type="number" inputmode="numeric" min="1" max="10000" step="1" value="5" aria-describedby="c-personas-error" />
+            <p class="campo-c__error" id="c-personas-error" hidden>Escribe un número entero entre 1 y 10.000.</p>
+          </div>
+          <div class="campo-c">
+            <label for="c-horas">Horas a la semana que dedica cada una</label>
+            <div class="campo-c__rango">
+              <input id="c-horas" name="horas" type="range" min="1" max="30" step="1" value="6" aria-describedby="c-horas-ayuda" />
+              <output for="c-horas" class="t-dato nums" data-horas-salida>6 h</output>
+            </div>
+            <p class="t-peq t-2" id="c-horas-ayuda">Copiar datos, buscar documentos, preparar informes, cuadrar cifras…</p>
+          </div>
+          <div class="campo-c">
+            <label for="c-semanas">Semanas de trabajo al año</label>
+            <input id="c-semanas" name="semanas" type="number" inputmode="numeric" min="1" max="52" step="1" value="45" aria-describedby="c-semanas-error" />
+            <p class="campo-c__error" id="c-semanas-error" hidden>Escribe un número entero entre 1 y 52.</p>
+          </div>
+        </form>
+
+        <div class="calc__resultado">
+          <p class="calc__base t-texto" data-base role="status"></p>
+          <ul class="escenarios">
+            {
+              escenarios.map((e) => (
+                <li class:list={['escenario', { 'escenario--base': e.id === 'probable' }]} data-escenario={e.pct}>
+                  <div class="escenario__cabeza">
+                    <span class="escenario__nombre">
+                      {e.t} <span class="t-2">({e.pct} % automatizable)</span>
+                    </span>
+                    <span class="escenario__horas nums" data-horas>
+                      —
+                    </span>
+                  </div>
+                  <span class="escenario__barra" aria-hidden="true">
+                    <span data-barra />
+                  </span>
+                  <span class="t-peq t-2 nums" data-equivale />
+                </li>
+              ))
+            }
+          </ul>
+          <p class="t-dato t-2">
+            Estimación orientativa. Una jornada son 8 horas y una persona a jornada completa, unas 1.720 horas al año.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion tema-piedra" aria-labelledby="sit-titulo">
+      <div class="contenedor sit">
+        <fieldset class="sit__lista" data-situaciones>
+          <legend class="t-h2" id="sit-titulo">¿Qué te suena?</legend>
+          <p class="t-texto sit__ayuda">Marca todas las que pasen en tu empresa.</p>
+          {
+            situaciones.map((x) => (
+              <label class="sit__opcion">
+                <input type="checkbox" name="situacion" value={x.id} data-servicios={x.s.join(' ')} data-texto={x.t} />
+                <span>{x.t}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="sit__resultado" aria-live="polite">
+          <h2 class="t-dato t-2">Por dónde empezaríamos</h2>
+          <p class="sit__vacio t-entrada" data-vacio>Marca al menos una situación para ver qué servicios encajan.</p>
+          <ol class="recomendados" data-recomendados></ol>
+        </div>
+      </div>
+      <script is:inline type="application/json" data-info-servicios set:html={JSON.stringify(infoServicios)} />
+    </section>
+
+    <section class="seccion tema-crema" aria-labelledby="enviar-titulo">
+      <div class="contenedor enviar">
+        <div class="enviar__texto">
+          <h2 class="t-h2" id="enviar-titulo">Envíanos el resultado.</h2>
+          <p class="t-entrada">Lo usamos para preparar la llamada. No hace falta que esté completo.</p>
+          <button type="button" class="boton boton--principal" data-enviar>Preparar el correo con el resultado</button>
+          <p class="t-peq t-2">Se abrirá tu programa de correo con el texto escrito, listo para enviar a {sitio.correo}.</p>
+          <p class="enviar__hecho" role="status" data-hecho hidden></p>
+        </div>
+        <ol class="pasos">
+          {
+            pasos.map((p, i) => (
+              <li>
+                <span class="pasos__num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <h3 class="t-h3">{p.t}</h3>
+                <p class="t-texto">{p.d}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-diagnostico]')!;
+  const fmt = (n: number, dec = 0) => {
+    const [e, d] = n.toFixed(dec).split('.');
+    return e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d && Number(d) !== 0 ? `,${d}` : '');
+  };
+
+  // Calculadora
+  const personas = raiz.querySelector<HTMLInputElement>('#c-personas')!;
+  const horas = raiz.querySelector<HTMLInputElement>('#c-horas')!;
+  const semanas = raiz.querySelector<HTMLInputElement>('#c-semanas')!;
+  const salidaHoras = raiz.querySelector<HTMLOutputElement>('[data-horas-salida]')!;
+  const base = raiz.querySelector<HTMLElement>('[data-base]')!;
+  const escenarios = [...raiz.querySelectorAll<HTMLElement>('[data-escenario]')];
+  let resumenCalculo = '';
+
+  const entero = (el: HTMLInputElement, min: number, max: number) => {
+    const v = Number(el.value);
+    const ok = el.value.trim() !== '' && Number.isInteger(v) && v >= min && v <= max;
+    el.setAttribute('aria-invalid', String(!ok));
+    const err = document.getElementById(`${el.id}-error`);
+    if (err) err.hidden = ok;
+    return ok ? v : null;
+  };
+
+  function calcular() {
+    const h = Number(horas.value);
+    salidaHoras.textContent = `${h} h`;
+    const p = entero(personas, 1, 10000);
+    const s = entero(semanas, 1, 52);
+    if (p === null || s === null) {
+      base.textContent = 'Corrige los datos marcados para ver el cálculo.';
+      escenarios.forEach((e) => {
+        e.querySelector('[data-horas]')!.textContent = '—';
+        e.querySelector<HTMLElement>('[data-barra]')!.style.width = '0';
+        e.querySelector('[data-equivale]')!.textContent = '';
+      });
+      resumenCalculo = '';
+      return;
+    }
+    const total = p * h * s;
+    base.innerHTML = `${fmt(p)} ${p === 1 ? 'persona' : 'personas'} × ${h} h × ${s} semanas = <strong>${fmt(total)} h al año</strong> en tareas repetitivas.`;
+    const lineas: string[] = [];
+    escenarios.forEach((e) => {
+      const pct = Number(e.dataset.escenario);
+      const horasAnio = (total * pct) / 100;
+      e.querySelector('[data-horas]')!.textContent = `${fmt(horasAnio)} h/año`;
+      e.querySelector<HTMLElement>('[data-barra]')!.style.width = `${pct}%`;
+      const personasEq = horasAnio / 1720;
+      e.querySelector('[data-equivale]')!.textContent = `${fmt(horasAnio / 8)} jornadas, o ${fmt(personasEq, personasEq < 10 ? 1 : 0)} ${
+        personasEq >= 0.95 && personasEq < 1.05 ? 'persona' : 'personas'
+      } a jornada completa`;
+      lineas.push(`${pct} %: ${fmt(horasAnio)} h al año`);
+    });
+    resumenCalculo = [`Personas: ${p}`, `Horas repetitivas por persona y semana: ${h}`, `Semanas al año: ${s}`, `Total: ${fmt(total)} h al año`, ...lineas].join('\n');
+  }
+  [personas, horas, semanas].forEach((el) => el.addEventListener('input', calcular));
+  calcular();
+
+  // Situaciones
+  const info = JSON.parse(raiz.querySelector('[data-info-servicios]')!.textContent!) as Record<string, { t: string; r: string }>;
+  const orden = Object.keys(info);
+  const casillas = [...raiz.querySelectorAll<HTMLInputElement>('[data-situaciones] input')];
+  const lista = raiz.querySelector<HTMLOListElement>('[data-recomendados]')!;
+  const vacio = raiz.querySelector<HTMLElement>('[data-vacio]')!;
+  let recomendados: string[] = [];
+
+  function recomendar() {
+    const cuenta: Record<string, number> = {};
+    casillas.filter((c) => c.checked).forEach((c) => c.dataset.servicios!.split(' ').forEach((s) => (cuenta[s] = (cuenta[s] ?? 0) + 1)));
+    recomendados = Object.keys(cuenta)
+      .sort((a, b) => cuenta[b] - cuenta[a] || orden.indexOf(a) - orden.indexOf(b))
+      .slice(0, 3);
+    vacio.hidden = recomendados.length > 0;
+    lista.replaceChildren(
+      ...recomendados.map((s) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/servicios/${s}/`;
+        a.className = 'recomendados__nombre';
+        a.textContent = info[s].t;
+        const p = document.createElement('p');
+        p.className = 't-texto';
+        p.textContent = info[s].r;
+        const n = document.createElement('p');
+        n.className = 't-dato t-2';
+        n.textContent = cuenta[s] === 1 ? 'Resuelve 1 de las situaciones marcadas' : `Resuelve ${cuenta[s]} de las situaciones marcadas`;
+        li.append(a, p, n);
+        return li;
+      }),
+    );
+  }
+  casillas.forEach((c) => c.addEventListener('change', recomendar));
+  recomendar();
+
+  // Enviar
+  const hecho = raiz.querySelector<HTMLElement>('[data-hecho]')!;
+  raiz.querySelector('[data-enviar]')!.addEventListener('click', () => {
+    const marcadas = casillas.filter((c) => c.checked).map((c) => `- ${c.dataset.texto}`);
+    const cuerpo = [
+      'Hola, os envío el resultado del diagnóstico de la web.',
+      '',
+      resumenCalculo || 'Cálculo: sin completar',
+      '',
+      'Situaciones que nos pasan:',
+      ...(marcadas.length ? marcadas : ['- (ninguna marcada)']),
+      '',
+      `Servicios sugeridos: ${recomendados.map((s) => info[s].t).join(', ') || '—'}`,
+      '',
+      'Nombre y empresa:',
+    ].join('\n');
+    const correo = raiz.dataset.correo!;
+    window.location.href = `mailto:${correo}?subject=${encodeURIComponent('Diagnóstico desde la web')}&body=${encodeURIComponent(cuerpo)}`;
+    hecho.hidden = false;
+    hecho.textContent = `Hemos abierto tu programa de correo con el resultado. Si no se ha abierto, escríbenos a ${correo}.`;
+  });
+</script>
+
+<style>
+  .calc {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .calc__datos {
+    display: grid;
+    gap: 24px;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radio-panel);
+    background: var(--panel);
+  }
+  .campo-c {
+    display: grid;
+    gap: 8px;
+  }
+  .campo-c label {
+    font-weight: 560;
+  }
+  .campo-c input[type='number'] {
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--linea);
+    background: var(--crema);
+    font-size: var(--t-entrada);
+    font-variant-numeric: tabular-nums;
+    max-width: 12em;
+  }
+  .campo-c input[aria-invalid='true'] {
+    border: 2px solid var(--noche);
+    background: #fff;
+  }
+  .campo-c__error {
+    font-size: var(--t-peq);
+    font-weight: 600;
+  }
+  .campo-c__error::before {
+    content: '!';
+    display: inline-grid;
+    place-items: center;
+    width: 1.3em;
+    height: 1.3em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--noche);
+    color: var(--crema);
+    font-size: 0.85em;
+  }
+  .campo-c__rango {
+    display: grid;
+    grid-template-columns: 1fr 4em;
+    align-items: center;
+    gap: 16px;
+  }
+  .campo-c input[type='range'] {
+    width: 100%;
+    accent-color: var(--noche);
+    min-height: 44px;
+  }
+  .campo-c output {
+    font-size: var(--t-entrada);
+    text-align: right;
+  }
+
+  .calc__resultado {
+    display: grid;
+    gap: 28px;
+  }
+  .calc__base {
+    font-size: var(--t-entrada);
+    max-width: 30em;
+  }
+  .calc__base strong {
+    color: var(--texto);
+    font-weight: 620;
+  }
+  .escenarios {
+    display: grid;
+  }
+  .escenario {
+    display: grid;
+    gap: 10px;
+    padding-block: 20px;
+    border-top: 1px solid var(--linea);
+  }
+  .escenario:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .escenario__cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+  }
+  .escenario__nombre {
+    font-weight: 560;
+  }
+  .escenario__horas {
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 560;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .escenario--base .escenario__horas {
+    font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
+  }
+  .escenario__barra {
+    display: block;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--piedra);
+    overflow: hidden;
+  }
+  .escenario__barra span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--noche);
+    transition: width 0.4s var(--suave);
+  }
+  @media (max-width: 900px) {
+    .calc {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sit {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 40px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .sit__lista {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    display: grid;
+  }
+  .sit__lista legend {
+    padding: 0;
+    margin-bottom: 12px;
+  }
+  .sit__ayuda {
+    margin-bottom: 20px;
+  }
+  .sit__opcion {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid var(--linea);
+    font-size: var(--t-entrada);
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .sit__opcion:last-of-type {
+    border-bottom: 1px solid var(--linea);
+  }
+  .sit__opcion input {
+    width: 22px;
+    height: 22px;
+    margin: 0.12em 0 0;
+    accent-color: var(--noche);
+  }
+  .sit__resultado {
+    position: sticky;
+    top: calc(var(--cabecera) + 24px);
+    display: grid;
+    gap: 20px;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radio-panel);
+    background: var(--panel);
+  }
+  .recomendados {
+    display: grid;
+    gap: 20px;
+  }
+  .recomendados :global(li) {
+    display: grid;
+    gap: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea);
+  }
+  .recomendados :global(.recomendados__nombre) {
+    font-size: var(--t-h3);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-decoration: underline;
+    text-decoration-color: var(--linea);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+  }
+  .recomendados :global(.recomendados__nombre:hover) {
+    text-decoration-color: currentColor;
+  }
+  @media (max-width: 900px) {
+    .sit {
+      grid-template-columns: 1fr;
+    }
+    .sit__resultado {
+      position: static;
+    }
+  }
+
+  .enviar {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 48px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .enviar__texto {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+  .enviar__hecho {
+    font-weight: 560;
+  }
+  .pasos {
+    display: grid;
+  }
+  .pasos li {
+    display: grid;
+    grid-template-columns: 2.4em 1fr;
+    gap: 6px 16px;
+    padding-block: 22px;
+    border-top: 1px solid var(--linea);
+  }
+  .pasos li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .pasos__num {
+    grid-row: span 2;
+    width: 2em;
+    height: 2em;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 900px) {
+    .enviar {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

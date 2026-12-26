@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabezaPagina from '../../components/CabezaPagina.astro';
+import Llamada from '../../components/Llamada.astro';
+import { casos, tipoCaso } from '../../data/casos';
+import { servicioPorSlug } from '../../data/servicios';
+
+const temas = ['tema-noche', 'tema-piedra', 'tema-noche'];
+---
+
+<Base
+  titulo="Casos"
+  descripcion="Un proyecto de CAYSAM en el sector de la energía y dos experiencias del equipo: automatización en una sociedad de tasación y una aplicación de televisión a gran escala."
+>
+  <CabezaPagina
+    titulo="Lo que hemos construido."
+    entrada="Un proyecto de CAYSAM y dos experiencias de personas del equipo antes de fundarla. Cada caso lleva su etiqueta para que no se confundan."
+    miga={[{ href: '/casos/', texto: 'Casos' }]}
+  />
+
+  <section class="seccion seccion--pegada-arriba tema-crema">
+    <div class="contenedor">
+      <ul class="casos">
+        {
+          casos.map((c, i) => (
+            <li class={`caso ${temas[i]}`}>
+              <div class="caso__arriba">
+                <span class="t-dato t-2">{c.sector}</span>
+                <span class={`estado ${c.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[c.tipo]}</span>
+              </div>
+              <div class="caso__cuerpo">
+                <p class="caso__cifra">
+                  <span class="t-cifra nums">{c.cifras[0].valor}</span>
+                  <span class="t-peq t-2">{c.cifras[0].texto}</span>
+                </p>
+                <div class="caso__texto">
+                  <h2 class="t-h3">
+                    <a href={`/casos/${c.slug}/`}>{c.titulo}</a>
+                  </h2>
+                  <p class="t-texto">{c.resumen}</p>
+                  <ul class="caso__servicios" aria-label="Servicios">
+                    {c.servicios.map((s) => (
+                      <li class="t-dato">{servicioPorSlug(s).titulo}</li>
+                    ))}
+                  </ul>
+                  <a href={`/casos/${c.slug}/`} class="boton boton--linea" aria-hidden="true" tabindex="-1">
+                    Leer el caso
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Qué significa cada etiqueta.</h2>
+        <p class="t-texto">Preferimos que sepas exactamente qué ha hecho CAYSAM y qué traemos de antes.</p>
+      </div>
+      <dl class="etiquetas">
+        <div>
+          <dt><span class="estado estado--hecho">{tipoCaso.proyecto}</span></dt>
+          <dd class="t-texto">Trabajo hecho por CAYSAM para un cliente, contado con su permiso.</dd>
+        </div>
+        <div>
+          <dt><span class="estado">{tipoCaso.experiencia}</span></dt>
+          <dd class="t-texto">
+            Trabajo de una persona del equipo en su empresa actual o anterior. Lo contamos sin datos internos ni nombres
+            de la empresa.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="Cuéntanos qué se hace a mano en tu empresa."
+    texto="Una llamada de 30 minutos. Si vemos algo que merezca la pena construir, te lo proponemos por escrito."
+  />
+</Base>
+
+<style>
+  .casos {
+    display: grid;
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .caso {
+    display: grid;
+    gap: clamp(32px, 5vw, 72px);
+    padding: clamp(24px, 3.6vw, 56px);
+    border-radius: var(--radio-panel);
+  }
+  .caso__arriba {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .caso__cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: end;
+  }
+  .caso__cifra {
+    display: grid;
+    gap: 12px;
+  }
+  .caso__cifra .t-peq {
+    max-width: 22em;
+  }
+  .caso__texto {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .caso__texto h2 a {
+    text-decoration: none;
+  }
+  .caso__texto h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radio-panel);
+  }
+  .caso {
+    position: relative;
+  }
+  .caso:hover h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.16em;
+  }
+  .caso__servicios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .caso__servicios li {
+    padding: 0.4em 0.8em;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+  }
+  @media (max-width: 900px) {
+    .caso__cuerpo {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .etiquetas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px clamp(24px, 4vw, 72px);
+  }
+  .etiquetas > div {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  @media (max-width: 700px) {
+    .etiquetas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -8,35 +8,32 @@ export const sitio = {
 };
 
 export const navegacion = [
-  { href: '/software-cae/', texto: 'Software de CAE' },
-  { href: '/soluciones/', texto: 'Soluciones' },
-  { href: '/consultores/', texto: 'Consultoras' },
-  { href: '/empresas/', texto: 'Empresas' },
-  { href: '/proyectos/', texto: 'Proyectos' },
+  { href: '/servicios/', texto: 'Servicios' },
+  { href: '/metodo/', texto: 'Método 360' },
+  { href: '/sectores/', texto: 'Sectores' },
+  { href: '/casos/', texto: 'Casos' },
   { href: '/nosotros/', texto: 'Nosotros' },
+  { href: '/diagnostico/', texto: 'Diagnóstico' },
 ];
 
 export const piePagina = [
   {
-    titulo: 'Software de CAE',
+    titulo: 'Servicios',
     enlaces: [
-      { href: '/software-cae/', texto: 'Cómo funciona' },
-      { href: '/software-cae/#estimador', texto: 'Estimador' },
-      { href: '/fichas/', texto: 'Las 119 fichas' },
+      { href: '/servicios/automatizacion/', texto: 'Automatización' },
+      { href: '/servicios/inteligencia-artificial/', texto: 'Inteligencia artificial' },
+      { href: '/servicios/software-a-medida/', texto: 'Software a medida' },
+      { href: '/servicios/integraciones/', texto: 'Integraciones' },
+      { href: '/servicios/datos/', texto: 'Datos e informes' },
+      { href: '/servicios/aplicaciones/', texto: 'Aplicaciones' },
     ],
   },
   {
-    titulo: 'A medida',
+    titulo: 'Cómo trabajamos',
     enlaces: [
-      { href: '/soluciones/', texto: 'Soluciones' },
-      { href: '/proyectos/', texto: 'Proyectos' },
-    ],
-  },
-  {
-    titulo: 'Para',
-    enlaces: [
-      { href: '/consultores/', texto: 'Consultoras de CAE' },
-      { href: '/empresas/', texto: 'Empresas' },
+      { href: '/metodo/', texto: 'Método 360' },
+      { href: '/sectores/', texto: 'Sectores' },
+      { href: '/casos/', texto: 'Casos' },
     ],
   },
   {
@@ -44,6 +41,13 @@ export const piePagina = [
     enlaces: [
       { href: '/nosotros/', texto: 'Nosotros' },
       { href: '/contacto/', texto: 'Contacto' },
+    ],
+  },
+  {
+    titulo: 'Empezar',
+    enlaces: [
+      { href: '/diagnostico/', texto: 'Calcula tus horas' },
+      { href: '/contacto/', texto: 'Reserva una llamada' },
     ],
   },
 ];

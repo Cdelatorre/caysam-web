@@ -1,0 +1,257 @@
+---
+import Base from '../layouts/Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
+import Recorrido360 from '../components/Recorrido360.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Llamada from '../components/Llamada.astro';
+import { fases } from '../data/metodo';
+
+const formas = [
+  {
+    t: 'Proyecto cerrado',
+    d: 'Una mejora concreta, con alcance, plazo y entregas fijados por escrito antes de empezar.',
+    para: 'Para resolver un problema bien delimitado.',
+  },
+  {
+    t: 'Equipo por meses',
+    d: 'Una parte de nuestro tiempo dedicada a tu empresa. Cada mes decides las prioridades con nosotros.',
+    para: 'Para empresas con varias mejoras en cola.',
+  },
+  {
+    t: 'Mantenimiento y mejora',
+    d: 'Lo que ya funciona, vigilado y actualizado, con una revisión de horas y una propuesta cada trimestre.',
+    para: 'Para lo que ya está en marcha, hecho por nosotros o por otros.',
+  },
+];
+
+const noHacemos = [
+  { t: 'No automatizamos por automatizar.', d: 'Si una tarea no merece la pena, te lo decimos aunque eso signifique no hacer el proyecto.' },
+  { t: 'No subcontratamos el desarrollo.', d: 'Quien diseña la solución es quien la programa.' },
+  { t: 'No empezamos sin medir.', d: 'Sin saber cuántas horas se van hoy, no hay forma de saber si la mejora funciona.' },
+  { t: 'No te atamos a nosotros.', d: 'Todo queda documentado para que otro equipo pueda seguir si un día lo decides.' },
+];
+
+const preguntas = [
+  {
+    p: '¿Hay que pasar por todas las fases?',
+    r: 'Sí, aunque algunas duran muy poco. Saltarse «Entender» o «Mejorar» es la forma más rápida de construir algo que no se usa.',
+  },
+  {
+    p: '¿Cuánto tiempo de mi equipo hace falta?',
+    r: 'Sobre todo al principio: unas horas para enseñarnos el trabajo y, después, probar cada entrega. Lo indicamos en la propuesta.',
+  },
+  {
+    p: '¿Qué pasa si a mitad de proyecto cambian las prioridades?',
+    r: 'Como entregamos en partes cortas, se puede cambiar de rumbo al terminar cualquier entrega sin perder lo ya hecho.',
+  },
+];
+---
+
+<Base
+  titulo="Método 360"
+  descripcion="Seis fases, de entender cómo trabaja tu empresa a medir lo que has ganado: entender, diseñar, construir, conectar, acompañar y mejorar."
+>
+  <CabezaPagina
+    titulo="Un método que da la vuelta completa."
+    entrada="Seis fases, de entender cómo trabajáis a medir lo que habéis ganado. La última es el principio de la siguiente vuelta."
+    miga={[{ href: '/metodo/', texto: 'Método 360' }]}
+  />
+
+  <Recorrido360
+    titulo="Entender, diseñar, construir, conectar, acompañar y mejorar."
+    entrada="Baja para recorrer las seis fases. Cada una deja algo por escrito antes de pasar a la siguiente."
+  />
+
+  <section class="seccion tema-crema">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Qué pasa en cada fase.</h2>
+        <p class="t-texto">Los plazos son orientativos: dependen del tamaño del proceso y los fijamos en la propuesta.</p>
+      </div>
+      <ol class="ficha-fases">
+        <li class="ficha-fases__cabeza" aria-hidden="true">
+          <span class="t-dato t-2">Fase</span>
+          <span class="t-dato t-2">Qué hacemos</span>
+          <span class="t-dato t-2">Qué haces tú</span>
+          <span class="t-dato t-2">Qué recibes</span>
+          <span class="t-dato t-2">Duración</span>
+        </li>
+        {
+          fases.map((f, i) => (
+            <li class="ficha-fases__fila">
+              <h3 class="ficha-fases__nombre">
+                <span class="t-dato t-2">{String(i + 1).padStart(2, '0')}</span> {f.t}
+              </h3>
+              <p>
+                <span class="ficha-fases__etq t-dato t-2">Qué hacemos</span>
+                {f.hacemos}
+              </p>
+              <p>
+                <span class="ficha-fases__etq t-dato t-2">Qué haces tú</span>
+                {f.tu}
+              </p>
+              <p>
+                <span class="ficha-fases__etq t-dato t-2">Qué recibes</span>
+                {f.recibes}
+              </p>
+              <p class="nums">
+                <span class="ficha-fases__etq t-dato t-2">Duración</span>
+                {f.duracion}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Tres formas de trabajar juntos.</h2>
+        <p class="t-texto">La elegimos contigo después del diagnóstico, según lo que haya que hacer.</p>
+      </div>
+      <ul class="formas">
+        {
+          formas.map((f) => (
+            <li class="formas__item">
+              <h3 class="t-h3">{f.t}</h3>
+              <p class="t-texto">{f.d}</p>
+              <p class="formas__para t-peq">{f.para}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Lo que no hacemos.</h2>
+        <p class="t-texto">Cuatro límites que nos ponemos en cada proyecto.</p>
+      </div>
+      <ul class="no-hacemos">
+        {
+          noHacemos.map((n) => (
+            <li>
+              <h3 class="t-h3">{n.t}</h3>
+              <p class="t-texto">{n.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Preguntas preguntas={preguntas} />
+
+  <Llamada
+    titulo="Empecemos por la primera fase."
+    texto="Una llamada de 30 minutos para entender qué se hace a mano. Es gratis y no te compromete a nada."
+  />
+</Base>
+
+<style>
+  .ficha-fases {
+    display: grid;
+  }
+  .ficha-fases__cabeza,
+  .ficha-fases__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 2.6fr) minmax(0, 3fr) minmax(0, 1.4fr);
+    gap: 16px clamp(16px, 2vw, 32px);
+    align-items: baseline;
+  }
+  .ficha-fases__cabeza {
+    padding-bottom: 12px;
+  }
+  .ficha-fases__fila {
+    border-top: 1px solid var(--linea);
+    padding-block: clamp(20px, 2.4vw, 32px);
+  }
+  .ficha-fases__fila:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .ficha-fases__nombre {
+    font-size: var(--t-h3);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .ficha-fases__fila p {
+    color: var(--texto-2);
+    font-size: var(--t-peq);
+    line-height: 1.5;
+  }
+  .ficha-fases__etq {
+    display: none;
+  }
+  @media (max-width: 1000px) {
+    .ficha-fases__cabeza {
+      display: none;
+    }
+    .ficha-fases__fila {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ficha-fases__nombre {
+      grid-column: 1 / -1;
+    }
+    .ficha-fases__etq {
+      display: block;
+      margin-bottom: 4px;
+    }
+  }
+  @media (max-width: 560px) {
+    .ficha-fases__fila {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .formas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .formas__item {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    padding: clamp(24px, 3vw, 44px);
+    border-radius: var(--radio-panel);
+    background: var(--panel);
+    min-height: 280px;
+  }
+  .formas__para {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea);
+    align-self: end;
+  }
+  @media (max-width: 900px) {
+    .formas {
+      grid-template-columns: 1fr;
+    }
+    .formas__item {
+      min-height: 0;
+    }
+  }
+
+  .no-hacemos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(24px, 4vw, 72px);
+  }
+  .no-hacemos li {
+    display: grid;
+    gap: 10px;
+    padding-block: 28px;
+    border-top: 1px solid var(--linea);
+  }
+  @media (max-width: 700px) {
+    .no-hacemos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,234 @@
+---
+// Pestañas por área de la empresa: lo que solemos ver y lo que construimos. Teclado: flechas, Inicio y Fin.
+import { areas } from '../data/areas';
+import { servicioPorSlug } from '../data/servicios';
+---
+
+<div class="areas" data-areas>
+  <div class="areas__pestanas" role="tablist" aria-label="Áreas de la empresa" aria-orientation="vertical">
+    {
+      areas.map((a, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="areas__pestana"
+          id={`area-pestana-${a.id}`}
+          aria-controls={`area-panel-${a.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          {a.nombre}
+        </button>
+      ))
+    }
+  </div>
+  {
+    areas.map((a, i) => (
+      <div
+        class="areas__panel"
+        role="tabpanel"
+        id={`area-panel-${a.id}`}
+        aria-labelledby={`area-pestana-${a.id}`}
+        tabindex="0"
+        hidden={i !== 0}
+      >
+        <div class="areas__columnas">
+          <div>
+            <h3 class="t-dato t-2 areas__titulo">Lo que solemos ver</h3>
+            <ul class="areas__lista">
+              {a.vemos.map((v) => (
+                <li>{v}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="t-dato t-2 areas__titulo">Lo que construimos</h3>
+            <ul class="areas__lista areas__lista--si">
+              {a.construimos.map((v) => (
+                <li>{v}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="areas__servicios">
+          <span class="t-dato t-2">Servicios que intervienen</span>
+          {a.servicios.map((s) => (
+            <a href={`/servicios/${s}/`} class="areas__chip">
+              {servicioPorSlug(s).titulo}
+            </a>
+          ))}
+        </p>
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-areas]').forEach((raiz) => {
+    const pestanas = [...raiz.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const paneles = [...raiz.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    const activar = (i: number, foco = false) => {
+      pestanas.forEach((p, k) => {
+        p.setAttribute('aria-selected', String(k === i));
+        p.tabIndex = k === i ? 0 : -1;
+      });
+      paneles.forEach((p, k) => (p.hidden = k !== i));
+      if (foco) pestanas[i].focus();
+    };
+    pestanas.forEach((p, i) => {
+      p.addEventListener('click', () => activar(i));
+      p.addEventListener('keydown', (e) => {
+        const n = pestanas.length;
+        const mapa: Record<string, number> = {
+          ArrowDown: (i + 1) % n,
+          ArrowRight: (i + 1) % n,
+          ArrowUp: (i - 1 + n) % n,
+          ArrowLeft: (i - 1 + n) % n,
+          Home: 0,
+          End: n - 1,
+        };
+        if (e.key in mapa) {
+          e.preventDefault();
+          activar(mapa[e.key], true);
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .areas {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .areas__pestanas {
+    display: grid;
+  }
+  .areas__pestana {
+    text-align: left;
+    border: 0;
+    border-top: 1px solid var(--linea);
+    background: none;
+    padding: 14px 0;
+    font-size: var(--t-h3);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--texto-2);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: color 0.2s;
+  }
+  .areas__pestana:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .areas__pestana::before {
+    content: '';
+    width: 0.4em;
+    height: 0.4em;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    flex: none;
+  }
+  .areas__pestana:hover {
+    color: var(--texto);
+  }
+  .areas__pestana[aria-selected='true'] {
+    color: var(--texto);
+  }
+  .areas__pestana[aria-selected='true']::before {
+    background: var(--naranja);
+    border-color: var(--naranja);
+  }
+  .areas__panel {
+    background: var(--panel);
+    border-radius: var(--radio-panel);
+    padding: clamp(24px, 3.4vw, 52px);
+    display: grid;
+    gap: clamp(28px, 3vw, 44px);
+  }
+  .areas__columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .areas__titulo {
+    margin-bottom: 14px;
+  }
+  .areas__lista {
+    display: grid;
+    gap: 14px;
+  }
+  .areas__lista li {
+    font-size: var(--t-entrada);
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    padding-left: 1.1em;
+    position: relative;
+  }
+  .areas__lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.38em;
+    height: 0.38em;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+  }
+  .areas__lista--si li::before {
+    background: currentColor;
+  }
+  .areas__servicios {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+  }
+  .areas__servicios .t-dato {
+    margin-right: 8px;
+  }
+  .areas__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--linea);
+    font-size: var(--t-peq);
+    font-weight: 540;
+    text-decoration: none;
+  }
+  .areas__chip:hover {
+    border-color: currentColor;
+  }
+  @media (max-width: 900px) {
+    .areas {
+      grid-template-columns: 1fr;
+    }
+    .areas__pestanas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .areas__pestana,
+    .areas__pestana:last-child {
+      border: 1px solid var(--linea);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: var(--t-peq);
+      font-stretch: 100%;
+      letter-spacing: 0;
+      gap: 8px;
+    }
+    .areas__columnas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

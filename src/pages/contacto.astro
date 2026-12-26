@@ -11,15 +11,15 @@ const despues = [
 
 <Base
   titulo="Contacto"
-  descripcion="Cuéntanos qué se hace a mano en tu empresa o en tu consultora. Te respondemos en un día laborable."
+  descripcion="Cuéntanos qué se hace a mano en tu empresa. Te respondemos en un día laborable."
 >
   <section class="contacto tema-crema">
     <div class="contenedor contacto__rejilla">
       <div class="contacto__texto">
         <h1 class="t-h1">Cuéntanos qué se hace a mano.</h1>
         <p class="t-entrada">
-          Una consultora con expedientes CAE, una empresa con flota o un equipo que copia datos entre programas: todo nos
-          sirve para empezar.
+          Un informe que lleva días, documentos que se teclean, datos que se copian entre programas: cualquier cosa nos
+          sirve para empezar. Si prefieres llegar con cifras, <a class="enlace" href="/diagnostico/">calcula antes tus horas</a>.
         </p>
         <dl class="contacto__datos">
           <div>
@@ -55,17 +55,17 @@ const despues = [
           <input id="f-empresa" name="empresa" type="text" autocomplete="organization" />
         </div>
         <fieldset class="campo-f campo-f--opciones">
-          <legend>Escribes como</legend>
+          <legend>Escribes desde</legend>
           <div class="opciones">
-            <label class="opcion"><input type="radio" name="perfil" value="Consultora de CAE" checked /><span>Consultora de CAE</span></label>
-            <label class="opcion"><input type="radio" name="perfil" value="Empresa" /><span>Empresa</span></label>
+            <label class="opcion"><input type="radio" name="perfil" value="Empresa" checked /><span>Empresa</span></label>
+            <label class="opcion"><input type="radio" name="perfil" value="Consultora o despacho" /><span>Consultora o despacho</span></label>
             <label class="opcion"><input type="radio" name="perfil" value="Otro" /><span>Otro</span></label>
           </div>
         </fieldset>
         <div class="campo-f">
           <label for="f-mensaje">¿Qué te gustaría dejar de hacer a mano?</label>
           <textarea id="f-mensaje" name="mensaje" rows="5" required aria-describedby="f-mensaje-error f-mensaje-ayuda"></textarea>
-          <p class="t-peq t-2" id="f-mensaje-ayuda">Por ejemplo: «Cuadramos los km de 80 camiones en Excel cada trimestre».</p>
+          <p class="t-peq t-2" id="f-mensaje-ayuda">Por ejemplo: «Cada lunes preparamos a mano el informe de ventas con datos de tres programas».</p>
           <p class="campo-f__error" id="f-mensaje-error" hidden>Cuéntanos en una frase qué te gustaría resolver.</p>
         </div>
         <div class="campo-f campo-f--casilla">
@@ -143,7 +143,7 @@ const despues = [
     resumen.hidden = true;
     const d = new FormData(form);
     const asunto = `Contacto web: ${d.get('perfil')}${d.get('empresa') ? `, ${d.get('empresa')}` : ''}`;
-    const cuerpo = [`Nombre: ${d.get('nombre')}`, `Correo: ${d.get('correo')}`, `Empresa: ${d.get('empresa') || '—'}`, `Escribe como: ${d.get('perfil')}`, '', String(d.get('mensaje'))].join('\n');
+    const cuerpo = [`Nombre: ${d.get('nombre')}`, `Correo: ${d.get('correo')}`, `Empresa: ${d.get('empresa') || '—'}`, `Escribe desde: ${d.get('perfil')}`, '', String(d.get('mensaje'))].join('\n');
     window.location.href = `mailto:${correoDestino}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
     hecho.hidden = false;
     hecho.textContent = `Hemos abierto tu programa de correo con el mensaje. Si no se ha abierto, escríbenos a ${correoDestino}.`;

@@ -1,0 +1,237 @@
+---
+import Base from '../layouts/Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
+import Llamada from '../components/Llamada.astro';
+import { sectores } from '../data/sectores';
+import { casoPorSlug } from '../data/casos';
+const conCaso = sectores.filter((s) => s.caso).length;
+---
+
+<Base
+  titulo="Sectores"
+  descripcion="Energía, inmobiliario, medios, transporte, industria, comercio, despachos, construcción, salud, educación, agroalimentación y turismo: lo que solemos ver y lo que construimos."
+>
+  <CabezaPagina
+    titulo="Cambian los documentos. El trabajo manual se parece mucho."
+    entrada={`Doce sectores en los que sabemos qué buscar. En ${conCaso} de ellos ya hay un caso publicado; en el resto, el método es el mismo.`}
+    miga={[{ href: '/sectores/', texto: 'Sectores' }]}
+  />
+
+  <section class="seccion seccion--pegada-arriba tema-crema">
+    <div class="contenedor">
+      <p class="clave t-dato t-2">
+        <span class="clave__muestra" aria-hidden="true"></span> Con caso publicado
+      </p>
+      <ul class="sectores">
+        {
+          sectores.map((s) => (
+            <li id={s.id}>
+              <details class="sector">
+                <summary class="sector__resumen">
+                  <span class:list={['sector__nombre', { 'con-caso': s.caso }]}>
+                    {s.nombre}
+                    {s.caso && <span class="solo-lector"> (con caso publicado)</span>}
+                  </span>
+                  <span class="sector__signo" aria-hidden="true" />
+                </summary>
+                <div class="sector__cuerpo">
+                  <div>
+                    <h2 class="t-dato t-2 sector__titulo">Lo que solemos ver</h2>
+                    <ul class="sector__lista">
+                      {s.vemos.map((v) => (
+                        <li>{v}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h2 class="t-dato t-2 sector__titulo">Lo que construimos</h2>
+                    <ul class="sector__lista sector__lista--si">
+                      {s.construimos.map((v) => (
+                        <li>{v}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="sector__caso">
+                    {s.caso ? (
+                      <a class="boton boton--oscuro" href={`/casos/${s.caso}/`}>
+                        Leer el caso: {casoPorSlug(s.caso).cifras[0].valor}
+                      </a>
+                    ) : (
+                      <a class="boton boton--linea" href="/diagnostico/">
+                        Pide un diagnóstico
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </details>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor otro">
+      <h2 class="t-h2">¿Tu sector no está?</h2>
+      <div class="otro__texto">
+        <p class="t-entrada">
+          Probablemente da igual. Lo que buscamos en el diagnóstico son las tareas que se repiten, los datos que se copian
+          y las decisiones que esperan a un informe. Eso existe en cualquier empresa.
+        </p>
+        <a class="boton boton--oscuro" href="/contacto/">Cuéntanos tu caso</a>
+      </div>
+    </div>
+  </section>
+
+  <Llamada
+    titulo="Hablemos de tu sector."
+    texto="Una llamada de 30 minutos. Nos cuentas cómo trabajáis y te decimos dónde vemos horas que recuperar."
+  />
+</Base>
+
+<script>
+  // Un enlace como /sectores/#energia abre ese sector
+  const abrir = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const det = id ? document.getElementById(id)?.querySelector('details') : null;
+    if (det) det.open = true;
+  };
+  abrir();
+  window.addEventListener('hashchange', abrir);
+</script>
+
+<style>
+  .clave {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .clave__muestra {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--naranja);
+  }
+  .sectores > li {
+    border-top: 1px solid var(--linea);
+  }
+  .sectores > li:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .sector__resumen {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: clamp(14px, 1.6vw, 22px) 0;
+    cursor: pointer;
+  }
+  .sector__resumen::-webkit-details-marker {
+    display: none;
+  }
+  .sector__nombre {
+    font-size: clamp(1.75rem, 1rem + 3vw, 4rem);
+    font-stretch: var(--ancho-titular);
+    font-weight: 520;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    transition: padding-left 0.3s var(--suave);
+  }
+  .sector__nombre.con-caso::before {
+    content: '';
+    display: inline-block;
+    width: 0.22em;
+    height: 0.22em;
+    margin-right: 0.2em;
+    border-radius: 50%;
+    background: var(--naranja);
+    vertical-align: 0.24em;
+  }
+  .sector__resumen:hover .sector__nombre {
+    padding-left: 10px;
+  }
+  .sector__signo {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    position: relative;
+  }
+  .sector__signo::before,
+  .sector__signo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.25s var(--suave);
+  }
+  .sector__signo::after {
+    transform: rotate(90deg);
+  }
+  .sector[open] .sector__signo::after {
+    transform: rotate(0deg);
+  }
+  .sector__cuerpo {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 32px clamp(24px, 4vw, 72px);
+    align-items: start;
+    padding: 4px 0 clamp(28px, 3vw, 44px);
+  }
+  .sector__titulo {
+    margin-bottom: 12px;
+  }
+  .sector__lista {
+    display: grid;
+    gap: 10px;
+  }
+  .sector__lista li {
+    font-size: var(--t-entrada);
+    line-height: 1.38;
+    padding-left: 1.1em;
+    position: relative;
+  }
+  .sector__lista li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.38em;
+    height: 0.38em;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+  }
+  .sector__lista--si li::before {
+    background: currentColor;
+  }
+  .sector__caso {
+    align-self: end;
+  }
+  @media (max-width: 900px) {
+    .sector__cuerpo {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .otro {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    align-items: start;
+  }
+  .otro__texto {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  @media (max-width: 900px) {
+    .otro {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

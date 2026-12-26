@@ -1,0 +1,311 @@
+---
+import Base from '../../layouts/Base.astro';
+import CabezaPagina from '../../components/CabezaPagina.astro';
+import Preguntas from '../../components/Preguntas.astro';
+import Llamada from '../../components/Llamada.astro';
+import { servicios } from '../../data/servicios';
+import { areas } from '../../data/areas';
+
+const corto: Record<string, string> = {
+  automatizacion: 'Automatización',
+  'inteligencia-artificial': 'IA',
+  'software-a-medida': 'A medida',
+  integraciones: 'Integraciones',
+  datos: 'Datos',
+  aplicaciones: 'Apps',
+};
+
+const principios = [
+  { t: 'Tu código y tus datos son tuyos.', d: 'Quedan a tu nombre y te los llevas cuando quieras, a otro proveedor o a tu propio equipo.' },
+  { t: 'Sin cajas negras.', d: 'Cada cálculo y cada automatización deja registrado qué ha hecho y por qué.' },
+  { t: 'La IA propone, las personas deciden.', d: 'Nada de lo que sugiere un modelo entra en tus sistemas sin que alguien lo revise.' },
+  { t: 'Medimos antes y después.', d: 'Si una mejora no ahorra lo previsto, te lo decimos y la ajustamos.' },
+];
+
+const preguntas = [
+  {
+    p: '¿Trabajáis con empresas pequeñas?',
+    r: 'Sí. Muchas mejoras útiles caben en unas semanas de trabajo y empiezan a ahorrar horas desde el primer mes.',
+  },
+  {
+    p: '¿Con qué tecnologías trabajáis?',
+    r: 'Con las que mejor encajan con lo que ya tenéis. Preferimos herramientas estándar y bien documentadas, para que no dependas de nosotros.',
+  },
+  {
+    p: '¿Cómo se presupuesta?',
+    r: 'Después del diagnóstico y por escrito: un alcance cerrado por fases, con las horas que esperamos liberar en cada una.',
+  },
+  {
+    p: '¿Dónde quedan los datos?',
+    r: 'En servidores dentro de la Unión Europea, salvo que nos pidas otra cosa, y solo con los accesos imprescindibles.',
+  },
+];
+---
+
+<Base
+  titulo="Servicios"
+  descripcion="Automatización de procesos, inteligencia artificial, software a medida, integraciones, datos e informes, y aplicaciones web y móviles."
+>
+  <CabezaPagina
+    titulo="Seis servicios para quitar trabajo manual."
+    entrada="Cada uno resuelve un tipo de problema. En la práctica se combinan, y por eso los diseñamos juntos desde el diagnóstico."
+    miga={[{ href: '/servicios/', texto: 'Servicios' }]}
+  >
+    <a class="boton boton--oscuro" href="/diagnostico/">Pide un diagnóstico</a>
+  </CabezaPagina>
+
+  <section class="seccion seccion--pegada-arriba tema-crema">
+    <div class="contenedor">
+      <ul class="catalogo">
+        {
+          servicios.map((s) => (
+            <li class="catalogo__item" id={s.slug}>
+              <div class="catalogo__texto">
+                <h2 class="t-h2 catalogo__titulo">
+                  <a href={`/servicios/${s.slug}/`}>{s.titulo}</a>
+                </h2>
+                <p class="t-texto">{s.resumen}</p>
+                <a href={`/servicios/${s.slug}/`} class="enlace">
+                  Ver {s.titulo.toLowerCase()}
+                </a>
+              </div>
+              <dl class="antes-despues">
+                <div class="antes-despues__antes">
+                  <dt class="t-dato t-2">Hoy</dt>
+                  <dd>{s.antes}</dd>
+                </div>
+                <div class="antes-despues__despues">
+                  <dt class="t-dato t-2">Con CAYSAM</dt>
+                  <dd>{s.despues}</dd>
+                </div>
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion tema-noche">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Qué servicio interviene en cada área.</h2>
+        <p class="t-texto">Las combinaciones más habituales. Cada empresa es distinta, y por eso empezamos midiendo.</p>
+      </div>
+      <div class="matriz-envoltorio" tabindex="0" role="region" aria-label="Tabla de áreas y servicios">
+        <table class="matriz">
+          <caption class="solo-lector">Servicios que suelen intervenir en cada área de la empresa</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="solo-lector">Área</span></th>
+              {
+                servicios.map((s) => (
+                  <th scope="col" class="t-dato">
+                    <a href={`/servicios/${s.slug}/`}>{corto[s.slug]}</a>
+                  </th>
+                ))
+              }
+            </tr>
+          </thead>
+          <tbody>
+            {
+              areas.map((a) => (
+                <tr>
+                  <th scope="row">{a.nombre}</th>
+                  {servicios.map((s) => {
+                    const si = a.servicios.includes(s.slug);
+                    return (
+                      <td class:list={{ si }}>
+                        <span class="matriz__punto" aria-hidden="true" />
+                        <span class="solo-lector">{si ? 'Sí' : 'No'}</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="matriz__clave t-dato t-2">
+        <span><span class="matriz__punto matriz__punto--si" aria-hidden="true"></span> Suele intervenir</span>
+        <span><span class="matriz__punto" aria-hidden="true"></span> Solo en algunos casos</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion tema-piedra">
+    <div class="contenedor">
+      <div class="cabeza-seccion">
+        <h2 class="t-h2">Cuatro principios en todo lo que hacemos.</h2>
+        <p class="t-texto">Los dejamos por escrito en cada propuesta.</p>
+      </div>
+      <ul class="principios">
+        {
+          principios.map((p) => (
+            <li>
+              <h3 class="t-h3">{p.t}</h3>
+              <p class="t-texto">{p.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Preguntas preguntas={preguntas} />
+
+  <Llamada
+    titulo="¿No sabes qué servicio necesitas?"
+    texto="No hace falta saberlo. Cuéntanos qué se hace a mano y te decimos qué combinación tiene sentido, o si no merece la pena."
+    boton="Pide un diagnóstico"
+    href="/diagnostico/"
+  />
+</Base>
+
+<style>
+  .catalogo__item {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(32px, 5vw, 96px);
+    padding-block: clamp(36px, 4.4vw, 64px);
+    border-top: 1px solid var(--linea);
+    align-items: start;
+  }
+  .catalogo__item:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  .catalogo__texto {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .catalogo__titulo {
+    font-size: clamp(1.875rem, 1.2rem + 2.4vw, 3.25rem);
+  }
+  .catalogo__titulo a {
+    text-decoration: none;
+  }
+  .catalogo__titulo a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.14em;
+  }
+  .antes-despues {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .antes-despues > div {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: clamp(18px, 2vw, 28px);
+    border-radius: var(--radio-tarjeta);
+  }
+  .antes-despues__antes {
+    border: 1px dashed var(--linea);
+  }
+  .antes-despues__despues {
+    background: var(--panel);
+  }
+  .antes-despues dd {
+    font-size: var(--t-base);
+    line-height: 1.45;
+  }
+  @media (max-width: 900px) {
+    .catalogo__item {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .antes-despues {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .matriz-envoltorio {
+    overflow-x: auto;
+  }
+  .matriz {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+  }
+  .matriz th,
+  .matriz td {
+    border-top: 1px solid var(--linea);
+    padding: 16px 8px;
+    text-align: center;
+  }
+  .matriz thead th {
+    border-top: 0;
+    color: var(--texto-2);
+    font-weight: 540;
+    vertical-align: bottom;
+  }
+  .matriz thead a {
+    text-decoration: none;
+  }
+  .matriz thead a:hover {
+    text-decoration: underline;
+    color: var(--texto);
+  }
+  .matriz tbody th {
+    text-align: left;
+    font-size: var(--t-entrada);
+    font-weight: 520;
+    letter-spacing: -0.01em;
+    padding-left: 0;
+  }
+  .matriz__punto {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--texto-2);
+    opacity: 0.6;
+  }
+  .matriz td.si .matriz__punto,
+  .matriz__punto--si {
+    width: 16px;
+    height: 16px;
+    background: var(--texto);
+    border-color: var(--texto);
+    opacity: 1;
+  }
+  .matriz__clave {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .matriz__clave > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .principios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px clamp(16px, 2vw, 32px);
+  }
+  .principios li {
+    border-top: 1px solid var(--linea);
+    padding-top: 20px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  @media (max-width: 1000px) {
+    .principios {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .principios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
