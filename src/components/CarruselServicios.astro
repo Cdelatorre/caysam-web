@@ -1,0 +1,205 @@
+---
+// Los seis servicios como tarjetas azules, una detrás de otra. En escritorio la franja se queda fija y las
+// tarjetas pasan en horizontal al bajar; en móvil, o con movimiento reducido, se deslizan con el dedo.
+import Motivo from './Motivo.astro';
+import { servicios } from '../data/servicios';
+
+const etiquetas: Record<string, string> = {
+  automatizacion: 'Procesos',
+  'inteligencia-artificial': 'IA',
+  'software-a-medida': 'A medida',
+  integraciones: 'Conexiones',
+  datos: 'Informes',
+  aplicaciones: 'Web y móvil',
+};
+---
+
+<section class="carrusel tema-negro" aria-labelledby="carrusel-titulo">
+  <div class="contenedor carrusel__cabeza">
+    <h2 class="carrusel__titulo" id="carrusel-titulo" data-aparece="titulo">Seis formas de quitar trabajo manual</h2>
+    <div class="carrusel__lado" data-aparece="grupo" data-retraso="0.2">
+      <p class="t-texto">
+        Casi siempre se combinan: una automatización necesita una integración, y unos buenos datos necesitan las dos.
+      </p>
+      <a class="boton boton--principal" href="/servicios/">Ver los servicios</a>
+    </div>
+  </div>
+
+  <div class="carrusel__pista" data-carrusel>
+    <ul class="carrusel__fila" data-aparece="grupo">
+      {
+        servicios.map((s) => (
+          <li class="tarjeta">
+            <a href={`/servicios/${s.slug}/`} class="tarjeta__enlace">
+              <span class="tarjeta__arriba">
+                <span class="tarjeta__etiqueta t-dato">{etiquetas[s.slug]}</span>
+                <span class="tarjeta__flecha" aria-hidden="true" />
+              </span>
+              <span class="tarjeta__dibujo">
+                <Motivo tipo={s.slug} />
+              </span>
+              <span class="tarjeta__texto">
+                <span class="tarjeta__titulo">{s.titulo}</span>
+                <span class="tarjeta__resumen">{s.resumen}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .carrusel {
+    padding-top: var(--sep);
+    overflow: hidden;
+  }
+  .carrusel__cabeza {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 32px;
+    align-items: end;
+    padding-bottom: clamp(24px, 4vw, 64px);
+  }
+  .carrusel__titulo {
+    grid-column: 1 / span 7;
+    font-size: clamp(2.75rem, 1.4rem + 4.6vw, 6rem);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    max-width: 9em;
+    text-wrap: balance;
+  }
+  .carrusel__lado {
+    grid-column: 9 / -1;
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .carrusel__pista {
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    padding-top: calc(var(--cabecera) + 24px);
+    padding-bottom: 32px;
+  }
+  .carrusel__fila {
+    display: flex;
+    gap: clamp(16px, 2.4vw, 44px);
+    height: 100%;
+    align-items: center;
+    padding-left: 36vw;
+    padding-right: var(--margen);
+    width: max-content;
+  }
+  .tarjeta {
+    width: clamp(290px, 24vw, 420px);
+  }
+  .tarjeta__enlace {
+    --accion-caja: var(--blanco);
+    display: grid;
+    gap: 20px;
+    padding: 12px 12px 22px;
+    border-radius: 3px;
+    background: var(--azul);
+    color: var(--blanco);
+    text-decoration: none;
+    transition: background-color 0.3s var(--suave);
+  }
+  .tarjeta__enlace:hover {
+    background: var(--azul-claro);
+  }
+  .tarjeta__enlace:focus-visible {
+    outline-color: var(--blanco);
+  }
+  .tarjeta__arriba {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .tarjeta__etiqueta {
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: var(--azul-hondo);
+  }
+  .tarjeta__flecha {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blanco) var(--flecha-azul) center / 15px no-repeat;
+  }
+  .tarjeta__enlace:hover .tarjeta__flecha {
+    animation: flecha-sale 0.55s var(--suave);
+  }
+  .tarjeta__dibujo {
+    display: block;
+    padding: 8px 6px 0;
+    --chispa: var(--cian);
+  }
+  .tarjeta__texto {
+    display: grid;
+    gap: 10px;
+    padding-inline: 6px;
+  }
+  .tarjeta__titulo {
+    font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.625rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .tarjeta__resumen {
+    font-size: var(--t-peq);
+    line-height: 1.45;
+    color: var(--azul-tinta);
+    max-width: 30em;
+  }
+
+  @media (max-width: 900px), (prefers-reduced-motion: reduce) {
+    .carrusel__titulo,
+    .carrusel__lado {
+      grid-column: 1 / -1;
+    }
+    .carrusel__pista {
+      height: auto;
+      min-height: 0;
+      padding-top: 24px;
+      padding-bottom: var(--sep);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .carrusel__fila {
+      height: auto;
+      padding-left: var(--margen);
+    }
+    .tarjeta {
+      width: min(78vw, 380px);
+      scroll-snap-align: start;
+      scroll-margin-left: var(--margen);
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from '../scripts/movimiento';
+
+  document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((pista) => {
+    const fila = pista.querySelector<HTMLElement>('.carrusel__fila')!;
+    gsap.matchMedia().add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+      const recorrido = () => Math.max(0, fila.scrollWidth - window.innerWidth);
+      gsap.to(fila, {
+        x: () => -recorrido(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: pista,
+          start: 'top top',
+          end: () => `+=${recorrido()}`,
+          pin: true,
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+  });
+</script>

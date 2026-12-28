@@ -4,16 +4,16 @@ interface Props {
   titulo: string;
   entrada?: string;
   miga?: { href: string; texto: string }[];
-  tema?: 'crema' | 'noche' | 'piedra';
+  tema?: 'blanco' | 'negro' | 'gris';
 }
-const { titulo, entrada, miga = [], tema = 'crema' } = Astro.props;
+const { titulo, entrada, miga = [], tema = 'blanco' } = Astro.props;
 ---
 
 <section class={`cabeza-pagina tema-${tema}`}>
   <div class="contenedor cabeza-pagina__rejilla">
     {
       miga.length > 0 && (
-        <nav class="cabeza-pagina__miga t-dato" aria-label="Estás en">
+        <nav class="cabeza-pagina__miga t-dato" aria-label="Estás en" data-aparece>
           <ol>
             <li>
               <a href="/">Inicio</a>
@@ -27,8 +27,8 @@ const { titulo, entrada, miga = [], tema = 'crema' } = Astro.props;
         </nav>
       )
     }
-    <h1 class="t-h1 cabeza-pagina__titulo">{titulo}</h1>
-    <div class="cabeza-pagina__lado">
+    <h1 class="t-h1 cabeza-pagina__titulo" data-aparece="titulo" data-retraso="0.1">{titulo}</h1>
+    <div class="cabeza-pagina__lado" data-aparece="grupo" data-retraso="0.35">
       {entrada && <p class="t-entrada">{entrada}</p>}
       <slot />
     </div>

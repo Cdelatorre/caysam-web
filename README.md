@@ -8,7 +8,7 @@ Web de CAYSAM, una empresa que revisa cómo trabajan otras empresas y construye 
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Portada, la semana de 40 horas, los seis servicios, el 360 al bajar, las áreas de la empresa, los casos, los sectores y el equipo |
+| `/` | Portada con el anillo del 360, qué hacemos (con el fondo que pasa a noche), los partners, los seis servicios en carrusel, el método sobre una curva, los casos y la llamada |
 | `/servicios/` | Los seis servicios con su «hoy / con CAYSAM», la tabla de áreas y servicios, los principios y preguntas |
 | `/servicios/<servicio>/` | Seis páginas, una por servicio: ejemplo, señales, qué construimos, cómo lo hacemos, con qué se conecta, qué medimos, un caso y preguntas. Salen de `src/data/servicios.ts` |
 | `/metodo/` | El 360 al bajar, qué pasa en cada fase, tres formas de trabajar y lo que no hacemos |
@@ -35,18 +35,28 @@ npm run preview   # sirve dist/
 
 ```
 src/
-  components/   piezas reutilizables (HeroFlujo, Semana40, Recorrido360, SelectorArea…)
-  data/         sitio, servicios, metodo, casos, sectores, areas y equipo: el contenido vive aquí
+  components/   piezas reutilizables (Anillo360, Ondas, TransicionPuntos, CarruselServicios, Recorrido360…)
+  data/         sitio, servicios, metodo, casos, sectores, areas, socios y equipo: el contenido vive aquí
   layouts/      Base.astro: cabecera, pie y metadatos
   pages/        una página por archivo; servicios/[slug] y casos/[slug] generan las fichas
-  scripts/      movimiento.ts: Lenis + GSAP ScrollTrigger
+  scripts/      movimiento.ts: Lenis + GSAP ScrollTrigger; apariciones.ts: entradas al bajar; trazos.ts: curvas suaves
   styles/       global.css: colores, tipografía y temas
 ```
 
 - Astro 6, sin framework de interfaz. GSAP y Lenis para el desplazamiento.
-- Archivo variable servida desde la propia web: sin llamadas a terceros ni cookies.
+- Host Grotesk, Fragment Mono y Archivo (solo el logotipo) servidas desde la propia web: sin llamadas a terceros ni cookies.
 - Para añadir un servicio, un caso o un sector basta con añadirlo en `src/data/`.
 - El sistema visual está en [DISENO.md](DISENO.md).
+
+## Vista previa en GitHub Pages
+
+La vista previa se sirve en https://cdelatorre.github.io/caysam-web/ desde la rama `gh-pages`, que solo contiene la web ya compilada.
+
+```bash
+npm run build:pages   # compila con la base /caysam-web y noindex, y añade dist/.nojekyll
+```
+
+Después se sube el contenido de `dist/` a la rama `gh-pages`. El archivo `.nojekyll` es imprescindible: sin él, GitHub Pages no sirve la carpeta `_astro`. Los enlaces del contenido van escritos desde la raíz (`/servicios/`); al compilar con `BASE_PATH`, `astro.config.mjs` les antepone la base. Esta vista previa pide a los buscadores que no la indexen (`noindex`), porque el contenido aún es provisional. Cualquiera con el enlace puede verla, aunque el repositorio sea privado.
 
 ## Publicar
 

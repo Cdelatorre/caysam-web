@@ -1,0 +1,129 @@
+---
+// Dibujo de cada servicio, en trazo fino y todo curvo: un bucle infinito (automatización), una red de nodos (IA),
+// círculos que se ajustan (a medida), dos sistemas unidos por hilos (integraciones), curvas de datos y un móvil
+// que emite (aplicaciones). El punto de acento marca el foco.
+import { curva, ese, muestras, type Punto } from '../scripts/trazos';
+interface Props {
+  tipo: string;
+}
+const { tipo } = Astro.props;
+
+const lineas: { d: string; tenue?: boolean }[] = [];
+const nodos: { x: number; y: number; r: number }[] = [];
+let foco: Punto = [150, 95];
+
+// Punto de la lemniscata (el ∞) de tamaño a, en el parámetro t
+const ocho = (a: number, t: number): Punto => {
+  const q = 1 + Math.sin(t) ** 2;
+  return [150 + (a * Math.cos(t)) / q, 95 + (a * Math.sin(t) * Math.cos(t)) / q];
+};
+
+switch (tipo) {
+  case 'automatizacion': {
+    // Lo que sale vuelve a entrar
+    const bucle = (a: number) => Array.from({ length: 56 }, (_, i) => ocho(a, (i / 56) * Math.PI * 2));
+    lineas.push({ d: curva(bucle(128), 1, true) });
+    lineas.push({ d: curva(bucle(108), 1, true), tenue: true }, { d: curva(bucle(88), 1, true), tenue: true });
+    for (const t of [0.5, 2.1, 3.6, 5.3]) {
+      const [x, y] = ocho(128, t);
+      nodos.push({ x, y, r: 4 });
+    }
+    foco = ocho(128, 5.95);
+    break;
+  }
+  case 'inteligencia-artificial': {
+    const capas = [
+      { x: 34, n: 3 },
+      { x: 112, n: 5 },
+      { x: 190, n: 5 },
+      { x: 266, n: 2 },
+    ];
+    const pos = capas.map((c) => Array.from({ length: c.n }, (_, i) => [c.x, 95 + (i - (c.n - 1) / 2) * 32] as Punto));
+    const R = 6;
+    for (let k = 0; k < pos.length - 1; k++) {
+      for (const a of pos[k]) {
+        for (const b of pos[k + 1]) lineas.push({ d: ese([a[0] + R, a[1]], [b[0] - R, b[1]], 0.55), tenue: true });
+      }
+    }
+    pos.flat().forEach(([x, y]) => nodos.push({ x, y, r: R }));
+    foco = pos[3][0];
+    break;
+  }
+  case 'software-a-medida': {
+    [82, 66, 50, 34, 18].forEach((r, k) => nodos.push({ x: 150 + k * 5, y: 95 - k * 3.5, r }));
+    lineas.push({ d: curva([[0, 150], [40, 140], [70, 112], [92, 104]]), tenue: true });
+    lineas.push({ d: curva([[300, 40], [262, 48], [232, 74], [216, 86]]), tenue: true });
+    foco = [170, 81];
+    break;
+  }
+  case 'integraciones': {
+    for (const [x, r] of [
+      [62, 40],
+      [62, 24],
+      [238, 40],
+      [238, 24],
+    ]) {
+      nodos.push({ x, y: 95, r });
+    }
+    [-28, -14, 0, 14, 28].forEach((dy, k) => {
+      lineas.push({ d: ese([102, 95 + dy], [198, 95 - dy * 0.6], 0.62), tenue: k !== 2 });
+    });
+    foco = [150, 95];
+    break;
+  }
+  case 'datos': {
+    const serie = (fase: number, amp: number, base: number) =>
+      muestras((x) => base - amp * (0.55 + 0.45 * Math.sin(x / 38 + fase)) - (x / 300) * 40, 16, 284, 7);
+    const principal = serie(0.4, 62, 168);
+    lineas.push({ d: 'M16,176 L284,176', tenue: true });
+    lineas.push({ d: curva(serie(2.2, 40, 166)), tenue: true }, { d: curva(serie(4.1, 30, 170)), tenue: true });
+    lineas.push({ d: curva(principal) });
+    principal.slice(1, -1).forEach(([x, y]) => nodos.push({ x, y, r: 3.5 }));
+    foco = principal.reduce((a, b) => (b[1] < a[1] ? b : a));
+    break;
+  }
+  default: {
+    // Aplicaciones: el móvil y sus ondas a cada lado
+    lineas.push({
+      d: 'M130,14 H170 A14,14 0 0 1 184,28 V162 A14,14 0 0 1 170,176 H130 A14,14 0 0 1 116,162 V28 A14,14 0 0 1 130,14 Z',
+    });
+    for (const r of [26, 46, 66, 86]) {
+      const a = Math.PI / 5;
+      const dx = (r * Math.cos(a)).toFixed(1);
+      const dy = r * Math.sin(a);
+      const arriba = (95 - dy).toFixed(1);
+      const abajo = (95 + dy).toFixed(1);
+      lineas.push({ d: `M${96 - Number(dx)},${arriba} A${r},${r} 0 0 0 ${96 - Number(dx)},${abajo}`, tenue: r > 50 });
+      lineas.push({ d: `M${204 + Number(dx)},${arriba} A${r},${r} 0 0 1 ${204 + Number(dx)},${abajo}`, tenue: r > 50 });
+    }
+    nodos.push({ x: 150, y: 72, r: 14 }, { x: 150, y: 72, r: 26 });
+    foco = [150, 158];
+  }
+}
+---
+
+<svg class="motivo" viewBox="0 0 300 190" aria-hidden="true" focusable="false">
+  {lineas.map((l) => <path d={l.d} class:list={{ tenue: l.tenue }} vector-effect="non-scaling-stroke" />)}
+  {nodos.map((n) => <circle cx={n.x} cy={n.y} r={n.r} vector-effect="non-scaling-stroke" />)}
+  <circle cx={foco[0]} cy={foco[1]} r="5.5" class="motivo__foco relleno-chispa" />
+</svg>
+
+<style>
+  .motivo {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .motivo :is(path, circle) {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.66);
+    stroke-width: 1;
+  }
+  .motivo .tenue {
+    stroke: rgb(255 255 255 / 0.32);
+  }
+  .motivo .motivo__foco {
+    fill: var(--chispa);
+    stroke: none;
+  }
+</style>

@@ -10,7 +10,7 @@ const { titulo, descripcion, actualizado = '26 de diciembre de 2026' } = Astro.p
 ---
 
 <Base titulo={titulo} descripcion={descripcion}>
-  <section class="legal tema-crema">
+  <section class="legal tema-blanco">
     <div class="contenedor legal__rejilla">
       <header class="legal__cabeza">
         <h1 class="t-h1">{titulo}</h1>
@@ -45,7 +45,7 @@ const { titulo, descripcion, actualizado = '26 de diciembre de 2026' } = Astro.p
   .legal__aviso {
     padding: 12px 16px;
     border-radius: 12px;
-    background: var(--piedra);
+    background: var(--gris);
   }
   .legal__texto {
     max-width: 42em;
@@ -71,8 +71,8 @@ const { titulo, descripcion, actualizado = '26 de diciembre de 2026' } = Astro.p
     padding-left: 1.2em;
   }
   .legal__texto :global(mark) {
-    background: rgb(255 138 61 / 0.3);
-    color: var(--noche);
+    background: rgb(116 220 248 / 0.45);
+    color: var(--negro);
     padding: 0 0.2em;
     border-radius: 3px;
   }

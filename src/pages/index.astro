@@ -1,178 +1,179 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroFlujo from '../components/HeroFlujo.astro';
-import Semana40 from '../components/Semana40.astro';
-import FraseRevelada from '../components/FraseRevelada.astro';
-import Recorrido360 from '../components/Recorrido360.astro';
-import SelectorArea from '../components/SelectorArea.astro';
-import RetratoPuntos from '../components/RetratoPuntos.astro';
+import Anillo360 from '../components/Anillo360.astro';
+import Ondas from '../components/Ondas.astro';
+import TransicionPuntos from '../components/TransicionPuntos.astro';
+import CarruselServicios from '../components/CarruselServicios.astro';
 import Llamada from '../components/Llamada.astro';
-import { equipo } from '../data/equipo';
-import { servicios } from '../data/servicios';
-import { casos, tipoCaso } from '../data/casos';
-import { sectores } from '../data/sectores';
+import { socios } from '../data/socios';
+import { fases } from '../data/metodo';
+import { casos } from '../data/casos';
 
-const temasCaso = ['tema-noche', 'tema-piedra', 'tema-noche'];
+// Trama de puntos de cada tarjeta de caso: tamaño y color con una semilla fija por caso
+const trama = (semilla: number) => {
+  let s = semilla * 7919 + 17;
+  const azar = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  return Array.from({ length: 14 * 8 }, (_, i) => {
+    const fila = Math.floor(i / 14);
+    const r = azar() * 0.7 + (fila / 8) * 0.55;
+    if (r < 0.55) return { c: '', t: 0 };
+    return { c: r > 1.05 ? 'negro' : 'azul', t: Math.min(1, (r - 0.5) * 1.6) };
+  });
+};
 ---
 
 <Base
   titulo="CAYSAM"
   descripcion="CAYSAM revisa cómo trabaja tu empresa y construye lo que falta: automatización, inteligencia artificial, software a medida e integraciones para cualquier área."
 >
-  <section class="portada tema-noche">
-    <div class="contenedor portada__rejilla">
-      <div class="portada__texto">
-        <h1 class="t-h1">Revisamos cómo trabaja tu empresa y construimos lo que falta.</h1>
-        <p class="t-entrada">
-          Automatización, inteligencia artificial, software a medida e integraciones para cualquier área: comercial,
-          operaciones, finanzas, personas o dirección. Del diagnóstico al uso diario, y después seguimos mejorándolo.
-        </p>
-        <div class="botones">
-          <a class="boton boton--principal" href="/diagnostico/">Pide un diagnóstico</a>
-          <a class="boton boton--linea" href="/servicios/">Ver servicios</a>
+  <!-- Portada, misión y partners comparten fondo: pasa de azul a noche y vuelve a azul al bajar -->
+  <div class="tramo" data-tramo>
+    <section class="portada tema-azul" data-entrada>
+      <!-- Marco blanco de la carga: se estrecha al empezar a bajar hasta desaparecer -->
+      <div class="portada__marco" aria-hidden="true" data-marco></div>
+      <div class="portada__anillo">
+        <Anillo360 />
+      </div>
+      <div class="contenedor portada__pie">
+        <div class="portada__texto">
+          <h1 class="portada__titulo" data-aparece="titulo" data-retraso="0.4">
+            Revisamos cómo trabaja tu empresa y construimos lo que falta
+          </h1>
+          <a class="boton boton--principal" href="/diagnostico/" data-aparece data-retraso="0.85">Pide un diagnóstico</a>
+        </div>
+        <div class="desliza" aria-hidden="true" data-desliza data-aparece data-retraso="1.3">
+          <span class="desliza__capsula"><span class="desliza__punto"></span></span>
+          <span class="t-dato">Scroll</span>
         </div>
       </div>
-      <div class="portada__flujo">
-        <HeroFlujo />
+    </section>
+
+    <section class="mision tema-noche">
+      <Ondas
+        ruta={[
+          [0, 0.9],
+          [0.3, 0.74],
+          [0.5, 0.46],
+          [0.62, 0.3],
+          [0.8, 0.16],
+          [1, 0.1],
+        ]}
+        color="rgb(201 218 251 / 0.7)"
+      />
+      <div class="contenedor mision__rejilla">
+        <h2 class="t-h2 mision__titulo" data-aparece="titulo">Casi ninguna empresa necesita más programas</h2>
+        <div class="mision__lado" data-aparece="grupo">
+          <p class="t-h3">Necesita que los que ya tiene trabajen juntos.</p>
+          <p class="t-texto">
+            Automatización, inteligencia artificial, software a medida e integraciones para cualquier área: comercial,
+            operaciones, finanzas, personas o dirección. Del diagnóstico al uso diario, y después seguimos mejorándolo.
+          </p>
+          <a class="boton boton--principal" href="/metodo/">Cómo trabajamos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="socios tema-azul" aria-labelledby="socios-titulo">
+      <div class="contenedor">
+        <div class="socios__cabeza">
+          <p class="t-dato" data-aparece>Partners</p>
+          <h2 class="t-h2" id="socios-titulo" data-aparece="titulo" data-retraso="0.1">Con quién trabajamos</h2>
+          <p class="t-texto" data-aparece data-retraso="0.3">
+            Empresas con las que construimos y que ya trabajan con lo que hacemos.
+          </p>
+        </div>
+        <ul class="socios__mosaico" data-aparece="grupo">
+          {
+            socios.map((s) => {
+              const Etiqueta = s.enlace ? 'a' : 'div';
+              return (
+                <li>
+                  <Etiqueta class="socio" href={s.enlace}>
+                    <span class:list={['socio__marca', `socio__marca--${s.estilo}`]}>
+                      <span class="socio__nombre">{s.nombre}</span>
+                      {s.apellido && <span class="socio__apellido">{s.apellido}</span>}
+                    </span>
+                    <span class="socio__pie">
+                      <span class="t-dato">{s.sector}</span>
+                      {s.enlace && <span class="t-dato socio__caso">Ver el caso</span>}
+                    </span>
+                  </Etiqueta>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <TransicionPuntos desde="azul" hasta="negro" semilla={3} />
+
+  <CarruselServicios />
+
+  <TransicionPuntos desde="negro" hasta="azul" semilla={11} />
+
+  <section class="metodo tema-azul" aria-labelledby="metodo-titulo">
+    <div class="contenedor">
+      <div class="metodo__cabeza">
+        <h2 class="t-h2" id="metodo-titulo" data-aparece="titulo">Un método que vuelve a empezar</h2>
+        <div class="metodo__lado" data-aparece="grupo" data-retraso="0.2">
+          <p class="t-texto">
+            Seis fases. Cuando termina la última, medimos las horas reales contra las previstas y empezamos otra vuelta.
+          </p>
+          <a class="boton boton--principal" href="/metodo/">Ver el método</a>
+        </div>
+      </div>
+      <div class="metodo__recorrido" data-recorrido>
+        <svg class="metodo__curva" aria-hidden="true" focusable="false">
+          <path class="metodo__guia" />
+          <path class="metodo__trazo" />
+          <circle class="metodo__cabeza-punto" r="7" />
+        </svg>
+        <ol class="metodo__fases">
+          {
+            fases.map((f, i) => (
+              <li class:list={['fase', i % 2 ? 'fase--der' : 'fase--izq']}>
+                <span class="fase__punto" aria-hidden="true" />
+                <div class="fase__texto" data-aparece="grupo">
+                  <p class="t-dato fase__num">
+                    {String(i + 1).padStart(2, '0')} · {f.duracion}
+                  </p>
+                  <h3 class="t-h3">{f.t}</h3>
+                  <p class="fase__hacemos">{f.hacemos}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
-    <p class="marca-gigante portada__marca" aria-hidden="true">CAYSAM</p>
   </section>
 
-  <section class="seccion tema-crema">
+  <TransicionPuntos desde="azul" hasta="blanco" semilla={5} />
+
+  <section class="casos tema-blanco" aria-labelledby="casos-titulo">
     <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">¿Dónde se va la semana de tu equipo?</h2>
-        <p class="t-texto">
-          En una semana de oficina, buena parte del tiempo se dedica a mover información de un sitio a otro. Es lo primero
-          que medimos, porque es lo primero que se puede recuperar.
-        </p>
+      <div class="casos__cabeza">
+        <h2 class="t-h2" id="casos-titulo" data-aparece="titulo">Casos</h2>
+        <a class="enlace" href="/casos/" data-aparece data-retraso="0.2">Ver todos los casos</a>
       </div>
-      <Semana40 />
-    </div>
-  </section>
-
-  <FraseRevelada texto="Casi ninguna empresa necesita más programas. Necesita que los que ya tiene trabajen juntos." />
-
-  <section class="seccion tema-crema">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">Seis formas de quitar trabajo manual.</h2>
-        <p class="t-texto">
-          Casi siempre se combinan: una automatización necesita una integración, y unos buenos datos necesitan las dos.
-          <a href="/servicios/" class="enlace">Ver todos los servicios</a>
-        </p>
-      </div>
-      <ul class="servicios lista-filetes">
-        {
-          servicios.map((s) => (
-            <li>
-              <a href={`/servicios/${s.slug}/`} class="servicios__fila">
-                <span class="servicios__titulo">{s.titulo}</span>
-                <span class="t-texto">{s.resumen}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <Recorrido360 />
-
-  <section class="seccion tema-piedra">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">Elige un área de tu empresa.</h2>
-        <p class="t-texto">Lo que solemos encontrar en cada una y lo que construimos para resolverlo.</p>
-      </div>
-      <SelectorArea />
-    </div>
-  </section>
-
-  <section class="seccion tema-crema">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">Casos.</h2>
-        <p class="t-texto">
-          Un proyecto de CAYSAM y dos experiencias del equipo antes de fundarla.
-          <a href="/casos/" class="enlace">Ver todos los casos</a>
-        </p>
-      </div>
-      <ol class="pila-casos">
+      <ul class="casos__lista" data-aparece="grupo">
         {
           casos.map((c, i) => (
-            <li class={`caso-tarjeta ${temasCaso[i]}`} style={`--i:${i}`}>
-              <a href={`/casos/${c.slug}/`} class="caso-tarjeta__enlace">
-                <div class="caso-tarjeta__arriba">
-                  <span class="t-dato t-2">{c.sector}</span>
-                  <span class={`estado ${c.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[c.tipo]}</span>
-                </div>
-                <div class="caso-tarjeta__cuerpo">
-                  <p class="caso-tarjeta__cifra">
-                    <span class="t-cifra nums">{c.cifras[0].valor}</span>
-                    <span class="t-peq t-2">{c.cifras[0].texto}</span>
-                  </p>
-                  <div class="caso-tarjeta__texto">
-                    <h3 class="t-h3">{c.titulo}</h3>
-                    <p class="t-texto">{c.resumen}</p>
-                    <span class="enlace">Leer el caso</span>
-                  </div>
-                </div>
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="seccion tema-noche">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">El mismo método en cualquier sector.</h2>
-        <p class="t-texto">
-          Lo que cambia de un sector a otro son los documentos y las normas. Las horas perdidas copiando datos se parecen
-          mucho. <a href="/sectores/" class="enlace">Ver sectores</a>
-        </p>
-      </div>
-      <ul class="sectores-lista">
-        {
-          sectores.map((s) => (
             <li>
-              <a href={`/sectores/#${s.id}`} class:list={['sectores-lista__item', { 'con-caso': s.caso }]}>{s.nombre}{s.caso && <span class="solo-lector"> (con caso publicado)</span>}</a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="sectores-clave t-dato t-2">
-        <span class="sectores-clave__muestra" aria-hidden="true"></span> Con caso publicado
-      </p>
-    </div>
-  </section>
-
-  <section class="seccion tema-crema">
-    <div class="contenedor">
-      <div class="cabeza-seccion">
-        <h2 class="t-h2">Quién está detrás.</h2>
-        <p class="t-texto">
-          Procesos, software y producto. La persona que te escucha en el diagnóstico es la que lo construye.
-          <a href="/nosotros/" class="enlace">Conócenos</a>
-        </p>
-      </div>
-      <ul class="equipo">
-        {
-          equipo.map((p, i) => (
-            <li class="persona">
-              <RetratoPuntos iniciales={p.iniciales} semilla={i * 2} />
-              <div class="persona__texto">
-                <h3 class="t-h3">{p.nombre}</h3>
-                <p class="t-dato t-2">{p.papel}</p>
-              </div>
-              <p class="persona__cifra">
-                <span class="t-cifra persona__numero">{p.cifra}</span>
-                <span class="t-peq t-2">{p.cifraTexto}</span>
-              </p>
+              <a class="caso-t" href={`/casos/${c.slug}/`}>
+                <span class="caso-t__trama" aria-hidden="true">
+                  {trama(i + 2).map((m) => (
+                    <span class={m.c} style={m.t ? `--t:${m.t.toFixed(2)}` : undefined} />
+                  ))}
+                </span>
+                <span class="caso-t__etiquetas">
+                  <span class="t-dato caso-t__etiqueta">{c.tipo === 'proyecto' ? 'Proyecto' : 'Experiencia'}</span>
+                  <span class="t-dato caso-t__etiqueta">{c.sector}</span>
+                </span>
+                <span class="caso-t__titulo">{c.titulo}</span>
+              </a>
             </li>
           ))
         }
@@ -181,222 +182,724 @@ const temasCaso = ['tema-noche', 'tema-piedra', 'tema-noche'];
   </section>
 
   <Llamada
-    titulo="Cuéntanos qué se hace a mano en tu empresa."
+    titulo="Cuéntanos qué se hace a mano en tu empresa"
     texto="Una llamada de 30 minutos. Si vemos algo que merezca la pena construir, te lo proponemos por escrito con las horas que liberaría."
   />
 </Base>
 
+<script>
+  import { gsap, ScrollTrigger, reducido } from '../scripts/movimiento';
+  import { curva, type Punto } from '../scripts/trazos';
+
+  // Fondo del tramo: azul en la portada, noche en la misión y otra vez azul en los partners
+  const tramo = document.querySelector<HTMLElement>('[data-tramo]');
+  if (tramo && !reducido) {
+    const css = getComputedStyle(document.documentElement);
+    const azul = css.getPropertyValue('--azul').trim();
+    const noche = css.getPropertyValue('--noche').trim();
+    tramo.classList.add('tramo--vivo');
+    gsap.fromTo(
+      tramo,
+      { backgroundColor: azul },
+      {
+        backgroundColor: noche,
+        ease: 'none',
+        scrollTrigger: { trigger: tramo.querySelector('.mision'), start: 'top 85%', end: 'top 20%', scrub: true },
+      },
+    );
+    gsap.fromTo(
+      tramo,
+      { backgroundColor: noche },
+      {
+        backgroundColor: azul,
+        ease: 'none',
+        immediateRender: false,
+        scrollTrigger: { trigger: tramo.querySelector('.socios'), start: 'top 90%', end: 'top 35%', scrub: true },
+      },
+    );
+  }
+
+  // Marco blanco de la portada: está al cargar y se estrecha con los primeros 260 px de scroll
+  const marco = document.querySelector<HTMLElement>('[data-marco]');
+  if (marco && !reducido) {
+    // GSAP no sabe interpolar desde un clamp(): se le dan los píxeles ya calculados
+    const ancho = () => Math.min(14, Math.max(8, window.innerWidth * 0.009));
+    const radio = () => Math.min(20, Math.max(10, window.innerWidth * 0.012));
+    marco.classList.add('portada__marco--activo');
+    gsap.fromTo(
+      marco,
+      { '--marco': () => `${ancho()}px`, '--marco-radio': () => `${radio()}px` },
+      {
+        '--marco': '0px',
+        '--marco-radio': '0px',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: marco.parentElement,
+          start: 'top top',
+          end: '+=260',
+          scrub: 0.4,
+          invalidateOnRefresh: true,
+          // Ya estrechado del todo: se oculta para que no quede nada sobre la página
+          onUpdate: (st) => marco.classList.toggle('portada__marco--fuera', st.progress > 0.995),
+        },
+      },
+    );
+  }
+
+  // El aviso de «Scroll» se va en cuanto se empieza a bajar
+  const desliza = document.querySelector<HTMLElement>('[data-desliza]');
+  if (desliza) {
+    const mirar = () => desliza.classList.toggle('desliza--fuera', window.scrollY > 40);
+    window.addEventListener('scroll', mirar, { passive: true });
+    mirar();
+  }
+
+  // Método: una curva que serpentea entre las fases y se dibuja al bajar; cada fase se enciende al llegar
+  document.querySelectorAll<HTMLElement>('[data-recorrido]').forEach((caja) => {
+    const svg = caja.querySelector('svg')!;
+    const guia = svg.querySelector<SVGPathElement>('.metodo__guia')!;
+    const trazo = svg.querySelector<SVGPathElement>('.metodo__trazo')!;
+    const cabeza = svg.querySelector<SVGCircleElement>('circle')!;
+    const lis = [...caja.querySelectorAll<HTMLElement>('.fase')];
+    let largo = 0;
+    let marcas: number[] = [];
+    let avance = reducido ? 1 : 0;
+
+    function aplicar() {
+      trazo.style.strokeDashoffset = String(largo * (1 - avance));
+      const p = trazo.getPointAtLength(largo * avance);
+      cabeza.setAttribute('cx', String(p.x));
+      cabeza.setAttribute('cy', String(p.y));
+      cabeza.style.opacity = avance > 0.002 && avance < 0.998 ? '1' : '0';
+      lis.forEach((li, i) => li.classList.toggle('alcanzada', largo * avance >= marcas[i] - 2));
+    }
+
+    function trazar() {
+      const r = caja.getBoundingClientRect();
+      const pts: Punto[] = lis.map((li) => {
+        const b = li.querySelector('.fase__punto')!.getBoundingClientRect();
+        return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top];
+      });
+      if (pts.length < 2) return;
+      const salto = (pts[1][1] - pts[0][1]) * 0.6;
+      const todos: Punto[] = [[pts[0][0], pts[0][1] - salto], ...pts, [pts[pts.length - 1][0], pts[pts.length - 1][1] + salto]];
+      svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+      const d = curva(todos, 1);
+      guia.setAttribute('d', d);
+      trazo.setAttribute('d', d);
+      largo = trazo.getTotalLength();
+      trazo.style.strokeDasharray = String(largo);
+      // Longitud de la curva en cada fase: la muestra más cercana a su punto
+      const muestras = Array.from({ length: 400 }, (_, i) => {
+        const l = (largo * i) / 399;
+        const q = trazo.getPointAtLength(l);
+        return { l, x: q.x, y: q.y };
+      });
+      marcas = pts.map(([x, y]) => muestras.reduce((a, m) => (Math.hypot(m.x - x, m.y - y) < Math.hypot(a.x - x, a.y - y) ? m : a)).l);
+      aplicar();
+    }
+
+    trazar();
+    new ResizeObserver(trazar).observe(caja);
+    if (reducido) return;
+    ScrollTrigger.create({
+      trigger: caja,
+      start: 'top 65%',
+      end: 'bottom 65%',
+      scrub: 0.6,
+      onUpdate: (s) => {
+        avance = s.progress;
+        aplicar();
+      },
+    });
+  });
+</script>
+
 <style>
+  /* Tramo con fondo animado: las secciones de dentro dejan ver el fondo del tramo */
+  .tramo {
+    background: var(--azul);
+  }
+  .tramo--vivo > section {
+    background: transparent;
+  }
+
+  /* Portada */
   .portada {
+    position: relative;
     min-height: 100vh;
     min-height: 100svh;
-    padding-top: calc(var(--cabecera) + clamp(24px, 5vh, 72px));
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    display: grid;
+    align-content: end;
+    padding-top: calc(var(--cabecera) + 8px);
     overflow: hidden;
   }
-  .portada__rejilla {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(16px, 2vw, 32px);
-    row-gap: 40px;
-    align-items: center;
+  /* Marco blanco: un hueco redondeado, fijo a la pantalla, cuya sombra enorme pinta de blanco lo de fuera.
+     Va por debajo de la cabecera y solo existe con movimiento. */
+  .portada__marco {
+    display: none;
+  }
+  .portada__marco--activo {
+    display: block;
+    position: fixed;
+    inset: var(--marco);
+    z-index: 90;
+    border-radius: var(--marco-radio);
+    box-shadow: 0 0 0 100vmax var(--blanco);
+    pointer-events: none;
+  }
+  .portada__marco--fuera {
+    visibility: hidden;
+  }
+
+  /* El círculo, centrado en la pantalla; el titular queda abajo a la izquierda, por encima */
+  .portada__anillo {
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 6vh);
+    width: min(62vh, 680px, 90vw);
+    transform: translate(-50%, -50%);
+  }
+  .portada__pie {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    padding-bottom: clamp(20px, 3vw, 36px);
+    pointer-events: none;
+  }
+  .portada__pie > * {
+    pointer-events: auto;
   }
   .portada__texto {
-    grid-column: 1 / span 6;
     display: grid;
-    gap: 24px;
-  }
-  .portada__texto .t-h1 {
-    font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.75rem);
-  }
-  .portada__flujo {
-    grid-column: 7 / -1;
-    height: clamp(320px, 42vh, 480px);
-  }
-  .portada__marca {
-    color: var(--crema);
-    margin-top: clamp(24px, 4vh, 56px);
-    margin-bottom: -0.105em;
-    padding-inline: calc(var(--margen) * 0.5);
-  }
-  @media (max-width: 1000px) {
-    .portada__texto,
-    .portada__flujo {
-      grid-column: 1 / -1;
-    }
-    .portada__flujo {
-      height: 340px;
-    }
-  }
-
-  .servicios__fila {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 8px 32px;
-    align-items: baseline;
-    text-decoration: none;
-    transition: padding-left 0.3s var(--suave);
-  }
-  .servicios__titulo {
-    font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
-    font-stretch: var(--ancho-titular);
-    font-weight: 520;
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-  }
-  .servicios__fila:hover {
-    padding-left: 14px;
-  }
-  .servicios__fila:hover .servicios__titulo {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.14em;
-  }
-  @media (max-width: 760px) {
-    .servicios__fila {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  /* Casos: tarjetas que se apilan al bajar */
-  .pila-casos {
-    display: grid;
-    gap: clamp(16px, 2vw, 24px);
-  }
-  .caso-tarjeta {
-    position: sticky;
-    top: calc(var(--cabecera) + 16px + var(--i) * 18px);
-    border-radius: var(--radio-panel);
-    box-shadow: 0 -1px 0 rgb(14 23 38 / 0.06);
-  }
-  .caso-tarjeta__enlace {
-    display: grid;
-    gap: clamp(32px, 5vw, 72px);
-    padding: clamp(24px, 3.6vw, 56px);
-    min-height: clamp(380px, 34vw, 480px);
-    text-decoration: none;
-  }
-  .caso-tarjeta__arriba {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .caso-tarjeta__cuerpo {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 32px clamp(32px, 5vw, 96px);
-    align-items: end;
-  }
-  .caso-tarjeta__cifra {
-    display: grid;
-    gap: 12px;
-  }
-  .caso-tarjeta__cifra .t-peq {
-    max-width: 22em;
-  }
-  .caso-tarjeta__texto {
-    display: grid;
-    gap: 14px;
+    gap: 22px;
     justify-items: start;
   }
-  .caso-tarjeta__enlace:hover .enlace {
-    text-decoration-color: currentColor;
-  }
-  @media (max-width: 900px) {
-    .caso-tarjeta {
-      position: static;
-    }
-    .caso-tarjeta__cuerpo {
-      grid-template-columns: 1fr;
-    }
+  .portada__titulo {
+    font-size: clamp(2.125rem, 1.2rem + 2.7vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.032em;
+    max-width: 12.5em;
+    text-wrap: balance;
   }
 
-  /* Sectores: lista grande que corre como un párrafo */
-  .sectores-lista {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1em 0.5em;
-    font-size: clamp(1.75rem, 1rem + 3vw, 4rem);
-    font-stretch: var(--ancho-titular);
-    font-weight: 520;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
-  }
-  .sectores-lista li {
-    display: flex;
-  }
-  .sectores-lista li:not(:last-child)::after {
-    content: ',';
-    color: var(--texto-2);
-  }
-  .sectores-lista__item {
-    color: var(--texto-2);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .sectores-lista__item.con-caso {
-    color: var(--texto);
-  }
-  .sectores-lista__item.con-caso::before {
-    content: '';
-    display: inline-block;
-    width: 0.24em;
-    height: 0.24em;
-    margin-right: 0.18em;
-    border-radius: 50%;
-    background: var(--naranja);
-    vertical-align: 0.24em;
-  }
-  .sectores-lista__item:hover {
-    color: var(--texto);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.12em;
-  }
-  .sectores-clave {
+  /* Aviso de «Scroll»: una cápsula con un punto que cae, y se va al empezar a bajar */
+  .desliza {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 32px;
+    gap: 12px;
+    color: var(--texto-2);
+    transition:
+      opacity 0.5s var(--suave),
+      transform 0.5s var(--suave);
   }
-  .sectores-clave__muestra {
-    width: 10px;
-    height: 10px;
+  .desliza.desliza--fuera {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .desliza__capsula {
+    position: relative;
+    width: 22px;
+    height: 36px;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+  }
+  .desliza__punto {
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
     border-radius: 50%;
-    background: var(--naranja);
+    background: var(--chispa);
+    animation: cae 1.9s var(--suave) infinite;
+  }
+  @keyframes cae {
+    0% {
+      transform: translateY(0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(14px);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .desliza__punto {
+      animation: none;
+      opacity: 1;
+    }
+  }
+  @media (max-width: 700px) {
+    .portada {
+      align-content: space-between;
+      row-gap: 32px;
+    }
+    .portada__anillo {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      justify-self: center;
+      width: min(92vw, 52vh);
+      margin-top: 16px;
+    }
+    .desliza {
+      display: none;
+    }
   }
 
-  .equipo {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 32px);
+  /* Misión, sobre noche */
+  .mision {
+    position: relative;
+    padding-block: clamp(120px, 12vw, 200px) clamp(140px, 15vw, 240px);
+    overflow: hidden;
   }
-  .persona {
+  .mision__rejilla {
+    position: relative;
     display: grid;
-    gap: 18px;
-    align-content: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 64px;
   }
-  .persona__texto {
+  .mision__titulo {
+    grid-column: 1 / span 7;
+    max-width: 10em;
+  }
+  .mision__lado {
+    grid-column: 8 / span 4;
+    margin-top: clamp(120px, 18vw, 320px);
     display: grid;
-    gap: 6px;
+    gap: 20px;
+    justify-items: start;
   }
-  .persona__cifra {
-    display: grid;
-    gap: 6px;
-    border-top: 1px solid var(--linea);
-    padding-top: 16px;
-  }
-  .persona__numero {
-    font-size: clamp(2.5rem, 1.5rem + 3vw, 4.25rem);
+  .mision__lado .t-h3 {
+    max-width: 14em;
   }
   @media (max-width: 900px) {
-    .equipo {
+    .mision__titulo,
+    .mision__lado {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+  }
+
+  /* Partners: un muro de logotipos tipográficos */
+  .socios {
+    padding-block: clamp(56px, 7vw, 112px) clamp(88px, 10vw, 160px);
+  }
+  .socios__cabeza {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+  .socios__cabeza .t-dato {
+    color: var(--texto-2);
+  }
+  .socios__cabeza .t-texto {
+    max-width: 30em;
+    color: var(--texto-2);
+  }
+  .socios__mosaico {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .socio {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    aspect-ratio: 1.55;
+    padding: 16px 18px;
+    border-radius: 4px;
+    background: var(--azul-claro);
+    color: var(--blanco);
+    text-decoration: none;
+    transition:
+      background-color 0.35s var(--suave),
+      color 0.35s var(--suave);
+  }
+  a.socio:hover,
+  .socio:hover {
+    background: var(--blanco);
+    color: var(--azul);
+  }
+  .socio__marca {
+    align-self: center;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    line-height: 1;
+    transition: transform 0.5s var(--suave);
+  }
+  .socio:hover .socio__marca {
+    transform: scale(1.05);
+  }
+  .socio__pie {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    opacity: 0.8;
+  }
+  .socio__caso {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  /* Estilos de logotipo (de mentira, salvo EPSA): cada uno con su carácter */
+  .socio__marca--ancha {
+    font-family: 'Archivo Variable', var(--fuente);
+    font-stretch: 125%;
+    font-weight: 780;
+    font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+    letter-spacing: -0.02em;
+  }
+  .socio__marca--fina {
+    font-weight: 300;
+    font-size: clamp(1.625rem, 1.1rem + 1.3vw, 2.5rem);
+    letter-spacing: -0.045em;
+    align-items: baseline;
+    gap: 0.18em;
+  }
+  .socio__marca--fina .socio__apellido {
+    font-weight: 600;
+    font-size: 0.42em;
+    letter-spacing: 0;
+  }
+  .socio__marca--estrecha {
+    font-family: 'Archivo Variable', var(--fuente);
+    font-stretch: 62%;
+    font-weight: 720;
+    font-size: clamp(2rem, 1.4rem + 1.6vw, 3.125rem);
+    letter-spacing: 0.01em;
+    flex-direction: column;
+    gap: 0.1em;
+  }
+  .socio__marca--estrecha .socio__apellido {
+    font-family: var(--mono);
+    font-stretch: 100%;
+    font-weight: 400;
+    font-size: 0.26em;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .socio__marca--mono {
+    font-family: var(--mono);
+    font-size: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+  .socio__marca--mono .socio__apellido {
+    font-size: 0.55em;
+    opacity: 0.75;
+  }
+  .socio__marca--circulo {
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.05rem + 1.1vw, 2.125rem);
+    letter-spacing: -0.03em;
+  }
+  .socio__marca--circulo::before {
+    content: '';
+    width: 0.78em;
+    height: 0.78em;
+    border-radius: 50%;
+    border: 0.16em solid currentColor;
+    box-shadow: inset 0 0 0 0.12em transparent;
+  }
+  .socio__marca--circulo .socio__apellido {
+    font-weight: 400;
+    font-size: 0.5em;
+    letter-spacing: 0;
+    align-self: flex-end;
+    margin-bottom: 0.2em;
+  }
+  .socio__marca--punto {
+    font-weight: 500;
+    font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+    letter-spacing: -0.05em;
+    gap: 0.06em;
+    align-items: baseline;
+  }
+  .socio__marca--punto::after {
+    content: '';
+    width: 0.2em;
+    height: 0.2em;
+    border-radius: 50%;
+    background: var(--chispa);
+  }
+  .socio:hover .socio__marca--punto::after {
+    background: var(--azul);
+  }
+  .socio__marca--espaciada {
+    font-weight: 300;
+    font-size: clamp(1rem, 0.8rem + 0.6vw, 1.375rem);
+    letter-spacing: 0.38em;
+    margin-right: -0.38em;
+  }
+  .socio__marca--gruesa {
+    font-family: 'Archivo Variable', var(--fuente);
+    font-weight: 900;
+    font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem);
+    letter-spacing: -0.05em;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12em;
+  }
+  .socio__marca--gruesa .socio__apellido {
+    font-family: var(--fuente);
+    font-weight: 500;
+    font-size: 0.32em;
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 1000px) {
+    .socios__mosaico {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 600px) {
+    .socio {
+      aspect-ratio: auto;
+      min-height: 150px;
+      padding: 14px;
+    }
+    .socio__caso {
+      display: none;
+    }
+  }
+
+  /* Método: las fases a un lado y otro de una curva que serpentea por el centro */
+  .metodo {
+    padding-block: clamp(48px, 6vw, 96px) var(--sep);
+    overflow: hidden;
+  }
+  .metodo__cabeza {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 28px;
+    align-items: end;
+    margin-bottom: clamp(64px, 8vw, 128px);
+  }
+  .metodo__cabeza .t-h2 {
+    grid-column: 1 / span 7;
+    max-width: 9em;
+  }
+  .metodo__lado {
+    grid-column: 9 / -1;
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+  .metodo__recorrido {
+    position: relative;
+  }
+  .metodo__curva {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .metodo__curva path {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .metodo__guia {
+    stroke: var(--linea);
+    stroke-width: 1;
+    stroke-dasharray: 2 7;
+  }
+  .metodo__trazo {
+    stroke: var(--blanco);
+    stroke-width: 1.5;
+  }
+  .metodo__cabeza-punto {
+    fill: var(--chispa);
+    transition: opacity 0.3s;
+  }
+  .metodo__fases {
+    position: relative;
+    display: grid;
+  }
+  .fase {
+    position: relative;
+    min-height: clamp(190px, 15vw, 250px);
+  }
+  .fase__punto {
+    position: absolute;
+    top: 0.2em;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    border-radius: 50%;
+    border: 1px solid var(--blanco);
+    background: var(--azul);
+    transition:
+      background-color 0.4s var(--suave),
+      border-color 0.4s var(--suave),
+      transform 0.5s var(--suave);
+  }
+  .fase__punto::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--blanco);
+    transition: background-color 0.4s var(--suave);
+  }
+  .fase.alcanzada .fase__punto {
+    border-color: var(--chispa);
+    transform: scale(1.15);
+  }
+  .fase.alcanzada .fase__punto::after {
+    background: var(--chispa);
+  }
+  .fase--izq .fase__punto {
+    left: 42%;
+  }
+  .fase--der .fase__punto {
+    left: 58%;
+  }
+  .fase__texto {
+    display: grid;
+    gap: 10px;
+    width: min(34%, 30em);
+  }
+  .fase--izq .fase__texto {
+    margin-left: calc(42% - 48px - min(34%, 30em));
+    text-align: right;
+    justify-items: end;
+  }
+  .fase--der .fase__texto {
+    margin-left: calc(58% + 48px);
+  }
+  .fase .t-h3 {
+    font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  }
+  .fase__num {
+    color: var(--texto-2);
+  }
+  .fase__hacemos {
+    color: var(--texto-2);
+    font-size: var(--t-peq);
+    max-width: 26em;
+  }
+  @media (max-width: 900px) {
+    .metodo__cabeza .t-h2,
+    .metodo__lado {
+      grid-column: 1 / -1;
+    }
+    .fase {
+      min-height: 0;
+      padding-bottom: 48px;
+    }
+    .fase--izq .fase__punto,
+    .fase--der .fase__punto {
+      left: 11px;
+    }
+    .fase--izq .fase__texto,
+    .fase--der .fase__texto {
+      width: auto;
+      margin-left: 48px;
+      text-align: left;
+      justify-items: start;
+    }
+  }
+
+  /* Casos */
+  .casos {
+    padding-block: clamp(64px, 8vw, 128px) clamp(40px, 5vw, 80px);
+  }
+  .casos__cabeza {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: clamp(28px, 3vw, 48px);
+  }
+  .casos__cabeza .t-h2 {
+    color: var(--azul);
+  }
+  .casos__lista {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .caso-t {
+    display: grid;
+    gap: 14px;
+    height: 100%;
+    align-content: start;
+    padding: 10px 10px 22px;
+    border-radius: 4px;
+    background: var(--gris);
+    text-decoration: none;
+    transition: background-color 0.3s var(--suave);
+  }
+  .caso-t:hover {
+    background: var(--gris-2);
+  }
+  .caso-t__trama {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 2px;
+    padding: 10px;
+    border-radius: 3px;
+    background: var(--blanco);
+  }
+  .caso-t__trama span {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: scale(var(--t, 0));
+    transition: transform 0.6s var(--suave);
+  }
+  .caso-t:hover .caso-t__trama span {
+    transform: scale(calc(var(--t, 0) * 0.8 + 0.2));
+  }
+  .caso-t__trama .azul {
+    background: var(--azul);
+  }
+  .caso-t__trama .negro {
+    background: var(--negro);
+  }
+  .caso-t__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .caso-t__etiqueta {
+    padding: 4px 9px;
+    border-radius: 99px;
+    background: rgb(11 76 193 / 0.1);
+    color: var(--azul);
+  }
+  .caso-t__titulo {
+    font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--azul);
+    padding-right: 12px;
+    text-wrap: balance;
+  }
+  @media (max-width: 900px) {
+    .casos__lista {
       grid-template-columns: 1fr;
-      max-width: 440px;
     }
   }
 </style>

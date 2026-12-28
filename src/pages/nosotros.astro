@@ -27,7 +27,7 @@ const compromisos = [
     miga={[{ href: '/nosotros/', texto: 'Nosotros' }]}
   />
 
-  <section class="seccion tema-noche">
+  <section class="seccion tema-negro">
     <div class="contenedor">
       <h2 class="t-h2 union__titulo">Dos oficios que casi nunca trabajan juntos.</h2>
       <ol class="union">
@@ -53,7 +53,7 @@ const compromisos = [
     </div>
   </section>
 
-  <section class="seccion tema-crema">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
       <div class="cabeza-seccion">
         <h2 class="t-h2">Quiénes somos.</h2>
@@ -80,7 +80,7 @@ const compromisos = [
     </div>
   </section>
 
-  <section class="seccion tema-piedra">
+  <section class="seccion tema-gris">
     <div class="contenedor">
       <div class="cabeza-seccion">
         <h2 class="t-h2">Cómo es trabajar con nosotros.</h2>
@@ -135,7 +135,7 @@ const compromisos = [
     left: 8%;
     right: 8%;
     top: 50%;
-    border-top: 2px dotted rgb(246 244 239 / 0.4);
+    border-top: 2px dotted rgb(255 255 255 / 0.4);
   }
   .union__nodo {
     position: relative;
@@ -144,7 +144,7 @@ const compromisos = [
     align-content: start;
     padding: clamp(24px, 3vw, 44px);
     border-radius: var(--radio-panel);
-    background: var(--noche-2);
+    background: var(--negro-2);
     min-height: 260px;
   }
   .union__nodo p {
@@ -153,11 +153,11 @@ const compromisos = [
     line-height: 1.4;
   }
   .union__nodo--centro {
-    background: var(--naranja);
-    color: var(--noche);
+    background: var(--azul);
+    color: var(--blanco);
   }
   .union__nodo--centro p {
-    color: #2b2118;
+    color: var(--azul-tinta);
   }
   @media (max-width: 900px) {
     .union {
@@ -169,7 +169,7 @@ const compromisos = [
       top: 4%;
       bottom: 4%;
       border-top: 0;
-      border-left: 2px dotted rgb(246 244 239 / 0.4);
+      border-left: 2px dotted rgb(255 255 255 / 0.4);
     }
     .union__nodo {
       min-height: 0;

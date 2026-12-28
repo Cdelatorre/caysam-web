@@ -1,83 +1,130 @@
 /* CAYSAM · sistema visual
-   Colores de la presentación de EPSA; una sola familia (Archivo) que cambia de anchura según el papel del texto.
-   El naranja marca el momento del cambio: la activación, el punto donde converge todo y la acción principal. */
+   Azul cobalto como fondo de marca, secciones negras y blancas, y un cian que solo marca el punto donde converge todo.
+   Host Grotesk para todo el texto; Fragment Mono solo para datos: duraciones, sectores, horas, rutas. */
 
 :root {
+  --azul: #0b4cc1;
+  --azul-hondo: #083a97;
+  --azul-claro: #2a63cc;
+  --azul-tinta: #c9dafb;
   --noche: #0e1726;
-  --noche-2: #18243a;
-  --noche-3: #2a3852;
-  --crema: #f6f4ef;
-  --piedra: #dedbd3;
-  --piedra-2: #cdc9bf;
-  --naranja: #ff8a3d;
-  --tinta-2: #4e5665;
-  --niebla: #a6afbe;
+  --negro: #131313;
+  --negro-2: #1e1e1e;
+  --negro-3: #2b2b2b;
+  --blanco: #ffffff;
+  --gris: #f0f0ee;
+  --gris-2: #e2e2df;
+  --cian: #74dcf8;
+  --tinta-2: #555553;
+  --niebla: #a9a9a6;
+  --error: #c42b2b;
 
-  --fuente: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
-  --ancho-marca: 125%;
-  --ancho-titular: 112%;
-  --ancho-dato: 74%;
+  --fuente: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Host Grotesk no tiene eje de anchura: los componentes que la pedían la ignoran */
+  --ancho-marca: 100%;
+  --ancho-titular: 100%;
+  --ancho-dato: 100%;
 
-  --t-dato: 0.8125rem;
-  --t-peq: 0.9375rem;
-  --t-base: 1.0625rem;
-  --t-entrada: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
-  --t-h3: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
-  --t-h2: clamp(2.125rem, 1.35rem + 3.1vw, 4.125rem);
-  --t-h1: clamp(2.625rem, 1.4rem + 5vw, 6.25rem);
-  --t-cifra: clamp(3.25rem, 1.4rem + 7.6vw, 8.75rem);
+  --t-dato: 0.75rem;
+  --t-peq: 0.875rem;
+  --t-base: 1rem;
+  --t-entrada: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
+  --t-h3: clamp(1.375rem, 1.16rem + 0.8vw, 1.875rem);
+  --t-h2: clamp(2.375rem, 1.35rem + 3.6vw, 5.25rem);
+  --t-h1: clamp(2.75rem, 1.5rem + 4.4vw, 6rem);
+  --t-cifra: clamp(3.25rem, 1.6rem + 6vw, 7.5rem);
 
-  --margen: clamp(20px, 4.2vw, 64px);
-  --max: 1440px;
-  --sep: clamp(88px, 11vw, 168px);
-  --radio-panel: clamp(20px, 2.2vw, 32px);
-  --radio-tarjeta: 16px;
-  --cabecera: 84px;
+  --margen: clamp(16px, 2.2vw, 36px);
+  --max: 1920px;
+  --sep: clamp(96px, 12vw, 200px);
+  --radio-panel: 4px;
+  --radio-tarjeta: 4px;
+  --cabecera: 76px;
   --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --flecha-blanca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cpath d='M4.5 11.5l7-7M5.5 4.5h6v6'/%3E%3C/svg%3E");
+  --flecha-azul: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230b4cc1' stroke-width='1.6'%3E%3Cpath d='M4.5 11.5l7-7M5.5 4.5h6v6'/%3E%3C/svg%3E");
 }
 
-/* Temas: cada sección declara el suyo y los componentes leen las variables */
+/* Temas: cada sección declara el suyo y los componentes leen las variables.
+   --accion-* pinta el botón principal; --chispa es el único acento (cian sobre oscuro, azul sobre claro). */
+.tema-azul {
+  --fondo: var(--azul);
+  --texto: var(--blanco);
+  --texto-2: var(--azul-tinta);
+  --linea: rgb(255 255 255 / 0.24);
+  --panel: var(--azul-claro);
+  --panel-2: var(--azul-hondo);
+  --foco: var(--blanco);
+  --chispa: var(--cian);
+  --accion-fondo: var(--blanco);
+  --accion-texto: var(--azul);
+  --accion-caja: var(--azul);
+  --accion-flecha: var(--flecha-blanca);
+  background: var(--fondo);
+  color: var(--texto);
+}
+.tema-negro {
+  --fondo: var(--negro);
+  --texto: var(--blanco);
+  --texto-2: var(--niebla);
+  --linea: rgb(255 255 255 / 0.16);
+  --panel: var(--negro-2);
+  --panel-2: var(--negro-3);
+  --foco: var(--blanco);
+  --chispa: var(--cian);
+  --accion-fondo: var(--blanco);
+  --accion-texto: var(--negro);
+  --accion-caja: var(--azul);
+  --accion-flecha: var(--flecha-blanca);
+  background: var(--fondo);
+  color: var(--texto);
+}
 .tema-noche {
   --fondo: var(--noche);
-  --texto: var(--crema);
-  --texto-2: var(--niebla);
-  --linea: rgb(246 244 239 / 0.16);
-  --panel: var(--noche-2);
-  --panel-2: var(--noche-3);
-  --foco: var(--crema);
+  --texto: var(--blanco);
+  --texto-2: var(--azul-tinta);
+  --linea: rgb(201 218 251 / 0.18);
+  --panel: #18243a;
+  --panel-2: #22304a;
+  --foco: var(--blanco);
+  --chispa: var(--cian);
+  --accion-fondo: var(--blanco);
+  --accion-texto: var(--noche);
+  --accion-caja: var(--azul);
+  --accion-flecha: var(--flecha-blanca);
   background: var(--fondo);
   color: var(--texto);
 }
-.tema-crema {
-  --fondo: var(--crema);
-  --texto: var(--noche);
+.tema-blanco {
+  --fondo: var(--blanco);
+  --texto: var(--negro);
   --texto-2: var(--tinta-2);
-  --linea: rgb(14 23 38 / 0.15);
-  --panel: #fff;
-  --panel-2: var(--piedra);
-  --foco: var(--noche);
+  --linea: rgb(19 19 19 / 0.14);
+  --panel: var(--gris);
+  --panel-2: var(--gris-2);
+  --foco: var(--azul);
+  --chispa: var(--azul);
+  --accion-fondo: var(--azul);
+  --accion-texto: var(--blanco);
+  --accion-caja: var(--blanco);
+  --accion-flecha: var(--flecha-azul);
   background: var(--fondo);
   color: var(--texto);
 }
-.tema-piedra {
-  --fondo: var(--piedra);
-  --texto: var(--noche);
-  --texto-2: #454d5b;
-  --linea: rgb(14 23 38 / 0.18);
-  --panel: var(--crema);
-  --panel-2: var(--piedra-2);
-  --foco: var(--noche);
-  background: var(--fondo);
-  color: var(--texto);
-}
-.tema-naranja {
-  --fondo: var(--naranja);
-  --texto: var(--noche);
-  --texto-2: #2b2118;
-  --linea: rgb(14 23 38 / 0.24);
-  --panel: var(--crema);
-  --panel-2: var(--crema);
-  --foco: var(--noche);
+.tema-gris {
+  --fondo: var(--gris);
+  --texto: var(--negro);
+  --texto-2: #4d4d4b;
+  --linea: rgb(19 19 19 / 0.15);
+  --panel: var(--blanco);
+  --panel-2: var(--gris-2);
+  --foco: var(--azul);
+  --chispa: var(--azul);
+  --accion-fondo: var(--azul);
+  --accion-texto: var(--blanco);
+  --accion-caja: var(--blanco);
+  --accion-flecha: var(--flecha-azul);
   background: var(--fondo);
   color: var(--texto);
 }
@@ -96,20 +143,21 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--cabecera) + 16px);
-  background: var(--noche);
+  background: var(--negro);
+  scrollbar-color: var(--azul) var(--negro);
 }
 body {
   margin: 0;
   font-size: var(--t-base);
-  line-height: 1.55;
+  line-height: 1.5;
   font-weight: 400;
-  font-stretch: 100%;
   font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  background: var(--crema);
-  color: var(--noche);
+  background: var(--blanco);
+  color: var(--negro);
+  caret-color: var(--azul);
 }
 img,
 svg,
@@ -138,7 +186,7 @@ ol {
 a {
   color: inherit;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.22em;
 }
 button,
 input,
@@ -152,13 +200,13 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--foco, var(--noche));
+  outline: 2px solid var(--foco, var(--azul));
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 2px;
 }
 ::selection {
-  background: var(--naranja);
-  color: var(--noche);
+  background: var(--cian);
+  color: var(--negro);
 }
 
 /* Lenis */
@@ -173,32 +221,31 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Tipografía */
+/* Tipografía: titulares grandes en peso normal, el tamaño marca la jerarquía */
 .t-h1,
 .t-h2,
 .t-h3 {
-  font-stretch: var(--ancho-titular);
-  font-weight: 520;
+  font-weight: 400;
   text-wrap: balance;
 }
 .t-h1 {
   font-size: var(--t-h1);
   line-height: 0.98;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.035em;
 }
 .t-h2 {
   font-size: var(--t-h2);
-  line-height: 1.02;
+  line-height: 1;
   letter-spacing: -0.032em;
 }
 .t-h3 {
   font-size: var(--t-h3);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
 }
 .t-entrada {
   font-size: var(--t-entrada);
-  line-height: 1.42;
+  line-height: 1.38;
   letter-spacing: -0.008em;
   color: var(--texto-2);
   max-width: 34em;
@@ -206,7 +253,7 @@ html.lenis body {
 }
 .t-texto {
   color: var(--texto-2);
-  max-width: 36em;
+  max-width: 38em;
   text-wrap: pretty;
 }
 .t-peq {
@@ -214,18 +261,18 @@ html.lenis body {
   line-height: 1.5;
 }
 .t-dato {
+  font-family: var(--mono);
   font-size: var(--t-dato);
-  font-stretch: var(--ancho-dato);
-  font-weight: 540;
-  letter-spacing: 0.01em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .t-cifra {
   font-size: var(--t-cifra);
-  font-stretch: var(--ancho-marca);
-  font-weight: 560;
-  letter-spacing: -0.05em;
+  font-weight: 400;
+  letter-spacing: -0.04em;
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
@@ -236,13 +283,12 @@ html.lenis body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Marca gigante (portada y pie) */
+/* Marca gigante (pie) */
 .marca-gigante {
-  font-stretch: var(--ancho-marca);
-  font-weight: 640;
-  font-size: 18vw;
+  font-weight: 500;
+  font-size: 21vw;
   line-height: 0.76;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.06em;
   margin-left: -0.04em;
   white-space: nowrap;
   user-select: none;
@@ -265,7 +311,7 @@ html.lenis body {
 .rejilla {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
+  column-gap: clamp(12px, 1.6vw, 28px);
 }
 .pila > * + * {
   margin-top: var(--pila, 1.25rem);
@@ -273,9 +319,9 @@ html.lenis body {
 .cabeza-seccion {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 2vw, 32px);
+  column-gap: clamp(12px, 1.6vw, 28px);
   row-gap: 1.5rem;
-  margin-bottom: clamp(48px, 6vw, 96px);
+  margin-bottom: clamp(48px, 6vw, 104px);
   align-items: end;
 }
 .cabeza-seccion > :first-child {
@@ -291,46 +337,67 @@ html.lenis body {
   }
 }
 
-/* Botones */
+/* Botones: rectángulo con la caja de la flecha a la derecha */
 .botones {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 .boton {
+  --caja: 40px;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  min-height: 52px;
-  padding: 0 1.5em;
-  border-radius: 999px;
+  justify-content: space-between;
+  gap: 2.25rem;
+  min-height: 48px;
+  padding: 4px 4px 4px 18px;
+  border-radius: 3px;
   border: 1px solid transparent;
   font-size: var(--t-peq);
-  font-weight: 580;
+  font-weight: 500;
   letter-spacing: -0.005em;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color 0.2s var(--suave),
-    color 0.2s var(--suave),
-    border-color 0.2s var(--suave);
+    background-color 0.25s var(--suave),
+    color 0.25s var(--suave),
+    border-color 0.25s var(--suave);
 }
-.boton--principal {
-  background: var(--naranja);
-  color: var(--noche);
-}
-.boton--principal:hover {
-  background: #ff9a57;
-}
+.boton--principal,
 .boton--oscuro {
-  background: var(--noche);
-  color: var(--crema);
+  background: var(--accion-fondo, var(--azul));
+  color: var(--accion-texto, var(--blanco));
 }
-.boton--oscuro:hover {
-  background: var(--noche-3);
+.boton--principal::after,
+.boton--oscuro::after {
+  content: '';
+  flex: none;
+  width: var(--caja);
+  height: var(--caja);
+  border-radius: 2px;
+  background: var(--accion-caja, var(--blanco)) var(--accion-flecha, var(--flecha-azul)) center / 16px no-repeat;
+}
+.boton--principal:hover::after,
+.boton--oscuro:hover::after {
+  animation: flecha-sale 0.55s var(--suave);
+}
+@keyframes flecha-sale {
+  0% {
+    background-position: center;
+  }
+  45% {
+    background-position: calc(50% + 28px) calc(50% - 28px);
+  }
+  46% {
+    background-position: calc(50% - 28px) calc(50% + 28px);
+  }
+  100% {
+    background-position: center;
+  }
 }
 .boton--linea {
+  padding: 4px 18px;
   border-color: var(--linea);
   color: var(--texto);
 }
@@ -338,7 +405,7 @@ html.lenis body {
   border-color: currentColor;
 }
 .enlace {
-  font-weight: 560;
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--linea);
   text-decoration-thickness: 1px;
@@ -368,17 +435,35 @@ html.lenis body {
   border-bottom: 1px solid var(--linea);
 }
 
+/* Apariciones (scripts/apariciones.ts): ocultas solo si hay JavaScript y hasta que entran en pantalla.
+   Si el script no arranca en 2,5 s, Base.astro añade .sin-apariciones y todo se ve. */
+.js:not(.sin-apariciones) :is([data-aparece], .cabeza-seccion > *):not(.aparecido),
+.js:not(.sin-apariciones) body:has([data-entrada]) .cabecera:not(.aparecido) {
+  opacity: 0;
+}
+/* Máscara de cada línea de un titular que aparece: holgura para que no se corten los descendentes */
+.aparece-linea-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js :is([data-aparece], .cabeza-seccion > *),
+  .js .cabecera {
+    opacity: 1 !important;
+  }
+}
+
 /* Etiqueta de estado: forma + texto, nunca solo color */
 .estado {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.6em;
+  font-family: var(--mono);
   font-size: var(--t-dato);
-  font-stretch: var(--ancho-dato);
-  font-weight: 560;
-  letter-spacing: 0.01em;
-  padding: 0.35em 0.8em 0.35em 0.65em;
-  border-radius: 999px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0.4em 0.7em 0.4em 0.6em;
+  border-radius: 2px;
   border: 1px solid var(--linea);
   white-space: nowrap;
 }
@@ -394,11 +479,19 @@ html.lenis body {
   background: currentColor;
 }
 .estado--activo::before {
-  background: var(--naranja);
-  border-color: var(--naranja);
+  background: var(--chispa);
+  border-color: var(--chispa);
 }
 .estado--pendiente::before {
   border-style: dashed;
+}
+
+/* Acento en SVG (los atributos de presentación no leen variables) */
+.relleno-chispa {
+  fill: var(--chispa);
+}
+.trazo-chispa {
+  stroke: var(--chispa);
 }
 
 /* Accesibilidad */
@@ -407,11 +500,11 @@ html.lenis body {
   left: 12px;
   top: -100px;
   z-index: 200;
-  background: var(--naranja);
-  color: var(--noche);
+  background: var(--blanco);
+  color: var(--azul);
   padding: 12px 18px;
-  border-radius: 999px;
-  font-weight: 600;
+  border-radius: 3px;
+  font-weight: 500;
   text-decoration: none;
 }
 .saltar:focus {

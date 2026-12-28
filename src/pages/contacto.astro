@@ -13,7 +13,7 @@ const despues = [
   titulo="Contacto"
   descripcion="Cuéntanos qué se hace a mano en tu empresa. Te respondemos en un día laborable."
 >
-  <section class="contacto tema-crema">
+  <section class="contacto tema-blanco">
     <div class="contenedor contacto__rejilla">
       <div class="contacto__texto">
         <h1 class="t-h1">Cuéntanos qué se hace a mano.</h1>
@@ -82,7 +82,7 @@ const despues = [
     </div>
   </section>
 
-  <section class="seccion tema-piedra">
+  <section class="seccion tema-gris">
     <div class="contenedor">
       <h2 class="t-h2 despues__titulo">Qué pasa después.</h2>
       <ol class="despues">
@@ -192,8 +192,8 @@ const despues = [
   .formulario__resumen {
     padding: 14px 18px;
     border-radius: 12px;
-    border: 2px solid #8a2a0a;
-    color: #8a2a0a;
+    border: 2px solid var(--error);
+    color: var(--error);
     font-weight: 560;
   }
   .campo-f {
@@ -218,8 +218,8 @@ const despues = [
     min-height: 52px;
     padding: 12px 16px;
     border-radius: 12px;
-    border: 1px solid rgb(14 23 38 / 0.22);
-    background: var(--crema);
+    border: 1px solid rgb(19 19 19 / 0.22);
+    background: var(--blanco);
     font-size: var(--t-base);
   }
   .campo-f textarea {
@@ -228,15 +228,15 @@ const despues = [
   }
   .campo-f input:focus-visible,
   .campo-f textarea:focus-visible {
-    outline: 2px solid var(--noche);
+    outline: 2px solid var(--negro);
     outline-offset: 1px;
   }
   .campo-f [aria-invalid='true'] {
-    border-color: #8a2a0a;
+    border-color: var(--error);
     border-width: 2px;
   }
   .campo-f__error {
-    color: #8a2a0a;
+    color: var(--error);
     font-size: var(--t-peq);
     font-weight: 560;
   }
@@ -250,7 +250,7 @@ const despues = [
     width: 20px;
     height: 20px;
     margin-top: 2px;
-    accent-color: var(--noche);
+    accent-color: var(--negro);
     flex: none;
   }
   .opciones {
@@ -273,17 +273,17 @@ const despues = [
     align-items: center;
     min-height: 44px;
     padding: 0 16px;
-    border-radius: 999px;
-    border: 1px solid rgb(14 23 38 / 0.22);
+    border-radius: 3px;
+    border: 1px solid rgb(19 19 19 / 0.22);
     font-weight: 520;
   }
   .opcion input:checked + span {
-    background: var(--noche);
-    color: var(--crema);
-    border-color: var(--noche);
+    background: var(--negro);
+    color: var(--blanco);
+    border-color: var(--negro);
   }
   .opcion input:focus-visible + span {
-    outline: 2px solid var(--noche);
+    outline: 2px solid var(--negro);
     outline-offset: 3px;
   }
   .formulario__enviar {
@@ -292,7 +292,7 @@ const despues = [
   .formulario__hecho {
     padding: 14px 18px;
     border-radius: 12px;
-    background: var(--piedra);
+    background: var(--gris);
     font-weight: 540;
   }
 

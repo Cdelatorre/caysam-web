@@ -2,9 +2,9 @@
 // Frase que se enciende palabra a palabra al bajar. Sin movimiento, se ve entera desde el principio.
 interface Props {
   texto: string;
-  tema?: 'noche' | 'crema' | 'piedra';
+  tema?: 'negro' | 'blanco' | 'gris';
 }
-const { texto, tema = 'noche' } = Astro.props;
+const { texto, tema = 'negro' } = Astro.props;
 const palabras = texto.split(' ');
 ---
 

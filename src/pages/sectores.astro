@@ -17,7 +17,7 @@ const conCaso = sectores.filter((s) => s.caso).length;
     miga={[{ href: '/sectores/', texto: 'Sectores' }]}
   />
 
-  <section class="seccion seccion--pegada-arriba tema-crema">
+  <section class="seccion seccion--pegada-arriba tema-blanco">
     <div class="contenedor">
       <p class="clave t-dato t-2">
         <span class="clave__muestra" aria-hidden="true"></span> Con caso publicado
@@ -71,7 +71,7 @@ const conCaso = sectores.filter((s) => s.caso).length;
     </div>
   </section>
 
-  <section class="seccion tema-piedra">
+  <section class="seccion tema-gris">
     <div class="contenedor otro">
       <h2 class="t-h2">¿Tu sector no está?</h2>
       <div class="otro__texto">
@@ -111,8 +111,8 @@ const conCaso = sectores.filter((s) => s.caso).length;
   .clave__muestra {
     width: 10px;
     height: 10px;
-    border-radius: 50%;
-    background: var(--naranja);
+    border-radius: 2px;
+    background: var(--chispa);
   }
   .sectores > li {
     border-top: 1px solid var(--linea);
@@ -146,8 +146,8 @@ const conCaso = sectores.filter((s) => s.caso).length;
     width: 0.22em;
     height: 0.22em;
     margin-right: 0.2em;
-    border-radius: 50%;
-    background: var(--naranja);
+    border-radius: 2px;
+    background: var(--chispa);
     vertical-align: 0.24em;
   }
   .sector__resumen:hover .sector__nombre {
@@ -203,7 +203,7 @@ const conCaso = sectores.filter((s) => s.caso).length;
     top: 0.55em;
     width: 0.38em;
     height: 0.38em;
-    border-radius: 50%;
+    border-radius: 1px;
     border: 1.5px solid currentColor;
   }
   .sector__lista--si li::before {

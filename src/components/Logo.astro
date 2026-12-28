@@ -1,5 +1,6 @@
 ---
-// Símbolo: un anillo de puntos (el 360) con un punto naranja donde converge todo.
+// Símbolo: un anillo de puntos (el 360) con un punto mayor, en el color de acento, donde converge todo.
+// El texto va en Archivo ancha (125 %), la única pieza que la usa.
 interface Props {
   conTexto?: boolean;
   tam?: number;
@@ -7,7 +8,7 @@ interface Props {
 const { conTexto = true, tam = 28 } = Astro.props;
 const puntos = Array.from({ length: 12 }, (_, i) => {
   const a = (i * Math.PI) / 6;
-  return { x: 16 + 9.5 * Math.cos(a), y: 16 + 9.5 * Math.sin(a), naranja: i === 0 };
+  return { x: 16 + 9.5 * Math.cos(a), y: 16 + 9.5 * Math.sin(a), acento: i === 0 };
 });
 ---
 
@@ -15,8 +16,8 @@ const puntos = Array.from({ length: 12 }, (_, i) => {
   <svg class="logo__simbolo" width={tam} height={tam} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     {
       puntos.map((p) =>
-        p.naranja ? (
-          <circle cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r="2.7" fill="#FF8A3D" />
+        p.acento ? (
+          <circle cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r="2.7" class="relleno-chispa" />
         ) : (
           <circle cx={p.x.toFixed(2)} cy={p.y.toFixed(2)} r="1.55" fill="currentColor" />
         ),
@@ -33,6 +34,7 @@ const puntos = Array.from({ length: 12 }, (_, i) => {
     gap: 10px;
   }
   .logo__texto {
+    font-family: 'Archivo Variable', var(--fuente);
     font-stretch: 125%;
     font-weight: 660;
     letter-spacing: -0.03em;

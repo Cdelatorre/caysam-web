@@ -1,5 +1,6 @@
 ---
-// Bloque naranja de cierre: una sola acción.
+// Bloque de cierre: una sola acción, sobre blanco y con una curva azul por detrás.
+import Ondas from './Ondas.astro';
 interface Props {
   titulo: string;
   texto: string;
@@ -9,45 +10,64 @@ interface Props {
 const { titulo, texto, boton = 'Reserva la llamada', href = '/contacto/' } = Astro.props;
 ---
 
-<section class="llamada tema-naranja">
+<section class="llamada tema-blanco">
+  <Ondas
+    ruta={[
+      [0, 0.34],
+      [0.35, 0.16],
+      [0.7, 0.3],
+      [1, 0.12],
+    ]}
+    color="var(--azul)"
+    desde="izquierda"
+  />
   <div class="contenedor llamada__dentro">
-    <h2 class="t-h1 llamada__titulo">{titulo}</h2>
-    <div class="llamada__lado">
-      <p class="llamada__texto">{texto}</p>
-      <a class="boton boton--oscuro" href={href}>{boton}</a>
+    <p class="llamada__texto" data-aparece data-retraso="0.3">{texto}</p>
+    <div class="llamada__principal">
+      <h2 class="t-h2 llamada__titulo" data-aparece="titulo">{titulo}</h2>
+      <a class="boton boton--principal" href={href} data-aparece data-retraso="0.25">{boton}</a>
     </div>
   </div>
 </section>
 
 <style>
   .llamada {
-    padding-block: clamp(80px, 11vw, 168px);
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(120px, 16vw, 260px) clamp(56px, 6vw, 96px);
+    border-top: 1px solid var(--linea);
   }
   .llamada__dentro {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(16px, 2vw, 32px);
-    row-gap: 32px;
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 40px;
     align-items: end;
   }
-  .llamada__titulo {
-    grid-column: 1 / span 8;
-    max-width: 12em;
+  .llamada__texto {
+    grid-column: 1 / span 3;
+    color: var(--texto-2);
+    font-size: var(--t-peq);
+    max-width: 24em;
   }
-  .llamada__lado {
-    grid-column: 9 / span 4;
+  .llamada__principal {
+    grid-column: 6 / -1;
     display: grid;
-    gap: 24px;
+    gap: 28px;
     justify-items: start;
   }
-  .llamada__texto {
-    font-size: var(--t-entrada);
-    line-height: 1.42;
+  .llamada__titulo {
+    color: var(--azul);
+    max-width: 11em;
   }
   @media (max-width: 900px) {
-    .llamada__titulo,
-    .llamada__lado {
+    .llamada__texto,
+    .llamada__principal {
       grid-column: 1 / -1;
+    }
+    .llamada__principal {
+      order: -1;
     }
   }
 </style>

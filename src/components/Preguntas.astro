@@ -2,9 +2,9 @@
 interface Props {
   titulo?: string;
   preguntas: { p: string; r: string }[];
-  tema?: 'crema' | 'piedra' | 'noche';
+  tema?: 'blanco' | 'gris' | 'negro';
 }
-const { titulo = 'Preguntas frecuentes', preguntas, tema = 'crema' } = Astro.props;
+const { titulo = 'Preguntas frecuentes', preguntas, tema = 'blanco' } = Astro.props;
 const id = `faq-${titulo.length}-${preguntas.length}`;
 ---
 

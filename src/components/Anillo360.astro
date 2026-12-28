@@ -1,0 +1,367 @@
+---
+// El círculo de CAYSAM en grande, para la portada. Un anillo de puntos gruesos, con los doce del logotipo más
+// marcados, y tres anillos interiores más finos.
+// - Entrada: los puntos salen del centro y se colocan en el sentido de las agujas del reloj, con un muelle.
+// - El punto de acento recorre las seis fases del método; el centro dice en cuál está.
+// - El puntero aparta los puntos como si fueran líquido y vuelven solos; un clic o un toque lanza una onda.
+// - Al bajar, los anillos giran en sentidos contrarios y se abren.
+// Con «reducir movimiento», imagen fija. Fuera de pantalla no se dibuja.
+import { fases } from '../data/metodo';
+
+const nombres = fases.map((f) => f.t);
+---
+
+<div class="anillo" data-anillo data-fases={JSON.stringify(nombres)}>
+  <canvas class="anillo__lienzo" aria-hidden="true"></canvas>
+  <div class="anillo__centro" aria-hidden="true">
+    <span class="t-dato anillo__num">Método 360 · <span data-num>01</span> / 06</span>
+    <span class="anillo__fase" data-fase>{nombres[0]}</span>
+  </div>
+</div>
+
+<style>
+  .anillo {
+    position: relative;
+    aspect-ratio: 1;
+    width: 100%;
+    container-type: inline-size;
+    color: var(--texto);
+    touch-action: pan-y;
+  }
+  .anillo__lienzo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .anillo__centro {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    justify-items: center;
+    gap: 0.6em;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s var(--suave);
+  }
+  .anillo.listo .anillo__centro {
+    opacity: 1;
+  }
+  .anillo__num {
+    color: var(--texto-2);
+    font-size: max(10px, 2.1cqi);
+    white-space: nowrap;
+  }
+  .anillo__fase {
+    font-size: max(18px, 6.4cqi);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    transition:
+      opacity 0.22s var(--suave),
+      transform 0.32s var(--suave);
+  }
+  .anillo__fase.cambia {
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+</style>
+
+<script>
+  import { ScrollTrigger, reducido } from '../scripts/movimiento';
+
+  // Anillos: radio relativo, número de puntos, tamaño del punto (fracción del radio), opacidad y giro
+  const ANILLOS = [
+    { t: 1, n: 72, r: 0.021, alfa: 1, giro: 0.5 },
+    { t: 0.8, n: 56, r: 0.0125, alfa: 0.62, giro: -0.8 },
+    { t: 0.63, n: 42, r: 0.0095, alfa: 0.42, giro: 1.1 },
+    { t: 0.48, n: 30, r: 0.0075, alfa: 0.28, giro: -1.4 },
+  ];
+  const TAU = Math.PI * 2;
+  const ARRIBA = -Math.PI / 2;
+  // El acento se queda en cada fase y luego se desliza a la siguiente
+  const T_ACENTO = 1.5;
+  const QUIETO = 2.6;
+  const DESLIZA = 1.2;
+  const CICLO = QUIETO + DESLIZA;
+
+  interface Punto {
+    k: number;
+    a: number;
+    mayor: boolean;
+    retraso: number;
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+  }
+  interface Onda {
+    x: number;
+    y: number;
+    t0: number;
+  }
+
+  const suave = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
+  const rebote = (u: number) => 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2;
+  const vuelta = (a: number) => ((a % TAU) + TAU) % TAU;
+
+  function rgb(el: HTMLElement, valor: string): [number, number, number] {
+    const previo = el.style.color;
+    el.style.color = valor;
+    const m = getComputedStyle(el).color.match(/[\d.]+/g) ?? ['255', '255', '255'];
+    el.style.color = previo;
+    return [Number(m[0]), Number(m[1]), Number(m[2])];
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-anillo]').forEach((caja) => {
+    const lienzo = caja.querySelector('canvas')!;
+    const ctx = lienzo.getContext('2d')!;
+    const nombres: string[] = JSON.parse(caja.dataset.fases ?? '[]');
+    const elNum = caja.querySelector<HTMLElement>('[data-num]')!;
+    const elFase = caja.querySelector<HTMLElement>('[data-fase]')!;
+    const seccion = caja.closest('section') ?? caja;
+
+    const puntos: Punto[] = [];
+    ANILLOS.forEach((an, k) => {
+      for (let i = 0; i < an.n; i++) {
+        const a = ARRIBA + (i / an.n) * TAU;
+        puntos.push({
+          k,
+          a,
+          mayor: k === 0 && i % 6 === 0,
+          retraso: 0.08 + (i / an.n) * 0.62 + k * 0.09,
+          x: 0,
+          y: 0,
+          vx: 0,
+          vy: 0,
+        });
+      }
+    });
+
+    let ancho = 0;
+    let R = 0;
+    let cx = 0;
+    let cy = 0;
+    let blanco: [number, number, number] = [255, 255, 255];
+    let chispa: [number, number, number] = [116, 220, 248];
+
+    function medir() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      ancho = caja.clientWidth;
+      lienzo.width = Math.round(ancho * dpr);
+      lienzo.height = Math.round(ancho * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      R = ancho * 0.42;
+      cx = cy = ancho / 2;
+      blanco = rgb(caja, 'var(--texto)');
+      chispa = rgb(caja, 'var(--chispa)');
+    }
+
+    // Puntero, ondas y desplazamiento de la página
+    let px = 0;
+    let py = 0;
+    let dentro = false;
+    let fuerza = 0;
+    let avance = 0;
+    const ondas: Onda[] = [];
+
+    let fase = 0;
+    function ponerFase(i: number) {
+      if (i === fase) return;
+      fase = i;
+      elFase.classList.add('cambia');
+      setTimeout(() => {
+        elFase.textContent = nombres[i] ?? '';
+        elNum.textContent = String(i + 1).padStart(2, '0');
+        elFase.classList.remove('cambia');
+      }, 200);
+    }
+
+    // Ángulo del acento (en el marco del anillo exterior), su velocidad (0 a 1) y la fase activa
+    function acento(t: number) {
+      const s = Math.max(0, t - T_ACENTO);
+      const n = Math.floor(s / CICLO);
+      const u = s - n * CICLO;
+      const g = u < QUIETO ? 0 : suave((u - QUIETO) / DESLIZA);
+      const vel = u < QUIETO ? 0 : Math.sin(Math.PI * ((u - QUIETO) / DESLIZA));
+      const activa = (n + (g > 0.5 ? 1 : 0)) % 6;
+      return { ang: ARRIBA + ((n + g) % 6) * (TAU / 6), vel, activa };
+    }
+
+    function pintar(t: number, dt: number, fijo: boolean) {
+      ctx.clearRect(0, 0, ancho, ancho);
+      const ac = fijo ? { ang: ARRIBA, vel: 0, activa: 0 } : acento(t);
+      if (!fijo && t > T_ACENTO) ponerFase(ac.activa);
+      fuerza += ((dentro ? 1 : 0) - fuerza) * Math.min(1, dt * 6);
+      const giro0 = ANILLOS[0].giro * avance * 0.7;
+      const alcance = R * 0.42;
+      const empuje = R * 0.17;
+
+      for (const p of puntos) {
+        const an = ANILLOS[p.k];
+        const giro = an.giro * (avance * 0.7 + (p.k === 0 ? 0 : t * 0.025));
+        const ola = p.k === 0 ? 0 : 0.012 * Math.sin(p.a * 3 + t * 0.8 + p.k);
+        const rad = R * an.t * (1 + ola + avance * (0.1 + p.k * 0.06));
+        const ang = p.a + giro;
+        const hx = cx + Math.cos(ang) * rad;
+        const hy = cy + Math.sin(ang) * rad;
+
+        let tx = hx;
+        let ty = hy;
+        let cerca = 0;
+        if (!fijo) {
+          if (t < p.retraso) {
+            tx = cx;
+            ty = cy;
+          }
+          // El puntero aparta y arremolina
+          if (fuerza > 0.01) {
+            const dx = hx - px;
+            const dy = hy - py;
+            const d = Math.hypot(dx, dy) || 1;
+            if (d < alcance) {
+              cerca = (1 - d / alcance) ** 2 * fuerza;
+              tx += (dx / d) * cerca * empuje - (dy / d) * cerca * empuje * 0.45;
+              ty += (dy / d) * cerca * empuje + (dx / d) * cerca * empuje * 0.45;
+            }
+          }
+          for (const o of ondas) {
+            const edad = t - o.t0;
+            if (edad >= 1.8) continue;
+            const dx = hx - o.x;
+            const dy = hy - o.y;
+            const d = Math.hypot(dx, dy) || 1;
+            const frente = (d - edad * R * 1.5) / (R * 0.13);
+            const g = Math.exp(-frente * frente) * (1 - edad / 1.8) ** 1.5;
+            tx += (dx / d) * g * R * 0.075;
+            ty += (dy / d) * g * R * 0.075;
+            cerca = Math.max(cerca, g * 0.7);
+          }
+          // Muelle: se pasa un poco y vuelve
+          const ax = (tx - p.x) * 70 - p.vx * 10;
+          const ay = (ty - p.y) * 70 - p.vy * 10;
+          p.vx += ax * dt;
+          p.vy += ay * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          // Por si algo se descontrola: el punto vuelve a su sitio en lugar de perderse
+          if (!Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+            p.x = hx;
+            p.y = hy;
+            p.vx = p.vy = 0;
+          }
+        } else {
+          p.x = hx;
+          p.y = hy;
+        }
+
+        // Estela del acento sobre el anillo exterior
+        let brillo = 0;
+        if (p.k === 0 && t > T_ACENTO) {
+          const atras = vuelta(ac.ang + giro0 - ang);
+          const lado = Math.min(atras, TAU - atras);
+          brillo = Math.max(Math.exp(-((lado / 0.07) ** 2)) * 0.8, atras < 1.1 ? (1 - atras / 1.1) ** 2 * ac.vel : 0);
+        }
+        const tam = R * an.r * (p.mayor ? 1.55 : 1) * (1 + cerca * 0.7 + brillo * 0.35);
+        const mezcla = Math.min(1, brillo + cerca * 0.5);
+        const c = blanco.map((v, i) => Math.round(v + (chispa[i] - v) * mezcla));
+        const alfa = Math.min(1, an.alfa * (1 - avance * 0.55) + mezcla * 0.4);
+        ctx.fillStyle = `rgb(${c[0]} ${c[1]} ${c[2]} / ${alfa})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, tam, 0, TAU);
+        ctx.fill();
+      }
+
+      // El acento, con un halo que respira
+      const escala = fijo ? 1 : t < T_ACENTO - 0.3 ? 0 : rebote(Math.min(1, (t - T_ACENTO + 0.3) / 0.6));
+      if (escala > 0) {
+        const a = ac.ang + giro0;
+        const rad = R * (1 + avance * 0.1);
+        const x = cx + Math.cos(a) * rad;
+        const y = cy + Math.sin(a) * rad;
+        const halo = R * (0.085 + 0.012 * Math.sin(t * 2.2));
+        ctx.strokeStyle = `rgb(${chispa.join(' ')} / ${0.35 * (1 - avance)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, halo * escala, 0, TAU);
+        ctx.stroke();
+        ctx.fillStyle = `rgb(${chispa.join(' ')})`;
+        ctx.beginPath();
+        ctx.arc(x, y, R * 0.05 * escala, 0, TAU);
+        ctx.fill();
+      }
+
+      for (let i = ondas.length - 1; i >= 0; i--) if (t - ondas[i].t0 > 1.8) ondas.splice(i, 1);
+    }
+
+    medir();
+    new ResizeObserver(() => {
+      medir();
+      if (reducido) pintar(0, 0, true);
+    }).observe(caja);
+
+    if (reducido) {
+      pintar(0, 0, true);
+      caja.classList.add('listo');
+      return;
+    }
+
+    for (const p of puntos) {
+      p.x = cx;
+      p.y = cy;
+    }
+
+    seccion.addEventListener('pointermove', (e) => {
+      const r = lienzo.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      dentro = Math.hypot(px - cx, py - cy) < R * 1.5;
+    });
+    seccion.addEventListener('pointerleave', () => (dentro = false));
+    lienzo.addEventListener('pointerdown', (e) => {
+      const r = lienzo.getBoundingClientRect();
+      ondas.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: reloj() });
+    });
+
+    ScrollTrigger.create({
+      trigger: seccion,
+      start: 'top top',
+      end: 'bottom top',
+      onUpdate: (s) => (avance = s.progress),
+    });
+
+    // Reloj propio que se para cuando el anillo no se ve
+    let t = 0;
+    let previo = 0;
+    let rafId = 0;
+    const reloj = () => t;
+    function cuadro(ahora: number) {
+      const dt = Math.min(0.034, previo ? (ahora - previo) / 1000 : 0.016);
+      previo = ahora;
+      t += dt;
+      pintar(t, dt, false);
+      if (t > T_ACENTO - 0.2) caja.classList.add('listo');
+      rafId = requestAnimationFrame(cuadro);
+    }
+    const arrancar = () => {
+      if (!rafId) {
+        previo = 0;
+        rafId = requestAnimationFrame(cuadro);
+      }
+    };
+    const parar = () => {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+    let enVista = false;
+    new IntersectionObserver(([e]) => {
+      enVista = e.isIntersecting;
+      if (enVista && !document.hidden) arrancar();
+      else parar();
+    }).observe(caja);
+    document.addEventListener('visibilitychange', () => (document.hidden ? parar() : enVista && arrancar()));
+  });
+</script>

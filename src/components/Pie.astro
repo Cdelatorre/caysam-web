@@ -4,85 +4,77 @@ import { piePagina, sitio } from '../data/sitio';
 const anio = 2026;
 ---
 
-<footer class="pie tema-noche">
+<footer class="pie tema-negro">
   <div class="contenedor">
-    <div class="pie__arriba">
-      <p class="t-h2 pie__frase">Si en tu empresa algo se hace a mano, cuéntanoslo.</p>
+    <div class="pie__rejilla">
       <div class="pie__contacto">
-        <a href="/contacto/" class="boton boton--principal">Hablemos</a>
-        <a href={`mailto:${sitio.correo}`} class="enlace">{sitio.correo}</a>
+        <p class="t-h3 pie__frase">Si en tu empresa algo se hace a mano, cuéntanoslo.</p>
+        <div class="pie__acciones">
+          <a href="/contacto/" class="boton boton--principal">Hablemos</a>
+          <a href={`mailto:${sitio.correo}`} class="enlace t-peq">{sitio.correo}</a>
+        </div>
+      </div>
+      <div class="pie__columnas">
+        {
+          piePagina.map((col) => (
+            <nav class="pie__col" aria-label={col.titulo}>
+              <p class="t-dato t-2">{col.titulo}</p>
+              <ul>
+                {col.enlaces.map((e) => (
+                  <li>
+                    <a href={e.href}>{e.texto}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
       </div>
     </div>
 
-    <div class="pie__columnas">
-      <div class="pie__marca-peq">
-        <Logo />
-        <p class="t-peq t-2">Automatización, IA y software a medida para empresas.<br />{sitio.ciudad}.</p>
-      </div>
-      {
-        piePagina.map((col) => (
-          <nav class="pie__col" aria-label={col.titulo}>
-            <p class="t-dato t-2">{col.titulo}</p>
-            <ul>
-              {col.enlaces.map((e) => (
-                <li>
-                  <a href={e.href}>{e.texto}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
-    </div>
-
-    <div class="pie__legal t-peq t-2">
-      <p>© {anio} CAYSAM</p>
-      <ul>
+    <div class="pie__base">
+      <a href="/" class="pie__marca" aria-label="CAYSAM, inicio"><Logo tam={40} /></a>
+      <p class="t-dato t-2">© {anio} CAYSAM · {sitio.ciudad}</p>
+      <ul class="pie__legal t-peq">
         <li><a href="/legal/aviso-legal/">Aviso legal</a></li>
         <li><a href="/legal/privacidad/">Privacidad</a></li>
         <li><a href="/legal/cookies/">Cookies</a></li>
       </ul>
     </div>
   </div>
-  <p class="marca-gigante pie__marca" aria-hidden="true">CAYSAM</p>
 </footer>
 
 <style>
   .pie {
-    padding-top: var(--sep);
-    overflow: hidden;
+    padding-top: clamp(64px, 7vw, 112px);
   }
-  .pie__arriba {
+  .pie__rejilla {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(16px, 2vw, 32px);
-    row-gap: 32px;
-    align-items: end;
-    padding-bottom: clamp(56px, 7vw, 112px);
-  }
-  .pie__frase {
-    grid-column: 1 / span 8;
-    max-width: 14em;
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 56px;
+    padding-bottom: clamp(80px, 12vw, 200px);
   }
   .pie__contacto {
-    grid-column: 9 / span 4;
+    grid-column: 1 / span 4;
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+  .pie__frase {
+    max-width: 13em;
+  }
+  .pie__acciones {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 20px;
-    justify-self: end;
   }
   .pie__columnas {
+    grid-column: 6 / -1;
     display: grid;
-    grid-template-columns: 2fr repeat(4, 1fr);
-    gap: 32px;
-    padding-block: 40px;
-    border-top: 1px solid var(--linea);
-  }
-  .pie__marca-peq {
-    display: grid;
-    gap: 16px;
-    align-content: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px clamp(12px, 1.6vw, 28px);
   }
   .pie__col {
     display: grid;
@@ -91,7 +83,7 @@ const anio = 2026;
   }
   .pie__col ul {
     display: grid;
-    gap: 8px;
+    gap: 6px;
   }
   .pie__col a,
   .pie__legal a {
@@ -102,35 +94,42 @@ const anio = 2026;
   .pie__legal a:hover {
     text-decoration: underline;
   }
-  .pie__legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 24px;
+  .pie__base {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 1.6vw, 28px);
+    row-gap: 20px;
+    align-items: end;
+    padding-block: 28px 32px;
     border-top: 1px solid var(--linea);
   }
-  .pie__legal ul {
+  .pie__marca {
+    grid-column: 1 / span 5;
+    text-decoration: none;
+  }
+  .pie__marca :global(.logo__texto) {
+    font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  }
+  .pie__base .t-dato {
+    grid-column: 6 / span 3;
+  }
+  .pie__legal {
+    grid-column: 9 / -1;
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 24px;
   }
-  .pie__marca {
-    color: var(--noche-2);
-    margin-top: clamp(24px, 4vw, 48px);
-    margin-bottom: -0.11em;
-  }
   @media (max-width: 900px) {
-    .pie__frase,
-    .pie__contacto {
+    .pie__contacto,
+    .pie__columnas,
+    .pie__marca,
+    .pie__base .t-dato,
+    .pie__legal {
       grid-column: 1 / -1;
-      justify-self: start;
     }
-    .pie__columnas {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .pie__marca-peq {
-      grid-column: 1 / -1;
+    .pie__legal {
+      justify-content: flex-start;
     }
   }
 </style>

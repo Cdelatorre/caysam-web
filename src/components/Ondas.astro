@@ -1,0 +1,193 @@
+---
+// Fondo con una sola curva: un trazo limpio que cruza la sección, se dibuja al bajar con un punto en la punta,
+// ondula despacio mientras se ve y se aparta un poco del puntero. Va dentro de una sección con position: relative;
+// con «reducir movimiento», dibujo fijo.
+interface Props {
+  /** Recorrido de la curva, en fracciones del ancho y del alto, con x creciente */
+  ruta: [number, number][];
+  /** Color del trazo (cualquier color CSS) */
+  color?: string;
+  /** Color del punto de la punta */
+  punto?: string;
+  grosor?: number;
+  /** Por qué lado empieza a dibujarse */
+  desde?: 'izquierda' | 'derecha';
+}
+const { ruta, color = 'var(--texto)', punto = 'var(--chispa)', grosor = 1.5, desde = 'derecha' } = Astro.props;
+---
+
+<div class="ondas" aria-hidden="true" data-ondas={JSON.stringify({ ruta, grosor, desde })} style={`--trazo:${color};--punto:${punto}`}>
+  <canvas></canvas>
+</div>
+
+<style>
+  .ondas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ondas canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+</style>
+
+<script>
+  import { ScrollTrigger, reducido } from '../scripts/movimiento';
+
+  interface Opciones {
+    ruta: [number, number][];
+    grosor: number;
+    desde: 'izquierda' | 'derecha';
+  }
+  const TAU = Math.PI * 2;
+
+  function rgb(el: HTMLElement, valor: string) {
+    el.style.color = valor;
+    const m = getComputedStyle(el).color.match(/[\d.]+/g) ?? ['255', '255', '255'];
+    el.style.color = '';
+    return `rgb(${m[0]} ${m[1]} ${m[2]} / ${m[3] ?? 1})`;
+  }
+
+  // Interpolación de Hermite entre los puntos de la ruta (x creciente): una curva sin esquinas
+  function centro(ruta: [number, number][], x: number) {
+    let i = 0;
+    while (i < ruta.length - 2 && x > ruta[i + 1][0]) i++;
+    const [x0, y0] = ruta[i];
+    const [x1, y1] = ruta[i + 1];
+    const m = (k: number) => {
+      const a = ruta[Math.max(0, k - 1)];
+      const b = ruta[Math.min(ruta.length - 1, k + 1)];
+      return (b[1] - a[1]) / (b[0] - a[0] || 1);
+    };
+    const h = x1 - x0 || 1;
+    const s = Math.min(1, Math.max(0, (x - x0) / h));
+    const s2 = s * s;
+    const s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * y0 + (s3 - 2 * s2 + s) * h * m(i) + (-2 * s3 + 3 * s2) * y1 + (s3 - s2) * h * m(i + 1);
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-ondas]').forEach((caja) => {
+    const op: Opciones = JSON.parse(caja.dataset.ondas!);
+    const lienzo = caja.querySelector('canvas')!;
+    const ctx = lienzo.getContext('2d')!;
+    const seccion = caja.parentElement ?? caja;
+    let W = 0;
+    let H = 0;
+    let trazo = '';
+    let punto = '';
+
+    function medir() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = caja.clientWidth;
+      H = caja.clientHeight;
+      lienzo.width = Math.round(W * dpr);
+      lienzo.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      trazo = rgb(caja, 'var(--trazo)');
+      punto = rgb(caja, 'var(--punto)');
+    }
+
+    let revela = reducido ? 1 : 0;
+    let px = -1e4;
+    let py = -1e4;
+    let fuerza = 0;
+    let dentro = false;
+
+    function y(x: number, t: number) {
+      const fx = x / W;
+      let v = centro(op.ruta, fx) * H + Math.sin(fx * TAU * 0.7 + t * 0.35) * H * 0.025;
+      if (fuerza > 0.01) {
+        const dx = (x - px) / (W * 0.1);
+        const dy = v - py;
+        v += Math.sign(dy || 1) * Math.exp(-dx * dx) * Math.exp(-((dy / (H * 0.2)) ** 2)) * H * 0.05 * fuerza;
+      }
+      return v;
+    }
+
+    function pintar(t: number) {
+      ctx.clearRect(0, 0, W, H);
+      if (revela <= 0) return;
+      const paso = Math.max(4, W / 300);
+      const derecha = op.desde === 'derecha';
+      const x0 = derecha ? W * (1 - revela) : 0;
+      const x1 = derecha ? W : W * revela;
+      ctx.strokeStyle = trazo;
+      ctx.lineWidth = op.grosor;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let x = x0; x <= x1 + paso; x += paso) {
+        const xx = Math.min(x, x1);
+        if (x === x0) ctx.moveTo(xx, y(xx, t));
+        else ctx.lineTo(xx, y(xx, t));
+      }
+      ctx.stroke();
+      // El punto en la punta mientras se dibuja
+      if (revela < 0.999) {
+        const xp = derecha ? x0 : x1;
+        ctx.fillStyle = punto;
+        ctx.beginPath();
+        ctx.arc(xp, y(xp, t), 5, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    medir();
+    new ResizeObserver(() => {
+      medir();
+      if (reducido) pintar(0);
+    }).observe(caja);
+
+    if (reducido) {
+      pintar(0);
+      return;
+    }
+
+    ScrollTrigger.create({
+      trigger: seccion,
+      start: 'top 80%',
+      end: 'center 40%',
+      scrub: 0.6,
+      refreshPriority: -1,
+      onUpdate: (s) => (revela = s.progress),
+    });
+    seccion.addEventListener('pointermove', (e) => {
+      const r = caja.getBoundingClientRect();
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      dentro = true;
+    });
+    seccion.addEventListener('pointerleave', () => (dentro = false));
+
+    let t = 0;
+    let previo = 0;
+    let rafId = 0;
+    function cuadro(ahora: number) {
+      const dt = Math.min(0.034, previo ? (ahora - previo) / 1000 : 0.016);
+      previo = ahora;
+      t += dt;
+      fuerza += ((dentro ? 1 : 0) - fuerza) * Math.min(1, dt * 4);
+      pintar(t);
+      rafId = requestAnimationFrame(cuadro);
+    }
+    const arrancar = () => {
+      if (!rafId) {
+        previo = 0;
+        rafId = requestAnimationFrame(cuadro);
+      }
+    };
+    const parar = () => {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    };
+    let enVista = false;
+    new IntersectionObserver(([e]) => {
+      enVista = e.isIntersecting;
+      if (enVista && !document.hidden) arrancar();
+      else parar();
+    }).observe(caja);
+    document.addEventListener('visibilitychange', () => (document.hidden ? parar() : enVista && arrancar()));
+  });
+</script>

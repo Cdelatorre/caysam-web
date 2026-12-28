@@ -44,7 +44,7 @@ const pasos = [
 ];
 ---
 
-<section class="l180 tema-noche" data-l180 aria-labelledby="l180-titulo">
+<section class="l180 tema-negro" data-l180 aria-labelledby="l180-titulo">
   <div class="l180__fijo">
     <div class="contenedor l180__dentro">
       <header class="l180__cabeza">
@@ -91,8 +91,8 @@ const pasos = [
           </g>
 
           <g class="l180__activacion">
-            <line x1={xAct} x2={xAct} y1="14" y2={BASE + 18} stroke="#FF8A3D" stroke-width="2"></line>
-            <circle cx={xAct} cy="14" r="6" fill="#FF8A3D"></circle>
+            <line x1={xAct} x2={xAct} y1="14" y2={BASE + 18} class="trazo-chispa" stroke-width="2"></line>
+            <circle cx={xAct} cy="14" r="6" class="relleno-chispa"></circle>
             <text x={xAct + 14} y="19" class="l180__txt">Activación</text>
           </g>
 
@@ -103,7 +103,7 @@ const pasos = [
           </g>
 
           <g class="l180__medias" data-capa="calculo">
-            <rect x={xAct + HUECO / 2} y={yPre} width={ANCHO - xAct - HUECO / 2} height={yPost - yPre} fill="#FF8A3D" opacity="0.42"></rect>
+            <rect x={xAct + HUECO / 2} y={yPre} width={ANCHO - xAct - HUECO / 2} height={yPost - yPre} class="relleno-chispa" opacity="0.42"></rect>
             <line x1="0" x2={xAct - HUECO / 2} y1={yPre} y2={yPre} stroke="currentColor" stroke-width="2"></line>
             <line x1={xAct + HUECO / 2} x2={ANCHO} y1={yPre} y2={yPre} stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"></line>
             <line x1={xAct + HUECO / 2} x2={ANCHO} y1={yPost} y2={yPost} stroke="currentColor" stroke-width="2"></line>
@@ -242,7 +242,7 @@ const pasos = [
   .l180__svg {
     width: 100%;
     height: auto;
-    color: var(--crema);
+    color: var(--blanco);
     overflow: visible;
   }
   .l180__txt {
@@ -270,7 +270,7 @@ const pasos = [
   .l180__clave {
     width: 22px;
     height: 0;
-    border-top: 2px solid var(--crema);
+    border-top: 2px solid var(--blanco);
   }
   .l180__clave--despues {
     border-top-style: solid;
@@ -280,7 +280,7 @@ const pasos = [
   .l180__clave--ahorro {
     height: 10px;
     border: 0;
-    background: rgb(255 138 61 / 0.7);
+    background: color-mix(in srgb, var(--chispa) 70%, transparent);
   }
 
   .l180__pasos {
@@ -320,7 +320,7 @@ const pasos = [
   }
   .l180__titulo-movil {
     display: none;
-    color: var(--crema);
+    color: var(--blanco);
     font-weight: 600;
   }
 
@@ -364,7 +364,7 @@ const pasos = [
   }
   .l180[data-animado] .l180__paso-titulo,
   .l180[data-animado] .l180__num {
-    color: rgb(246 244 239 / 0.42);
+    color: rgb(255 255 255 / 0.42);
     transition: color 0.3s;
   }
   .l180[data-animado] .l180__paso-texto {
@@ -375,18 +375,18 @@ const pasos = [
       transform 0.35s var(--suave);
   }
   .l180[data-animado] .l180__paso.es-hecho {
-    border-top-color: rgb(246 244 239 / 0.5);
+    border-top-color: rgb(255 255 255 / 0.5);
   }
   .l180[data-animado] .l180__paso.es-hecho .l180__paso-titulo {
-    color: rgb(246 244 239 / 0.7);
+    color: rgb(255 255 255 / 0.7);
   }
   .l180[data-animado] .l180__paso.es-activo {
-    border-top: 2px solid var(--naranja);
+    border-top: 2px solid var(--chispa);
     padding-top: 13px;
   }
   .l180[data-animado] .l180__paso.es-activo .l180__paso-titulo,
   .l180[data-animado] .l180__paso.es-activo .l180__num {
-    color: var(--crema);
+    color: var(--blanco);
   }
   .l180[data-animado] .l180__paso.es-activo .l180__paso-texto {
     opacity: 1;

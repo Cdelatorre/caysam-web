@@ -31,7 +31,7 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </CabezaPagina>
 
-  <section class="seccion seccion--pegada-arriba tema-crema">
+  <section class="seccion seccion--pegada-arriba tema-blanco">
     <div class="contenedor">
       <h2 class="solo-lector">Un ejemplo</h2>
       <div class="ejemplo">
@@ -47,7 +47,7 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <section class="seccion tema-piedra">
+  <section class="seccion tema-gris">
     <div class="contenedor senales">
       <h2 class="t-h2">Tiene sentido si te suena algo de esto.</h2>
       <ul class="senales__lista">
@@ -56,7 +56,7 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <section class="seccion tema-crema">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
       <div class="cabeza-seccion">
         <h2 class="t-h2">Qué construimos.</h2>
@@ -75,7 +75,7 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <section class="seccion tema-noche">
+  <section class="seccion tema-negro">
     <div class="contenedor">
       <div class="cabeza-seccion">
         <h2 class="t-h2">Cómo lo hacemos.</h2>
@@ -110,9 +110,9 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <section class="seccion tema-crema">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
-      <a href={`/casos/${caso.slug}/`} class="caso-enlace tema-piedra">
+      <a href={`/casos/${caso.slug}/`} class="caso-enlace tema-gris">
         <div class="caso-enlace__arriba">
           <span class="t-dato t-2">Un caso de {caso.sector.toLowerCase()}</span>
           <span class={`estado ${caso.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[caso.tipo]}</span>
@@ -129,9 +129,9 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     </div>
   </section>
 
-  <Preguntas titulo={`Preguntas sobre ${s.titulo.toLowerCase()}`} preguntas={s.preguntas} tema="piedra" />
+  <Preguntas titulo={`Preguntas sobre ${s.titulo.toLowerCase()}`} preguntas={s.preguntas} tema="gris" />
 
-  <section class="seccion tema-crema">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
       <h2 class="t-h3 otros__titulo">Otros servicios</h2>
       <ul class="otros lista-filetes">
@@ -173,8 +173,8 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     border: 1px dashed var(--linea);
   }
   .ejemplo__despues {
-    background: var(--noche);
-    color: var(--crema);
+    background: var(--negro);
+    color: var(--blanco);
     --texto-2: var(--niebla);
   }
   .ejemplo__texto {
@@ -299,7 +299,7 @@ const otros = servicios.filter((o) => o.slug !== s.slug);
     align-items: center;
     min-height: 40px;
     padding: 0 16px;
-    border-radius: 999px;
+    border-radius: 2px;
     border: 1px solid var(--linea);
     font-size: var(--t-peq);
     font-weight: 520;

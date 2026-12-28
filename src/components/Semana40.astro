@@ -1,6 +1,6 @@
 ---
 // Una semana de oficina de 40 horas: cada punto es un cuarto de hora. Semana ilustrativa, no medida en un cliente.
-// Lo repetitivo (14 h) se enciende en naranja; al elegir una tarea, solo quedan encendidos sus puntos.
+// Lo repetitivo (14 h) se enciende con el acento; al elegir una tarea, solo quedan encendidos sus puntos.
 const tareas = [
   { id: 'copiar', t: 'Copiar datos entre programas', h: 4 },
   { id: 'buscar', t: 'Buscar documentos e información', h: 3 },
@@ -116,7 +116,7 @@ const totalRepetitivo = tareas.reduce((s, t) => s + t.h, 0);
         if (!e.isIntersecting) return;
         obs.disconnect();
         gsap.to(reps, {
-          backgroundColor: '#ff8a3d',
+          backgroundColor: getComputedStyle(raiz).getPropertyValue('--chispa').trim(),
           opacity: 1,
           duration: 0.35,
           ease: 'power1.out',
@@ -181,7 +181,7 @@ const totalRepetitivo = tareas.reduce((s, t) => s + t.h, 0);
       transform 0.25s var(--suave);
   }
   .semana__punto--rep {
-    background: var(--naranja);
+    background: var(--chispa);
     opacity: 1;
   }
   .semana[data-animado] .semana__punto--rep {
@@ -245,8 +245,8 @@ const totalRepetitivo = tareas.reduce((s, t) => s + t.h, 0);
     font-weight: 600;
   }
   .semana__tarea[aria-pressed='true'] .semana__muestra {
-    background: var(--naranja);
-    border-color: var(--naranja);
+    background: var(--chispa);
+    border-color: var(--chispa);
   }
   @media (max-width: 1000px) {
     .semana {

@@ -6,12 +6,12 @@ import { fases } from '../data/metodo';
 interface Props {
   titulo?: string;
   entrada?: string;
-  tema?: 'noche' | 'piedra';
+  tema?: 'negro' | 'gris';
 }
 const {
   titulo = 'Damos la vuelta completa: de entender el problema a mejorarlo cada trimestre.',
   entrada = 'No entregamos un programa y desaparecemos. Cada fase deja algo por escrito, y la última alimenta la siguiente vuelta.',
-  tema = 'noche',
+  tema = 'negro',
 } = Astro.props;
 
 const C = 200;
@@ -195,7 +195,7 @@ const n2 = (n: number) => String(n).padStart(2, '0');
     display: none;
   }
   .r360__cabezal circle {
-    fill: var(--naranja);
+    fill: var(--chispa);
   }
   .r360__centro {
     position: absolute;

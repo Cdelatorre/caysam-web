@@ -27,7 +27,7 @@ const esCae = c.slug === 'expedientes-cae';
     <span class={`estado ${c.tipo === 'proyecto' ? 'estado--hecho' : ''}`}>{tipoCaso[c.tipo]}</span>
   </CabezaPagina>
 
-  <section class="seccion seccion--pegada-arriba tema-crema">
+  <section class="seccion seccion--pegada-arriba tema-blanco">
     <div class="contenedor">
       <h2 class="solo-lector">Cifras</h2>
       <dl class:list={['cifras', { 'cifras--una': c.cifras.length === 1 }]}>
@@ -43,7 +43,7 @@ const esCae = c.slug === 'expedientes-cae';
     </div>
   </section>
 
-  <section class="seccion tema-piedra">
+  <section class="seccion tema-gris">
     <div class="contenedor partida">
       <h2 class="t-h2">El punto de partida.</h2>
       <p class="partida__texto">{c.partida}</p>
@@ -57,7 +57,7 @@ const esCae = c.slug === 'expedientes-cae';
           titulo="Un expediente, del alta al paquete final"
           entrada="La ficha de transporte exige medir 90 días antes y 90 después de activar el sistema de ahorro. Esto es lo que hace la plataforma en ese tiempo."
         />
-        <section class="seccion tema-crema">
+        <section class="seccion tema-blanco">
           <div class="contenedor">
             <div class="cabeza-seccion">
               <h2 class="t-h2">Cada exclusión, con su motivo.</h2>
@@ -74,7 +74,7 @@ const esCae = c.slug === 'expedientes-cae';
     )
   }
 
-  <section class={`seccion ${esCae ? 'tema-piedra' : 'tema-crema'}`}>
+  <section class={`seccion ${esCae ? 'tema-gris' : 'tema-blanco'}`}>
     <div class="contenedor">
       <div class="cabeza-seccion">
         <h2 class="t-h2">Qué se construyó.</h2>
@@ -96,14 +96,14 @@ const esCae = c.slug === 'expedientes-cae';
     </div>
   </section>
 
-  <section class="seccion tema-noche">
+  <section class="seccion tema-negro">
     <div class="contenedor resultado">
       <h2 class="t-dato t-2">El resultado</h2>
       <p class="resultado__texto">{c.resultado}</p>
     </div>
   </section>
 
-  <section class="seccion tema-crema">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
       <a href={`/casos/${siguiente.slug}/`} class="siguiente">
         <span class="t-dato t-2">Siguiente caso</span>
