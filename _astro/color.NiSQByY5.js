@@ -1,0 +1,1 @@
+function s(o,n){const t=document.createElement("i");t.style.setProperty("transition","none","important"),t.style.position="absolute",t.style.color=n,o.append(t);const e=(getComputedStyle(t).color.match(/[\d.]+/g)??[]).map(Number);return t.remove(),[e[0]??0,e[1]??0,e[2]??0,e[3]??1]}function c(o,n){const[t,e,r,a]=s(o,n);return`rgb(${t} ${e} ${r} / ${a})`}export{s as c,c as r};
