@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CabezaPagina from '../components/CabezaPagina.astro';
 import { sitio } from '../data/sitio';
 
 const despues = [
@@ -13,15 +14,19 @@ const despues = [
   titulo="Contacto"
   descripcion="Cuéntanos qué se hace a mano en tu empresa. Te respondemos en un día laborable."
 >
-  <section class="contacto tema-blanco">
+  <CabezaPagina titulo="Cuéntanos qué se hace a mano." miga={[{ href: '/contacto/', texto: 'Contacto' }]} siguiente="gris">
+    <p class="t-entrada">
+      Un informe que lleva días, documentos que se teclean, datos que se copian entre programas: cualquier cosa nos
+      sirve para empezar. Si prefieres llegar con cifras, <a class="enlace" href="/diagnostico/">calcula antes tus horas</a>.
+    </p>
+  </CabezaPagina>
+
+  <section class="contacto tema-gris">
     <div class="contenedor contacto__rejilla">
       <div class="contacto__texto">
-        <h1 class="t-h1">Cuéntanos qué se hace a mano.</h1>
-        <p class="t-entrada">
-          Un informe que lleva días, documentos que se teclean, datos que se copian entre programas: cualquier cosa nos
-          sirve para empezar. Si prefieres llegar con cifras, <a class="enlace" href="/diagnostico/">calcula antes tus horas</a>.
-        </p>
-        <dl class="contacto__datos">
+        <h2 class="t-h2" data-aparece="titulo">Escríbenos.</h2>
+        <p class="t-texto t-2" data-aparece>Con el formulario o directamente al correo, como te resulte más cómodo.</p>
+        <dl class="contacto__datos" data-aparece="grupo">
           <div>
             <dt class="t-dato t-2">Correo</dt>
             <dd><a class="enlace" href={`mailto:${sitio.correo}`}>{sitio.correo}</a></dd>
@@ -37,7 +42,7 @@ const despues = [
         </dl>
       </div>
 
-      <form class="formulario" id="formulario" data-formulario novalidate data-correo={sitio.correo}>
+      <form class="formulario" id="formulario" data-formulario data-aparece novalidate data-correo={sitio.correo}>
         <div class="formulario__resumen" role="alert" data-resumen hidden tabindex="-1"></div>
 
         <div class="campo-f">
@@ -82,7 +87,7 @@ const despues = [
     </div>
   </section>
 
-  <section class="seccion tema-gris">
+  <section class="seccion tema-blanco">
     <div class="contenedor">
       <h2 class="t-h2 despues__titulo">Qué pasa después.</h2>
       <ol class="despues">
@@ -152,7 +157,7 @@ const despues = [
 
 <style>
   .contacto {
-    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
+    padding-top: clamp(40px, 5vw, 80px);
     padding-bottom: var(--sep);
   }
   .contacto__rejilla {
@@ -273,7 +278,7 @@ const despues = [
     align-items: center;
     min-height: 44px;
     padding: 0 16px;
-    border-radius: 3px;
+    border-radius: 99px;
     border: 1px solid rgb(19 19 19 / 0.22);
     font-weight: 520;
   }

@@ -7,6 +7,7 @@
 // La portada marca [data-entrada]: entonces la cabecera también entra.
 // Con «reducir movimiento» todo se ve desde el principio (global.css).
 import { gsap, ScrollTrigger, reducido } from './movimiento';
+import { revelada } from './transicion';
 import { SplitText } from 'gsap/SplitText';
 
 gsap.registerPlugin(SplitText);
@@ -85,10 +86,13 @@ function iniciar() {
   });
   document.querySelectorAll<HTMLElement>('[data-aparece]').forEach((el) => vigilar(el));
 
+  // La portada puede retrasar la cabecera para que entre después de su propia coreografía (data-retraso-cabecera)
+  const entrada = document.querySelector<HTMLElement>('[data-entrada]');
   const cabecera = document.querySelector<HTMLElement>('.cabecera');
-  if (cabecera && document.querySelector('[data-entrada]')) {
+  if (cabecera && entrada) {
     ver(cabecera);
-    gsap.from(cabecera, { autoAlpha: 0, y: -14, duration: 1, ease: 'power3.out', delay: 0.55, clearProps: 'all' });
+    const delay = Number(entrada.dataset.retrasoCabecera ?? 0.55);
+    gsap.from(cabecera, { autoAlpha: 0, y: -14, duration: 1, ease: 'power3.out', delay, clearProps: 'all' });
   }
 
   // Los disparadores de cada componente se crean en el orden en que se cargan sus scripts, no en el de la página:
@@ -97,5 +101,6 @@ function iniciar() {
   ScrollTrigger.refresh();
 }
 
-// Las líneas se calculan con la tipografía definitiva, pero sin esperar más de un segundo
-Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]).then(iniciar);
+// Las líneas se calculan con la tipografía definitiva, pero sin esperar más de un segundo,
+// y nada aparece mientras la transición de puntos tapa la página
+Promise.all([Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1000))]), revelada]).then(iniciar);

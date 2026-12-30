@@ -28,7 +28,7 @@ const trama = (semilla: number) => {
 >
   <!-- Portada, misión y partners comparten fondo: pasa de azul a noche y vuelve a azul al bajar -->
   <div class="tramo" data-tramo>
-    <section class="portada tema-azul" data-entrada>
+    <section class="portada tema-azul" data-entrada data-retraso-cabecera="2.5">
       <!-- Marco blanco de la carga: se estrecha al empezar a bajar hasta desaparecer -->
       <div class="portada__marco" aria-hidden="true" data-marco></div>
       <div class="portada__anillo">
@@ -36,12 +36,12 @@ const trama = (semilla: number) => {
       </div>
       <div class="contenedor portada__pie">
         <div class="portada__texto">
-          <h1 class="portada__titulo" data-aparece="titulo" data-retraso="0.4">
+          <h1 class="portada__titulo" data-aparece="titulo" data-retraso="2.3">
             Revisamos cómo trabaja tu empresa y construimos lo que falta
           </h1>
-          <a class="boton boton--principal" href="/diagnostico/" data-aparece data-retraso="0.85">Pide un diagnóstico</a>
+          <a class="boton boton--principal" href="/diagnostico/" data-aparece data-retraso="2.65">Pide un diagnóstico</a>
         </div>
-        <div class="desliza" aria-hidden="true" data-desliza data-aparece data-retraso="1.3">
+        <div class="desliza" aria-hidden="true" data-desliza data-aparece data-retraso="3">
           <span class="desliza__capsula"><span class="desliza__punto"></span></span>
           <span class="t-dato">Scroll</span>
         </div>

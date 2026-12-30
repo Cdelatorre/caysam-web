@@ -36,6 +36,7 @@ const { ruta, color = 'var(--texto)', punto = 'var(--chispa)', grosor = 1.5, des
 
 <script>
   import { ScrollTrigger, reducido } from '../scripts/movimiento';
+  import { rgb } from '../scripts/color';
 
   interface Opciones {
     ruta: [number, number][];
@@ -43,13 +44,6 @@ const { ruta, color = 'var(--texto)', punto = 'var(--chispa)', grosor = 1.5, des
     desde: 'izquierda' | 'derecha';
   }
   const TAU = Math.PI * 2;
-
-  function rgb(el: HTMLElement, valor: string) {
-    el.style.color = valor;
-    const m = getComputedStyle(el).color.match(/[\d.]+/g) ?? ['255', '255', '255'];
-    el.style.color = '';
-    return `rgb(${m[0]} ${m[1]} ${m[2]} / ${m[3] ?? 1})`;
-  }
 
   // Interpolación de Hermite entre los puntos de la ruta (x creciente): una curva sin esquinas
   function centro(ruta: [number, number][], x: number) {

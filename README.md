@@ -39,7 +39,8 @@ src/
   data/         sitio, servicios, metodo, casos, sectores, areas, socios y equipo: el contenido vive aquí
   layouts/      Base.astro: cabecera, pie y metadatos
   pages/        una página por archivo; servicios/[slug] y casos/[slug] generan las fichas
-  scripts/      movimiento.ts: Lenis + GSAP ScrollTrigger; apariciones.ts: entradas al bajar; trazos.ts: curvas suaves
+  scripts/      movimiento.ts: Lenis + GSAP ScrollTrigger; apariciones.ts: entradas al bajar; transicion.ts: paso de
+                una página a otra con la trama de puntos; trazos.ts: curvas suaves; color.ts: colores para los lienzos
   styles/       global.css: colores, tipografía y temas
 ```
 

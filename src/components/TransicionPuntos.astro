@@ -10,14 +10,16 @@ interface Props {
   desde: Tema;
   hasta: Tema;
   semilla?: number;
+  /** «bajo» para debajo de la cabecera de las páginas interiores */
+  alto?: 'normal' | 'bajo';
 }
-const { desde, hasta, semilla = 7 } = Astro.props;
+const { desde, hasta, semilla = 7, alto = 'normal' } = Astro.props;
 // El acento va en cian sobre fondos oscuros y en azul sobre claros
 const chispa = hasta === 'blanco' || hasta === 'gris' ? 'var(--azul)' : 'var(--cian)';
 ---
 
 <div
-  class="puntos"
+  class:list={['puntos', { 'puntos--bajo': alto === 'bajo' }]}
   aria-hidden="true"
   data-puntos={semilla}
   style={`--desde: var(--${desde}); --hasta: var(--${hasta}); --punto-chispa: ${chispa};`}
@@ -33,6 +35,9 @@ const chispa = hasta === 'blanco' || hasta === 'gris' ? 'var(--azul)' : 'var(--c
     /* Sin hueco con la sección de abajo al redondear píxeles */
     margin-bottom: -1px;
   }
+  .puntos--bajo {
+    height: clamp(120px, 14vw, 240px);
+  }
   .puntos canvas {
     position: absolute;
     inset: 0;
@@ -43,15 +48,9 @@ const chispa = hasta === 'blanco' || hasta === 'gris' ? 'var(--azul)' : 'var(--c
 
 <script>
   import { gsap, reducido } from '../scripts/movimiento';
+  import { rgb } from '../scripts/color';
 
   const TAU = Math.PI * 2;
-
-  function rgb(el: HTMLElement, valor: string) {
-    el.style.color = valor;
-    const m = getComputedStyle(el).color.match(/[\d.]+/g) ?? ['0', '0', '0'];
-    el.style.color = '';
-    return `rgb(${m[0]} ${m[1]} ${m[2]})`;
-  }
 
   document.querySelectorAll<HTMLElement>('[data-puntos]').forEach((caja) => {
     const lienzo = caja.querySelector('canvas')!;

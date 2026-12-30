@@ -1,15 +1,60 @@
 ---
-// Cabecera de las páginas interiores: miga de pan, titular y entrada. El hueco (slot) admite botones o datos.
+// Cabecera de las páginas interiores, sobre azul: miga de pan, titular y entrada a la izquierda y, a la derecha,
+// el anillo de puntos de CAYSAM (el mismo dibujo que la portada, quieto). Al cargar, los anillos entran uno detrás
+// de otro; al bajar, giran en sentidos contrarios. Debajo, una franja de puntos lleva al color de la primera sección.
+// El hueco (slot) admite botones o datos.
+import TransicionPuntos from './TransicionPuntos.astro';
+
 interface Props {
   titulo: string;
   entrada?: string;
   miga?: { href: string; texto: string }[];
-  tema?: 'blanco' | 'negro' | 'gris';
+  /** Color de la sección que viene justo después, para la franja de puntos */
+  siguiente?: 'blanco' | 'gris' | 'negro';
 }
-const { titulo, entrada, miga = [], tema = 'blanco' } = Astro.props;
+const { titulo, entrada, miga = [], siguiente = 'blanco' } = Astro.props;
+
+// Anillos: radio, número de puntos, tamaño del punto y opacidad (como en Anillo360)
+const ANILLOS = [
+  { t: 100, n: 72, r: 2.1, alfa: 1 },
+  { t: 80, n: 56, r: 1.25, alfa: 0.62 },
+  { t: 63, n: 42, r: 0.95, alfa: 0.42 },
+  { t: 48, n: 30, r: 0.75, alfa: 0.28 },
+];
+const anillos = ANILLOS.map((a, k) =>
+  Array.from({ length: a.n }, (_, i) => {
+    const ang = -Math.PI / 2 + (i / a.n) * Math.PI * 2;
+    const mayor = k === 0 && i % 6 === 0;
+    return { x: (Math.cos(ang) * a.t).toFixed(2), y: (Math.sin(ang) * a.t).toFixed(2), r: a.r * (mayor ? 1.55 : 1) };
+  }),
+);
+// El acento, en una fase distinta en cada página para que no sean todas iguales
+const fase = titulo.length % 6;
+const angAcento = -Math.PI / 2 + (fase * Math.PI) / 3;
+const acento = { x: (Math.cos(angAcento) * 100).toFixed(2), y: (Math.sin(angAcento) * 100).toFixed(2) };
+const semilla = (titulo.length * 7) % 17;
 ---
 
-<section class={`cabeza-pagina tema-${tema}`}>
+<section class="cabeza-pagina tema-azul">
+  <div class="cabeza-pagina__anillo" aria-hidden="true" data-anillo-cabeza>
+    <svg viewBox="-112 -112 224 224">
+      {
+        anillos.map((puntos, k) => (
+          <g class="cabeza-pagina__giro">
+            <g class="cabeza-pagina__aro" data-alfa={ANILLOS[k].alfa} style={`opacity:${ANILLOS[k].alfa}`}>
+              {puntos.map((p) => (
+                <circle cx={p.x} cy={p.y} r={p.r} />
+              ))}
+            </g>
+          </g>
+        ))
+      }
+      <g class="cabeza-pagina__acento">
+        <circle cx={acento.x} cy={acento.y} r="8.5" class="cabeza-pagina__halo" />
+        <circle cx={acento.x} cy={acento.y} r="5" class="relleno-chispa" />
+      </g>
+    </svg>
+  </div>
   <div class="contenedor cabeza-pagina__rejilla">
     {
       miga.length > 0 && (
@@ -34,18 +79,51 @@ const { titulo, entrada, miga = [], tema = 'blanco' } = Astro.props;
     </div>
   </div>
 </section>
+<TransicionPuntos desde="azul" hasta={siguiente} semilla={semilla} alto="bajo" />
 
 <style>
   .cabeza-pagina {
+    position: relative;
+    overflow: hidden;
+    min-height: min(84vh, 860px);
+    display: grid;
+    align-content: end;
     padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
-    padding-bottom: clamp(64px, 8vw, 128px);
+    padding-bottom: clamp(24px, 3vw, 48px);
+  }
+  /* El anillo, a la derecha y un poco cortado por el borde */
+  .cabeza-pagina__anillo {
+    position: absolute;
+    top: 50%;
+    right: max(-10vw, -140px);
+    width: min(52vw, 82vh, 840px);
+    aspect-ratio: 1;
+    transform: translateY(-46%);
+    color: var(--blanco);
+  }
+  .cabeza-pagina__anillo svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cabeza-pagina__aro circle {
+    fill: currentColor;
+  }
+  .cabeza-pagina__halo {
+    fill: none;
+    stroke: var(--chispa);
+    stroke-width: 0.6;
+    opacity: 0.5;
+  }
+  .js:not(.sin-apariciones) .cabeza-pagina__anillo:not(.aparecido) {
+    opacity: 0;
   }
   .cabeza-pagina__rejilla {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: clamp(16px, 2vw, 32px);
-    row-gap: 32px;
-    align-items: end;
+    row-gap: 28px;
   }
   .cabeza-pagina__miga {
     grid-column: 1 / -1;
@@ -68,18 +146,66 @@ const { titulo, entrada, miga = [], tema = 'blanco' } = Astro.props;
     text-decoration: underline;
   }
   .cabeza-pagina__titulo {
-    grid-column: 1 / span 8;
+    grid-column: 1 / span 7;
+    max-width: 12em;
   }
   .cabeza-pagina__lado {
-    grid-column: 9 / -1;
+    grid-column: 1 / span 5;
     display: grid;
     gap: 24px;
     justify-items: start;
+    color: var(--texto-2);
   }
   @media (max-width: 1000px) {
     .cabeza-pagina__titulo,
     .cabeza-pagina__lado {
       grid-column: 1 / -1;
     }
+    .cabeza-pagina__anillo {
+      top: calc(var(--cabecera) + 8px);
+      right: -30vw;
+      width: 78vw;
+      transform: none;
+      opacity: 0.55;
+    }
   }
 </style>
+
+<script>
+  import { gsap, reducido } from '../scripts/movimiento';
+  import { revelada } from '../scripts/transicion';
+
+  document.querySelectorAll<HTMLElement>('[data-anillo-cabeza]').forEach((caja) => {
+    const aros = [...caja.querySelectorAll<SVGGElement>('.cabeza-pagina__aro')];
+    const giros = [...caja.querySelectorAll<SVGGElement>('.cabeza-pagina__giro')];
+    const acento = caja.querySelector<SVGGElement>('.cabeza-pagina__acento')!;
+    caja.classList.add('aparecido');
+    if (reducido) return;
+    // El origen de los giros es el centro del dibujo (0, 0 del viewBox)
+    gsap.set([...aros, ...giros], { svgOrigin: '0 0' });
+    gsap.set(acento, { svgOrigin: `${acento.querySelector('circle')!.getAttribute('cx')} ${acento.querySelector('circle')!.getAttribute('cy')}` });
+    // Entrada: los anillos se abren del interior al exterior girando un poco, y luego aparece el acento
+    gsap.set(aros, { scale: 0.55, autoAlpha: 0, rotation: -40 });
+    gsap.set(acento, { scale: 0, autoAlpha: 0 });
+    revelada.then(() => {
+      gsap.to([...aros].reverse(), {
+        scale: 1,
+        autoAlpha: (_i: number, el: SVGGElement) => Number(el.dataset.alfa) || 1,
+        rotation: 0,
+        duration: 1.6,
+        ease: 'expo.out',
+        stagger: 0.12,
+      });
+      gsap.to(acento, { scale: 1, autoAlpha: 1, duration: 0.8, ease: 'back.out(2)', delay: 0.8 });
+    });
+    // Al bajar, giran en sentidos contrarios
+    const sentidos = [1, -1.4, 1.8, -2.2];
+    giros.forEach((aro, k) => {
+      gsap.to(aro, {
+        rotation: `+=${30 * sentidos[k]}`,
+        ease: 'none',
+        scrollTrigger: { trigger: caja.parentElement, start: 'top top', end: 'bottom top', scrub: 0.6 },
+      });
+    });
+  });
+</script>

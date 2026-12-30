@@ -1,11 +1,13 @@
 ---
 // El círculo de CAYSAM en grande, para la portada. Un anillo de puntos gruesos, con los doce del logotipo más
 // marcados, y tres anillos interiores más finos.
-// - Entrada: los puntos salen del centro y se colocan en el sentido de las agujas del reloj, con un muelle.
+// - Entrada: el logotipo aparece en el centro; la palabra se repliega dentro del símbolo, el símbolo se centra y
+//   crece, y sus doce puntos se abren hasta ser los doce mayores del anillo (el de acento queda arriba). Del resto,
+//   los del anillo exterior brotan de su punto mayor más cercano y los interiores se abren en su sitio.
 // - El punto de acento recorre las seis fases del método; el centro dice en cuál está.
 // - El puntero aparta los puntos como si fueran líquido y vuelven solos; un clic o un toque lanza una onda.
 // - Al bajar, los anillos giran en sentidos contrarios y se abren.
-// Con «reducir movimiento», imagen fija. Fuera de pantalla no se dibuja.
+// Con «reducir movimiento», imagen fija. Si la página se abre más abajo, sin entrada. Fuera de pantalla no se dibuja.
 import { fases } from '../data/metodo';
 
 const nombres = fases.map((f) => f.t);
@@ -13,6 +15,10 @@ const nombres = fases.map((f) => f.t);
 
 <div class="anillo" data-anillo data-fases={JSON.stringify(nombres)}>
   <canvas class="anillo__lienzo" aria-hidden="true"></canvas>
+  <div class="anillo__marca" aria-hidden="true" data-marca>
+    <span class="anillo__hueco" data-hueco></span>
+    <span class="anillo__palabra" data-palabra>CAYSAM</span>
+  </div>
   <div class="anillo__centro" aria-hidden="true">
     <span class="t-dato anillo__num">Método 360 · <span data-num>01</span> / 06</span>
     <span class="anillo__fase" data-fase>{nombres[0]}</span>
@@ -33,6 +39,37 @@ const nombres = fases.map((f) => f.t);
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+  /* El logotipo de la entrada: el símbolo lo pinta el lienzo en el hueco; la palabra, en Archivo ancha como en la
+     cabecera y con las mismas proporciones (símbolo 28, palabra 18, separación una décima del símbolo) */
+  .anillo__marca {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 1.6cqi;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .anillo__marca.activa {
+    visibility: visible;
+  }
+  .anillo__hueco {
+    flex: none;
+    width: 16cqi;
+    height: 16cqi;
+  }
+  .anillo__palabra {
+    font-family: 'Archivo Variable', var(--fuente);
+    font-stretch: 125%;
+    font-weight: 660;
+    letter-spacing: -0.03em;
+    font-size: 10.3cqi;
+    line-height: 1;
+    clip-path: inset(-20% 100% -20% 0);
+    will-change: clip-path, transform;
   }
   .anillo__centro {
     position: absolute;
@@ -72,6 +109,8 @@ const nombres = fases.map((f) => f.t);
 
 <script>
   import { ScrollTrigger, reducido } from '../scripts/movimiento';
+  import { revelada } from '../scripts/transicion';
+  import { canales } from '../scripts/color';
 
   // Anillos: radio relativo, número de puntos, tamaño del punto (fracción del radio), opacidad y giro
   const ANILLOS = [
@@ -82,8 +121,28 @@ const nombres = fases.map((f) => f.t);
   ];
   const TAU = Math.PI * 2;
   const ARRIBA = -Math.PI / 2;
+
+  // Logotipo (Logo.astro, caja de 32): anillo de radio 9,5, puntos de 1,55 y acento de 2,7, el primero a las tres
+  const LOGO_RADIO = 9.5 / 32;
+  const LOGO_PUNTO = 1.55 / 32;
+  const LOGO_ACENTO = 2.7 / 32;
+  const MAYOR = 1.55;
+
+  // Guion de la entrada, en segundos
+  const APARECE = 0.05; // los puntos del logotipo saltan, uno detrás de otro
+  const PALABRA_ENTRA = 0.2;
+  const PALABRA_SALE = 1.15; // se repliega dentro del símbolo
+  const CENTRA = [1.3, 1.95] as const; // el símbolo va al centro y crece
+  const CRECE = 0.3;
+  const ABRE = 1.85; // los doce puntos se abren hasta el anillo
+  const ABRE_DURA = 0.75;
+  const ABRE_PASO = 0.025;
+  const INTERIORES = 2.6;
+  const LISTO = 2.9;
+  const SALTO = 3.8; // instante en que todo está en su sitio: sin entrada se empieza aquí
+
   // El acento se queda en cada fase y luego se desliza a la siguiente
-  const T_ACENTO = 1.5;
+  const T_ACENTO = 2.7;
   const QUIETO = 2.6;
   const DESLIZA = 1.2;
   const CICLO = QUIETO + DESLIZA;
@@ -92,6 +151,10 @@ const nombres = fases.map((f) => f.t);
     k: number;
     a: number;
     mayor: boolean;
+    /** Índice en el logotipo (0 a 11) de los mayores; -1 en el resto */
+    j: number;
+    /** Ángulo del que brota (el de su mayor más cercano en el anillo exterior; el suyo en los interiores) */
+    origen: number;
     retraso: number;
     x: number;
     y: number;
@@ -104,17 +167,14 @@ const nombres = fases.map((f) => f.t);
     t0: number;
   }
 
+  const limite = (u: number) => Math.min(1, Math.max(0, u));
   const suave = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
+  const sale = (u: number) => 1 - (1 - u) ** 3;
   const rebote = (u: number) => 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2;
   const vuelta = (a: number) => ((a % TAU) + TAU) % TAU;
+  const mezcla = (a: number, b: number, u: number) => a + (b - a) * u;
 
-  function rgb(el: HTMLElement, valor: string): [number, number, number] {
-    const previo = el.style.color;
-    el.style.color = valor;
-    const m = getComputedStyle(el).color.match(/[\d.]+/g) ?? ['255', '255', '255'];
-    el.style.color = previo;
-    return [Number(m[0]), Number(m[1]), Number(m[2])];
-  }
+  const rgb = (el: HTMLElement, valor: string) => canales(el, valor).slice(0, 3) as [number, number, number];
 
   document.querySelectorAll<HTMLElement>('[data-anillo]').forEach((caja) => {
     const lienzo = caja.querySelector('canvas')!;
@@ -122,22 +182,32 @@ const nombres = fases.map((f) => f.t);
     const nombres: string[] = JSON.parse(caja.dataset.fases ?? '[]');
     const elNum = caja.querySelector<HTMLElement>('[data-num]')!;
     const elFase = caja.querySelector<HTMLElement>('[data-fase]')!;
+    const marca = caja.querySelector<HTMLElement>('[data-marca]')!;
+    const hueco = caja.querySelector<HTMLElement>('[data-hueco]')!;
+    const palabra = caja.querySelector<HTMLElement>('[data-palabra]')!;
     const seccion = caja.closest('section') ?? caja;
 
     const puntos: Punto[] = [];
     ANILLOS.forEach((an, k) => {
       for (let i = 0; i < an.n; i++) {
         const a = ARRIBA + (i / an.n) * TAU;
-        puntos.push({
-          k,
-          a,
-          mayor: k === 0 && i % 6 === 0,
-          retraso: 0.08 + (i / an.n) * 0.62 + k * 0.09,
-          x: 0,
-          y: 0,
-          vx: 0,
-          vy: 0,
-        });
+        const p: Punto = { k, a, mayor: false, j: -1, origen: a, retraso: 0, x: 0, y: 0, vx: 0, vy: 0 };
+        if (k === 0) {
+          const m = i % 6;
+          if (m === 0) {
+            p.mayor = true;
+            p.j = i / 6;
+            p.retraso = ABRE + p.j * ABRE_PASO + ABRE_DURA;
+          } else {
+            // Brota del mayor más cercano en cuanto este llega a su sitio
+            const cerca = m <= 3 ? Math.floor(i / 6) : Math.floor(i / 6) + 1;
+            p.origen = ARRIBA + cerca * (TAU / 12);
+            p.retraso = ABRE + (cerca % 12) * ABRE_PASO + ABRE_DURA - 0.05 + (Math.min(m, 6 - m) - 1) * 0.07;
+          }
+        } else {
+          p.retraso = INTERIORES + (i / an.n) * 0.45 + (k - 1) * 0.1;
+        }
+        puntos.push(p);
       }
     });
 
@@ -145,6 +215,10 @@ const nombres = fases.map((f) => f.t);
     let R = 0;
     let cx = 0;
     let cy = 0;
+    // Centro y tamaño del símbolo en el logotipo de la entrada
+    let lx = 0;
+    let ly = 0;
+    let lado = 0;
     let blanco: [number, number, number] = [255, 255, 255];
     let chispa: [number, number, number] = [116, 220, 248];
 
@@ -158,6 +232,11 @@ const nombres = fases.map((f) => f.t);
       cx = cy = ancho / 2;
       blanco = rgb(caja, 'var(--texto)');
       chispa = rgb(caja, 'var(--chispa)');
+      const rc = caja.getBoundingClientRect();
+      const rh = hueco.getBoundingClientRect();
+      lx = rh.left + rh.width / 2 - rc.left;
+      ly = rh.top + rh.height / 2 - rc.top;
+      lado = rh.width;
     }
 
     // Puntero, ondas y desplazamiento de la página
@@ -191,14 +270,48 @@ const nombres = fases.map((f) => f.t);
       return { ang: ARRIBA + ((n + g) % 6) * (TAU / 6), vel, activa };
     }
 
+    // La palabra del logotipo: se despliega desde el símbolo y luego se repliega dentro de él
+    let palabraFuera = false;
+    function moverPalabra(t: number) {
+      if (palabraFuera) return;
+      const entra = sale(limite((t - PALABRA_ENTRA) / 0.55));
+      const fuera = suave(limite((t - PALABRA_SALE) / 0.4));
+      const visible = entra * (1 - fuera);
+      palabra.style.clipPath = `inset(-20% ${((1 - visible) * 100).toFixed(2)}% -20% 0)`;
+      palabra.style.transform = `translateX(${(-(1 - entra) * 0.3 - fuera * 0.35).toFixed(3)}em)`;
+      if (fuera >= 1) {
+        palabraFuera = true;
+        marca.classList.remove('activa');
+      }
+    }
+
+    /** Posición y tamaño de un punto del logotipo mientras se convierte en mayor del anillo; null cuando ya ha llegado */
+    function logo(p: Punto, t: number, ang: number, rad: number) {
+      const u = limite((t - ABRE - p.j * ABRE_PASO) / ABRE_DURA);
+      if (u >= 1) return null;
+      const centra = suave(limite((t - CENTRA[0]) / (CENTRA[1] - CENTRA[0])));
+      const escala = 1 + CRECE * centra;
+      const ox = mezcla(lx, cx, centra);
+      const oy = mezcla(ly, cy, centra);
+      const enLogo = p.j * (TAU / 12);
+      const radio = mezcla(lado * LOGO_RADIO * escala, rad, rebote(u));
+      const angulo = mezcla(enLogo, ang, suave(u));
+      const salta = rebote(limite((t - APARECE - p.j * 0.035) / 0.45));
+      const final = p.j === 0 ? R * 0.05 : R * ANILLOS[0].r * MAYOR;
+      const inicial = lado * (p.j === 0 ? LOGO_ACENTO : LOGO_PUNTO) * escala;
+      return { x: ox + Math.cos(angulo) * radio, y: oy + Math.sin(angulo) * radio, tam: mezcla(inicial, final, sale(u)) * salta };
+    }
+
     function pintar(t: number, dt: number, fijo: boolean) {
       ctx.clearRect(0, 0, ancho, ancho);
       const ac = fijo ? { ang: ARRIBA, vel: 0, activa: 0 } : acento(t);
       if (!fijo && t > T_ACENTO) ponerFase(ac.activa);
+      if (!fijo && t < SALTO) moverPalabra(t);
       fuerza += ((dentro ? 1 : 0) - fuerza) * Math.min(1, dt * 6);
       const giro0 = ANILLOS[0].giro * avance * 0.7;
       const alcance = R * 0.42;
       const empuje = R * 0.17;
+      let acentoLogo: { x: number; y: number; tam: number } | null = null;
 
       for (const p of puntos) {
         const an = ANILLOS[p.k];
@@ -209,14 +322,40 @@ const nombres = fases.map((f) => f.t);
         const hx = cx + Math.cos(ang) * rad;
         const hy = cy + Math.sin(ang) * rad;
 
-        let tx = hx;
-        let ty = hy;
         let cerca = 0;
-        if (!fijo) {
-          if (t < p.retraso) {
-            tx = cx;
-            ty = cy;
+        let crece = 1;
+        if (fijo) {
+          p.x = hx;
+          p.y = hy;
+          p.vx = p.vy = 0;
+        } else if (p.mayor && t < p.retraso) {
+          // Aún es un punto del logotipo
+          const l = logo(p, t, ang, rad);
+          if (l) {
+            p.x = l.x;
+            p.y = l.y;
+            p.vx = p.vy = 0;
+            if (p.j === 0) {
+              acentoLogo = l;
+              continue;
+            }
+            ctx.fillStyle = `rgb(${blanco.join(' ')})`;
+            ctx.beginPath();
+            ctx.arc(l.x, l.y, Math.max(0, l.tam), 0, TAU);
+            ctx.fill();
+            continue;
           }
+        } else if (t < p.retraso) {
+          // Espera en el sitio del que va a brotar, sin verse
+          const r0 = p.k === 0 ? rad : rad * 0.6;
+          p.x = cx + Math.cos(p.origen + giro) * r0;
+          p.y = cy + Math.sin(p.origen + giro) * r0;
+          p.vx = p.vy = 0;
+          continue;
+        } else {
+          crece = p.mayor ? 1 : sale(limite((t - p.retraso) / 0.35));
+          let tx = hx;
+          let ty = hy;
           // El puntero aparta y arremolina
           if (fuerza > 0.01) {
             const dx = hx - px;
@@ -253,9 +392,6 @@ const nombres = fases.map((f) => f.t);
             p.y = hy;
             p.vx = p.vy = 0;
           }
-        } else {
-          p.x = hx;
-          p.y = hy;
         }
 
         // Estela del acento sobre el anillo exterior
@@ -265,32 +401,37 @@ const nombres = fases.map((f) => f.t);
           const lado = Math.min(atras, TAU - atras);
           brillo = Math.max(Math.exp(-((lado / 0.07) ** 2)) * 0.8, atras < 1.1 ? (1 - atras / 1.1) ** 2 * ac.vel : 0);
         }
-        const tam = R * an.r * (p.mayor ? 1.55 : 1) * (1 + cerca * 0.7 + brillo * 0.35);
-        const mezcla = Math.min(1, brillo + cerca * 0.5);
-        const c = blanco.map((v, i) => Math.round(v + (chispa[i] - v) * mezcla));
-        const alfa = Math.min(1, an.alfa * (1 - avance * 0.55) + mezcla * 0.4);
+        const tam = R * an.r * (p.mayor ? MAYOR : 1) * (1 + cerca * 0.7 + brillo * 0.35) * crece;
+        const mez = Math.min(1, brillo + cerca * 0.5);
+        const c = blanco.map((v, i) => Math.round(v + (chispa[i] - v) * mez));
+        const alfa = Math.min(1, an.alfa * (1 - avance * 0.55) + mez * 0.4);
         ctx.fillStyle = `rgb(${c[0]} ${c[1]} ${c[2]} / ${alfa})`;
         ctx.beginPath();
         ctx.arc(p.x, p.y, tam, 0, TAU);
         ctx.fill();
       }
 
-      // El acento, con un halo que respira
-      const escala = fijo ? 1 : t < T_ACENTO - 0.3 ? 0 : rebote(Math.min(1, (t - T_ACENTO + 0.3) / 0.6));
-      if (escala > 0) {
+      // El acento: mientras es el punto del logotipo, donde vaya; luego, en su fase y con un halo que respira
+      if (acentoLogo) {
+        ctx.fillStyle = `rgb(${chispa.join(' ')})`;
+        ctx.beginPath();
+        ctx.arc(acentoLogo.x, acentoLogo.y, Math.max(0, acentoLogo.tam), 0, TAU);
+        ctx.fill();
+      } else {
         const a = ac.ang + giro0;
         const rad = R * (1 + avance * 0.1);
         const x = cx + Math.cos(a) * rad;
         const y = cy + Math.sin(a) * rad;
         const halo = R * (0.085 + 0.012 * Math.sin(t * 2.2));
-        ctx.strokeStyle = `rgb(${chispa.join(' ')} / ${0.35 * (1 - avance)})`;
+        const aparece = fijo ? 1 : limite((t - ABRE - ABRE_DURA) / 0.5);
+        ctx.strokeStyle = `rgb(${chispa.join(' ')} / ${0.35 * (1 - avance) * aparece})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(x, y, halo * escala, 0, TAU);
+        ctx.arc(x, y, halo * (0.6 + 0.4 * sale(aparece)), 0, TAU);
         ctx.stroke();
         ctx.fillStyle = `rgb(${chispa.join(' ')})`;
         ctx.beginPath();
-        ctx.arc(x, y, R * 0.05 * escala, 0, TAU);
+        ctx.arc(x, y, R * 0.05, 0, TAU);
         ctx.fill();
       }
 
@@ -307,11 +448,6 @@ const nombres = fases.map((f) => f.t);
       pintar(0, 0, true);
       caja.classList.add('listo');
       return;
-    }
-
-    for (const p of puntos) {
-      p.x = cx;
-      p.y = cy;
     }
 
     seccion.addEventListener('pointermove', (e) => {
@@ -337,17 +473,18 @@ const nombres = fases.map((f) => f.t);
     let t = 0;
     let previo = 0;
     let rafId = 0;
+    let empezado = false;
     const reloj = () => t;
     function cuadro(ahora: number) {
       const dt = Math.min(0.034, previo ? (ahora - previo) / 1000 : 0.016);
       previo = ahora;
       t += dt;
       pintar(t, dt, false);
-      if (t > T_ACENTO - 0.2) caja.classList.add('listo');
+      if (t > LISTO) caja.classList.add('listo');
       rafId = requestAnimationFrame(cuadro);
     }
     const arrancar = () => {
-      if (!rafId) {
+      if (empezado && !rafId) {
         previo = 0;
         rafId = requestAnimationFrame(cuadro);
       }
@@ -363,5 +500,25 @@ const nombres = fases.map((f) => f.t);
       else parar();
     }).observe(caja);
     document.addEventListener('visibilitychange', () => (document.hidden ? parar() : enVista && arrancar()));
+
+    // La entrada espera a la tipografía del logotipo (para medirlo bien) y a que la transición destape la página
+    const tipografia = Promise.race([
+      document.fonts.load('660 1em "Archivo Variable"').then(() => document.fonts.ready),
+      new Promise((r) => setTimeout(r, 1200)),
+    ]);
+    Promise.all([tipografia, revelada]).then(() => {
+      medir();
+      if (seccion.getBoundingClientRect().bottom < 0) {
+        // Abierta más abajo: todo en su sitio, sin logotipo
+        pintar(0, 0, true);
+        t = SALTO;
+        palabraFuera = true;
+        caja.classList.add('listo');
+      } else {
+        marca.classList.add('activa');
+      }
+      empezado = true;
+      if (enVista && !document.hidden) arrancar();
+    });
   });
 </script>

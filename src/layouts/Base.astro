@@ -33,12 +33,33 @@ const canonica = new URL(Astro.url.pathname, sitio.url).href;
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonica} />
     <script is:inline>
-      document.documentElement.classList.add('js');
-      // Red de seguridad: si las apariciones no arrancan, se enseña todo
-      setTimeout(function () {
-        if (!window.__apariciones) document.documentElement.classList.add('sin-apariciones');
-      }, 2500);
+      (function () {
+        var raiz = document.documentElement;
+        raiz.classList.add('js');
+        // Si se llega desde otra página con la transición de puntos, se arranca cubierto (sin destello)
+        try {
+          if (
+            sessionStorage.getItem('caysam-transicion') === '1' &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches
+          )
+            raiz.classList.add('entrando');
+        } catch (e) {}
+        // Red de seguridad: si los scripts no arrancan, se enseña todo
+        setTimeout(function () {
+          if (!window.__apariciones) raiz.classList.add('sin-apariciones');
+          if (!window.__transicion) raiz.classList.remove('entrando');
+        }, 2500);
+      })();
     </script>
+    <style is:inline>
+      html.entrando::after {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        background: #0e1726;
+      }
+    </style>
   </head>
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,6 +70,7 @@ const canonica = new URL(Astro.url.pathname, sitio.url).href;
     {!sinPie && <Pie />}
     <script>
       import '../scripts/movimiento';
+      import '../scripts/transicion';
       import '../scripts/apariciones';
     </script>
   </body>

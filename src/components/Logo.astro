@@ -12,7 +12,7 @@ const puntos = Array.from({ length: 12 }, (_, i) => {
 });
 ---
 
-<span class="logo">
+<span class="logo" style={`--hueco: ${(tam * 0.1).toFixed(1)}px`}>
   <svg class="logo__simbolo" width={tam} height={tam} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     {
       puntos.map((p) =>
@@ -31,7 +31,8 @@ const puntos = Array.from({ length: 12 }, (_, i) => {
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    /* Pegado: el símbolo ya deja su propio margen a la derecha, junto al punto de acento */
+    gap: var(--hueco);
   }
   .logo__texto {
     font-family: 'Archivo Variable', var(--fuente);

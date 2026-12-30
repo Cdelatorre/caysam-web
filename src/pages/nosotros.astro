@@ -5,11 +5,22 @@ import RetratoPuntos from '../components/RetratoPuntos.astro';
 import Llamada from '../components/Llamada.astro';
 import { equipo } from '../data/equipo';
 
-const union = [
-  { t: 'Procesos y datos', d: 'Saber dónde se pierden las horas y cómo medirlas.' },
-  { t: 'CAYSAM', d: 'Entender el trabajo y convertirlo en sistemas que se usan cada día.', centro: true },
-  { t: 'Software e IA', d: 'Construir plataformas, integraciones y aplicaciones que aguantan el uso real.' },
-];
+// Los dos oficios, como dos círculos de puntos (el dibujo del anillo de CAYSAM) que se juntan al bajar; donde se
+// solapan, en azul, está CAYSAM
+const oficios = {
+  izq: { t: 'Procesos y datos', d: 'Saber dónde se pierden las horas y cómo medirlas.' },
+  der: { t: 'Software e IA', d: 'Construir plataformas, integraciones y aplicaciones que aguantan el uso real.' },
+};
+const caysam = 'Entender el trabajo y convertirlo en sistemas que se usan cada día.';
+// Caja del dibujo de 1000 × 500; radio de los círculos y distancia de cada centro al medio, separados y juntos
+const VENN = { r: 230, separados: 275, juntos: 115, punto: 3.4 };
+const aro = (radio: number, n: number, mayores: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+    return { x: (Math.cos(a) * radio).toFixed(2), y: (Math.sin(a) * radio).toFixed(2), mayor: mayores > 0 && i % (n / mayores) === 0 };
+  });
+const exterior = aro(VENN.r, 84, 12);
+const interior = aro(VENN.r * 0.8, 60, 0);
 const compromisos = [
   { t: 'Hablas con quien programa.', d: 'Sin intermediarios. La persona que te escucha en el diagnóstico es la que escribe el código.' },
   { t: 'Propuestas por escrito, con horas.', d: 'Antes de empezar sabes qué se va a hacer, cuándo y cuántas horas de tu equipo liberará.' },
@@ -25,21 +36,47 @@ const compromisos = [
     titulo="Un equipo pequeño que entiende el trabajo antes de programarlo."
     entrada="CAYSAM une experiencia en procesos de negocio, en software a gran escala y en producto. Empezamos con los expedientes de ahorro energético junto a EPSA, y hoy aplicamos lo aprendido en cualquier empresa."
     miga={[{ href: '/nosotros/', texto: 'Nosotros' }]}
+    siguiente="negro"
   />
 
   <section class="seccion tema-negro">
     <div class="contenedor">
-      <h2 class="t-h2 union__titulo">Dos oficios que casi nunca trabajan juntos.</h2>
-      <ol class="union">
-        {
-          union.map((u) => (
-            <li class={`union__nodo ${u.centro ? 'union__nodo--centro' : ''}`}>
-              <h3 class="t-h2">{u.t}</h3>
-              <p>{u.d}</p>
-            </li>
-          ))
-        }
-      </ol>
+      <h2 class="t-h2 union__titulo" data-aparece="titulo">Dos oficios que casi nunca trabajan juntos.</h2>
+      <div class="venn" data-venn data-separados={VENN.separados} data-juntos={VENN.juntos}>
+        <div class="venn__caja">
+        <svg class="venn__dibujo" viewBox="-500 -250 1000 500" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="venn-recorte">
+              <circle data-venn-recorte cx={-VENN.juntos} cy="0" r={VENN.r}></circle>
+            </clipPath>
+          </defs>
+          <circle class="venn__lente" data-venn-lente cx={VENN.juntos} cy="0" r={VENN.r} clip-path="url(#venn-recorte)"
+          ></circle>
+          {
+            (['izq', 'der'] as const).map((lado) => (
+              <g data-venn-aro={lado} transform={`translate(${lado === 'izq' ? -VENN.juntos : VENN.juntos} 0)`}>
+                {exterior.map((p) => (
+                  <circle cx={p.x} cy={p.y} r={p.mayor ? VENN.punto * 1.55 : VENN.punto} />
+                ))}
+                {interior.map((p) => (
+                  <circle class="venn__fino" cx={p.x} cy={p.y} r={VENN.punto * 0.45} />
+                ))}
+              </g>
+            ))
+          }
+        </svg>
+        <p class="venn__marca" data-venn-marca>CAYSAM</p>
+        </div>
+        <div class="venn__oficio venn__oficio--izq" data-venn-oficio="izq">
+          <h3 class="t-h3">{oficios.izq.t}</h3>
+          <p>{oficios.izq.d}</p>
+        </div>
+        <div class="venn__oficio venn__oficio--der" data-venn-oficio="der">
+          <h3 class="t-h3">{oficios.der.t}</h3>
+          <p>{oficios.der.d}</p>
+        </div>
+      </div>
+      <p class="venn__pie t-entrada" data-venn-pie><strong>CAYSAM</strong>, en medio: {caysam.charAt(0).toLowerCase() + caysam.slice(1)}</p>
       <div class="historia">
         <p class="t-entrada">
           Quien conoce el proceso no suele saber programarlo, y quien programa no suele conocer el proceso. Por eso tantos
@@ -120,59 +157,99 @@ const compromisos = [
     }
   }
   .union__titulo {
-    margin-bottom: clamp(40px, 5vw, 80px);
+    margin-bottom: clamp(24px, 3vw, 48px);
     max-width: 12em;
   }
-  .union {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: clamp(36px, 4vw, 64px);
+  /* Los dos oficios: dos círculos de puntos que se juntan al bajar; el solape, en azul, es CAYSAM */
+  .venn {
     position: relative;
   }
-  .union::before {
-    content: '';
+  /* El dibujo y la palabra del solape, en su propia caja de 2 × 1 */
+  .venn__caja {
+    position: relative;
+    aspect-ratio: 2;
+    container-type: inline-size;
+  }
+  .venn__dibujo {
     position: absolute;
-    left: 8%;
-    right: 8%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .venn__dibujo circle {
+    fill: var(--blanco);
+  }
+  .venn__dibujo .venn__fino {
+    fill: rgb(255 255 255 / 0.35);
+  }
+  .venn__dibujo .venn__lente {
+    fill: var(--azul);
+  }
+  /* Cada oficio, centrado en la parte de su círculo que no se solapa (del 4,5 % al 27,5 % del ancho) */
+  .venn__oficio {
+    position: absolute;
     top: 50%;
-    border-top: 2px dotted rgb(255 255 255 / 0.4);
-  }
-  .union__nodo {
-    position: relative;
+    width: 21%;
     display: grid;
-    gap: 14px;
-    align-content: start;
-    padding: clamp(24px, 3vw, 44px);
-    border-radius: var(--radio-panel);
-    background: var(--negro-2);
-    min-height: 260px;
+    gap: 10px;
+    text-align: center;
+    transform: translate(-50%, -50%);
   }
-  .union__nodo p {
+  .venn__oficio--izq {
+    left: 27%;
+  }
+  .venn__oficio--der {
+    left: 73%;
+  }
+  .venn__oficio p {
     color: var(--niebla);
-    font-size: var(--t-entrada);
-    line-height: 1.4;
+    font-size: var(--t-peq);
+    line-height: 1.45;
   }
-  .union__nodo--centro {
-    background: var(--azul);
+  .venn__marca {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Archivo Variable', var(--fuente);
+    font-stretch: 125%;
+    font-weight: 660;
+    letter-spacing: -0.03em;
+    font-size: max(12px, 3cqi);
+    line-height: 1;
     color: var(--blanco);
   }
-  .union__nodo--centro p {
-    color: var(--azul-tinta);
+  .venn__pie {
+    max-width: 30em;
+    margin: clamp(28px, 3vw, 48px) auto 0;
+    text-align: center;
+    color: var(--niebla);
   }
+  .venn__pie strong {
+    color: var(--blanco);
+    font-weight: 560;
+  }
+  /* En móvil, el dibujo se amplía (los círculos juntos ocupan casi todo el ancho; separados se salen y se recortan)
+     y los oficios van debajo, en dos columnas */
   @media (max-width: 900px) {
-    .union {
-      grid-template-columns: 1fr;
+    .venn {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      overflow: hidden;
     }
-    .union::before {
-      left: 50%;
-      right: auto;
-      top: 4%;
-      bottom: 4%;
-      border-top: 0;
-      border-left: 2px dotted rgb(255 255 255 / 0.4);
+    .venn__caja {
+      grid-column: 1 / -1;
+      width: 130%;
+      margin-left: -15%;
     }
-    .union__nodo {
-      min-height: 0;
+    .venn__oficio {
+      position: static;
+      width: auto;
+      transform: none;
+      text-align: left;
+      margin-top: 28px;
     }
   }
 
@@ -224,3 +301,35 @@ const compromisos = [
     }
   }
 </style>
+
+<script>
+  import { gsap, reducido } from '../scripts/movimiento';
+
+  // Al bajar, los dos círculos se acercan hasta solaparse: el solape (azul) crece solo, porque es el círculo derecho
+  // recortado por el izquierdo. Los oficios aparecen al principio y CAYSAM cuando el solape ya se ve.
+  // Sin movimiento se queda como está en el HTML: juntos.
+  const venn = document.querySelector<HTMLElement>('[data-venn]');
+  if (venn && !reducido) {
+    const separados = Number(venn.dataset.separados);
+    const juntos = Number(venn.dataset.juntos);
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: venn, start: 'top 85%', end: 'center 45%', scrub: 0.6, refreshPriority: -1 },
+    });
+    tl.fromTo('[data-venn-aro="izq"]', { x: -separados }, { x: -juntos, duration: 1 }, 0)
+      .fromTo('[data-venn-aro="der"]', { x: separados }, { x: juntos, duration: 1 }, 0)
+      .fromTo('[data-venn-recorte]', { attr: { cx: -separados } }, { attr: { cx: -juntos }, duration: 1 }, 0)
+      .fromTo('[data-venn-lente]', { attr: { cx: separados } }, { attr: { cx: juntos }, duration: 1 }, 0)
+      // Se animan los textos, no la caja: la caja va centrada con transform desde el CSS
+      .fromTo('[data-venn-oficio="izq"] > *', { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.45, stagger: 0.06 }, 0.05)
+      .fromTo('[data-venn-oficio="der"] > *', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.45, stagger: 0.06 }, 0.05)
+      .fromTo(
+        '[data-venn-marca]',
+        { autoAlpha: 0, scale: 0.7, xPercent: -50, yPercent: -50 },
+        { autoAlpha: 1, scale: 1, xPercent: -50, yPercent: -50, duration: 0.15, ease: 'back.out(2)' },
+        // Cuando el solape ya es más ancho que la palabra (a 0,85 mide un 18 % del ancho; la palabra, un 14 %)
+        0.85,
+      )
+      .fromTo('[data-venn-pie]', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.15 }, 0.85);
+  }
+</script>
