@@ -46,7 +46,7 @@ function vistaPrevia() {
 }
 
 export default defineConfig({
-  site: 'https://caysam.es', // PROVISIONAL
+  site: 'https://caysam.es',
   base: BASE,
   trailingSlash: 'always',
   build: { format: 'directory' },

@@ -9,7 +9,7 @@ Todo lo que hay en esta lista se inventó para maquetar la web y **hay que confi
 | Titular legal (razón social, NIF, domicilio, registro) | `src/pages/legal/*` (marcado como `[PENDIENTE]`) | Decidir a nombre de quién va la web |
 | Textos legales | Aviso legal, privacidad y cookies | Revisión de un abogado; plazos de conservación y lista de encargados |
 | Nombre de EPSA | Caso CAE (`src/data/casos.ts`), Nosotros, biografía de Javier | Permiso escrito de EPSA |
-| Dominio `caysam.es` y correo `hola@caysam.es` | `src/data/sitio.ts`, `astro.config.mjs` | Registrar el dominio y crear el buzón |
+| Correo `hola@caysam.es` | `src/data/sitio.ts` | Crear el buzón (el dominio ya está registrado; ver «Dominio» en el README) |
 | **Partners de la portada** | `src/data/socios.ts` y la sección «Con quién trabajamos» de `index.astro` | Solo EPSA es real. Velaris Flotas, Ostra Logística, Quiren Asesores, Halden Clínicas, Teselia, Nubaria y Marbo Industrial son **nombres inventados** para maquetar: hay que quitarlos o cambiarlos por partners reales, con su permiso, antes de publicar. Mientras tanto la sección está **oculta** (`mostrarSocios = false` en `index.astro`) |
 | Formulario de contacto y envío del diagnóstico | `contacto.astro`, `diagnostico.astro` | Hoy abren el programa de correo del visitante (`mailto:`). Para envío directo hace falta un servicio de formularios o un endpoint |
 

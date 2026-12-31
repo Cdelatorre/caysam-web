@@ -61,3 +61,14 @@ Después se sube el contenido de `dist/` a la rama `gh-pages`. El archivo `.noje
 ## Publicar
 
 Es una web estática y funciona igual en cualquier alojamiento estático. Para Render está `render.yaml`: sitio estático desde `main`, comando `npm ci && npm run build`, carpeta `dist` y caché larga para `/_astro/`. Se crea una vez en el panel de Render (*New → Blueprint*, con este repositorio) y después se publica solo con cada push a `main`. Lleva `NOINDEX=true` mientras el contenido sea provisional; al publicar la web de verdad hay que quitar esa variable.
+
+### Dominio
+
+`caysam.es` está contratado en Hostinger (con sus servidores DNS) y apunta a Render. En Render, el servicio tiene `caysam.es` y `www.caysam.es` como dominios propios (*Settings → Custom Domains*), y el certificado HTTPS lo emite y renueva Render. En Hostinger (*DNS / Nameservers → Registros DNS*):
+
+| Tipo | Nombre | Valor para Render | Valor por defecto de Hostinger (página de aparcamiento) |
+|---|---|---|---|
+| A | `@` | `216.24.57.1` | `2.57.91.91` (TTL 60) |
+| CNAME | `www` | `caysam-web.onrender.com` | `caysam.es` (TTL 300) |
+
+Sin registros AAAA, que Render no usa. El resto de registros se dejan como vienen: dicen que el dominio no envía ni recibe correo (`MX 0 .`, `TXT @ "v=spf1 -all"`, `TXT _dmarc "v=DMARC1; p=reject"`), así que `hola@caysam.es` no funcionará hasta configurar el correo, y entonces habrá que cambiar esos tres. Para dejar de usar Render basta con volver a los valores por defecto de la tabla.

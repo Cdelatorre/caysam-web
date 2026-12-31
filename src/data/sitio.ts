@@ -1,8 +1,8 @@
 // Datos de contacto y navegación. Todo lo marcado PROVISIONAL está inventado: ver CONTENIDO-PROVISIONAL.md.
 export const sitio = {
   nombre: 'CAYSAM',
-  url: 'https://caysam.es', // PROVISIONAL: dominio sin registrar
-  correo: 'hola@caysam.es', // PROVISIONAL
+  url: 'https://caysam.es',
+  correo: 'hola@caysam.es', // PROVISIONAL: el buzón aún no existe
   ciudad: 'Madrid', // PROVISIONAL
   respuesta: 'Respondemos en un día laborable.', // PROVISIONAL
 };
