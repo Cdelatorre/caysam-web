@@ -1,0 +1,20 @@
+# Render: la web como sitio estático, desde la rama del rediseño. Se crea una vez desde el panel de Render
+# (New → Blueprint, con este repositorio) y después se publica sola con cada push a esa rama.
+services:
+  - type: web
+    runtime: static
+    name: caysam-web
+    branch: rediseno-azul
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    envVars:
+      # El contenido aún es provisional (ver CONTENIDO-PROVISIONAL.md): se pide a los buscadores que no lo indexen.
+      # Al publicar la web de verdad, quitar esta variable.
+      - key: NOINDEX
+        value: 'true'
+    headers:
+      # Los recursos de Astro llevan un hash en el nombre: pueden guardarse en caché para siempre
+      - path: /_astro/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

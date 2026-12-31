@@ -60,4 +60,4 @@ Después se sube el contenido de `dist/` a la rama `gh-pages`. El archivo `.noje
 
 ## Publicar
 
-Es una web estática. En Render: *Static Site*, comando `npm ci && npm run build` y carpeta `dist`. Funciona igual en cualquier alojamiento estático.
+Es una web estática y funciona igual en cualquier alojamiento estático. Para Render está `render.yaml`: sitio estático desde la rama `rediseno-azul`, comando `npm ci && npm run build`, carpeta `dist` y caché larga para `/_astro/`. Se crea una vez en el panel de Render (*New → Blueprint*, con este repositorio) y después se publica solo con cada push a esa rama. Lleva `NOINDEX=true` mientras el contenido sea provisional; al publicar la web de verdad hay que quitar esa variable.
