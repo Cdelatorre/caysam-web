@@ -69,4 +69,4 @@ En la portada, la entrada, la misión y los partners van dentro de un tramo (`[d
 | `Llamada` | Bloque blanco de cierre con una curva azul al fondo y una sola acción |
 | `RetratoPuntos` | Hueco para las fotos del equipo |
 
-Del diseño anterior quedan sin usar `HeroFlujo`, `Semana40`, `SelectorArea` y `FraseRevelada`; siguen en el repositorio por si se recuperan.
+El diseño anterior está en la etiqueta `diseno-anterior`. De él quedan sin usar `HeroFlujo`, `Semana40`, `SelectorArea` y `FraseRevelada`; siguen en el repositorio por si se recuperan.

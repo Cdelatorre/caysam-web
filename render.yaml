@@ -1,10 +1,10 @@
-# Render: la web como sitio estático, desde la rama del rediseño. Se crea una vez desde el panel de Render
-# (New → Blueprint, con este repositorio) y después se publica sola con cada push a esa rama.
+# Render: la web como sitio estático, desde main. Se crea una vez desde el panel de Render
+# (New → Blueprint, con este repositorio) y después se publica sola con cada push a main.
 services:
   - type: web
     runtime: static
     name: caysam-web
-    branch: rediseno-azul
+    branch: main
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
