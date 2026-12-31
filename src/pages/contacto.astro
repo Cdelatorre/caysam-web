@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import CabezaPagina from '../components/CabezaPagina.astro';
 import { sitio } from '../data/sitio';
 
 const despues = [
@@ -14,17 +13,10 @@ const despues = [
   titulo="Contacto"
   descripcion="Cuéntanos qué se hace a mano en tu empresa. Te respondemos en un día laborable."
 >
-  <CabezaPagina titulo="Cuéntanos qué se hace a mano." miga={[{ href: '/contacto/', texto: 'Contacto' }]} siguiente="gris">
-    <p class="t-entrada">
-      Un informe que lleva días, documentos que se teclean, datos que se copian entre programas: cualquier cosa nos
-      sirve para empezar. Si prefieres llegar con cifras, <a class="enlace" href="/diagnostico/">calcula antes tus horas</a>.
-    </p>
-  </CabezaPagina>
-
   <section class="contacto tema-gris">
     <div class="contenedor contacto__rejilla">
       <div class="contacto__texto">
-        <h2 class="t-h2" data-aparece="titulo">Escríbenos.</h2>
+        <h1 class="t-h2" data-aparece="titulo">Escríbenos.</h1>
         <p class="t-texto t-2" data-aparece>Con el formulario o directamente al correo, como te resulte más cómodo.</p>
         <dl class="contacto__datos" data-aparece="grupo">
           <div>
@@ -156,8 +148,9 @@ const despues = [
 </script>
 
 <style>
+  /* La página empieza directamente en el formulario: el margen de arriba salva la cabecera fija */
   .contacto {
-    padding-top: clamp(40px, 5vw, 80px);
+    padding-top: calc(var(--cabecera) + clamp(48px, 9vh, 120px));
     padding-bottom: var(--sep);
   }
   .contacto__rejilla {

@@ -11,7 +11,6 @@ export const navegacion = [
   { href: '/servicios/', texto: 'Servicios' },
   { href: '/metodo/', texto: 'Método 360' },
   { href: '/sectores/', texto: 'Sectores' },
-  { href: '/casos/', texto: 'Casos' },
   { href: '/nosotros/', texto: 'Nosotros' },
   { href: '/diagnostico/', texto: 'Diagnóstico' },
 ];
@@ -33,7 +32,6 @@ export const piePagina = [
     enlaces: [
       { href: '/metodo/', texto: 'Método 360' },
       { href: '/sectores/', texto: 'Sectores' },
-      { href: '/casos/', texto: 'Casos' },
     ],
   },
   {

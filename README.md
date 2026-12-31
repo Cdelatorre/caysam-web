@@ -13,11 +13,10 @@ Web de CAYSAM, una empresa que revisa cómo trabajan otras empresas y construye 
 | `/servicios/<servicio>/` | Seis páginas, una por servicio: ejemplo, señales, qué construimos, cómo lo hacemos, con qué se conecta, qué medimos, un caso y preguntas. Salen de `src/data/servicios.ts` |
 | `/metodo/` | El 360 al bajar, qué pasa en cada fase, tres formas de trabajar y lo que no hacemos |
 | `/sectores/` | Doce sectores desplegables con lo que solemos ver y lo que construimos |
-| `/casos/` | Los tres casos y qué significa cada etiqueta |
-| `/casos/<caso>/` | Tres páginas. La de CAE incluye los 180 días y los 92 camiones. Salen de `src/data/casos.ts` |
+| `/casos/<caso>/` | Tres páginas, a las que se llega desde los casos de la portada (no hay página que los liste). La de CAE incluye los 180 días y los 92 camiones. Salen de `src/data/casos.ts` |
 | `/nosotros/` | Qué une al equipo, quiénes somos y los compromisos |
 | `/diagnostico/` | Calculadora de horas, situaciones que suenan con servicios sugeridos y envío del resultado por correo |
-| `/contacto/` | Formulario (abre el correo) y qué pasa después |
+| `/contacto/` | Empieza directamente en el formulario (abre el correo), sin cabecera de página, y sigue con qué pasa después |
 | `/legal/…` | Aviso legal, privacidad y cookies (borradores) |
 
 ## Arrancar
