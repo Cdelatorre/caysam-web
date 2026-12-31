@@ -9,6 +9,10 @@ import { socios } from '../data/socios';
 import { fases } from '../data/metodo';
 import { casos } from '../data/casos';
 
+// La sección de partners queda oculta hasta tener partners reales y su permiso (ver CONTENIDO-PROVISIONAL.md).
+// Para volver a enseñarla basta con ponerla a true: el fondo vuelve a pasar a azul y la franja sale de ahí.
+const mostrarSocios = false;
+
 // Trama de puntos de cada tarjeta de caso: tamaño y color con una semilla fija por caso
 const trama = (semilla: number) => {
   let s = semilla * 7919 + 17;
@@ -26,7 +30,7 @@ const trama = (semilla: number) => {
   titulo="CAYSAM"
   descripcion="CAYSAM revisa cómo trabaja tu empresa y construye lo que falta: automatización, inteligencia artificial, software a medida e integraciones para cualquier área."
 >
-  <!-- Portada, misión y partners comparten fondo: pasa de azul a noche y vuelve a azul al bajar -->
+  <!-- Portada, misión y partners comparten fondo: pasa de azul a noche y, si hay partners, vuelve a azul al bajar -->
   <div class="tramo" data-tramo>
     <section class="portada tema-azul" data-entrada data-retraso-cabecera="2.5">
       <!-- Marco blanco de la carga: se estrecha al empezar a bajar hasta desaparecer -->
@@ -73,41 +77,45 @@ const trama = (semilla: number) => {
       </div>
     </section>
 
-    <section class="socios tema-azul" aria-labelledby="socios-titulo">
-      <div class="contenedor">
-        <div class="socios__cabeza">
-          <p class="t-dato" data-aparece>Partners</p>
-          <h2 class="t-h2" id="socios-titulo" data-aparece="titulo" data-retraso="0.1">Con quién trabajamos</h2>
-          <p class="t-texto" data-aparece data-retraso="0.3">
-            Empresas con las que construimos y que ya trabajan con lo que hacemos.
-          </p>
-        </div>
-        <ul class="socios__mosaico" data-aparece="grupo">
-          {
-            socios.map((s) => {
-              const Etiqueta = s.enlace ? 'a' : 'div';
-              return (
-                <li>
-                  <Etiqueta class="socio" href={s.enlace}>
-                    <span class:list={['socio__marca', `socio__marca--${s.estilo}`]}>
-                      <span class="socio__nombre">{s.nombre}</span>
-                      {s.apellido && <span class="socio__apellido">{s.apellido}</span>}
-                    </span>
-                    <span class="socio__pie">
-                      <span class="t-dato">{s.sector}</span>
-                      {s.enlace && <span class="t-dato socio__caso">Ver el caso</span>}
-                    </span>
-                  </Etiqueta>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </div>
-    </section>
+    {
+      mostrarSocios && (
+        <section class="socios tema-azul" aria-labelledby="socios-titulo">
+          <div class="contenedor">
+            <div class="socios__cabeza">
+              <p class="t-dato" data-aparece>Partners</p>
+              <h2 class="t-h2" id="socios-titulo" data-aparece="titulo" data-retraso="0.1">Con quién trabajamos</h2>
+              <p class="t-texto" data-aparece data-retraso="0.3">
+                Empresas con las que construimos y que ya trabajan con lo que hacemos.
+              </p>
+            </div>
+            <ul class="socios__mosaico" data-aparece="grupo">
+              {
+                socios.map((s) => {
+                  const Etiqueta = s.enlace ? 'a' : 'div';
+                  return (
+                    <li>
+                      <Etiqueta class="socio" href={s.enlace}>
+                        <span class:list={['socio__marca', `socio__marca--${s.estilo}`]}>
+                          <span class="socio__nombre">{s.nombre}</span>
+                          {s.apellido && <span class="socio__apellido">{s.apellido}</span>}
+                        </span>
+                        <span class="socio__pie">
+                          <span class="t-dato">{s.sector}</span>
+                          {s.enlace && <span class="t-dato socio__caso">Ver el caso</span>}
+                        </span>
+                      </Etiqueta>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+        </section>
+      )
+    }
   </div>
 
-  <TransicionPuntos desde="azul" hasta="negro" semilla={3} />
+  <TransicionPuntos desde={mostrarSocios ? 'azul' : 'noche'} hasta="negro" semilla={3} />
 
   <CarruselServicios />
 
@@ -190,7 +198,7 @@ const trama = (semilla: number) => {
   import { gsap, ScrollTrigger, reducido } from '../scripts/movimiento';
   import { curva, type Punto } from '../scripts/trazos';
 
-  // Fondo del tramo: azul en la portada, noche en la misión y otra vez azul en los partners
+  // Fondo del tramo: azul en la portada, noche en la misión y otra vez azul en los partners, si se enseñan
   const tramo = document.querySelector<HTMLElement>('[data-tramo]');
   if (tramo && !reducido) {
     const css = getComputedStyle(document.documentElement);
@@ -206,16 +214,19 @@ const trama = (semilla: number) => {
         scrollTrigger: { trigger: tramo.querySelector('.mision'), start: 'top 85%', end: 'top 20%', scrub: true },
       },
     );
-    gsap.fromTo(
-      tramo,
-      { backgroundColor: noche },
-      {
-        backgroundColor: azul,
-        ease: 'none',
-        immediateRender: false,
-        scrollTrigger: { trigger: tramo.querySelector('.socios'), start: 'top 90%', end: 'top 35%', scrub: true },
-      },
-    );
+    const socios = tramo.querySelector('.socios');
+    if (socios) {
+      gsap.fromTo(
+        tramo,
+        { backgroundColor: noche },
+        {
+          backgroundColor: azul,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: { trigger: socios, start: 'top 90%', end: 'top 35%', scrub: true },
+        },
+      );
+    }
   }
 
   // Marco blanco de la portada: está al cargar y se estrecha con los primeros 260 px de scroll

@@ -18,7 +18,7 @@ Referencia de partida: cantor8.io (azul cobalto saturado de fondo, titulares gra
 
 Cada sección declara su tema (`tema-azul`, `tema-noche`, `tema-negro`, `tema-blanco`, `tema-gris`) y los componentes leen sus variables (`--texto`, `--texto-2`, `--linea`, `--panel`, `--foco`, `--chispa`, `--accion-*`). `--chispa` es el acento: cian sobre oscuro y azul sobre claro. La cabecera cambia de colores según el tema de la sección que tiene debajo.
 
-En la portada, la entrada, la misión y los partners van dentro de un tramo (`[data-tramo]`) cuyo fondo se anima con el scroll. Las secciones de dentro solo se vuelven transparentes cuando la animación está activa: sin JavaScript o con «reducir movimiento», cada una enseña su propio fondo.
+En la portada, la entrada, la misión y los partners van dentro de un tramo (`[data-tramo]`) cuyo fondo se anima con el scroll. Mientras los partners estén ocultos (`mostrarSocios = false`), el tramo acaba en noche y la franja de puntos sale de ese color. Las secciones de dentro solo se vuelven transparentes cuando la animación está activa: sin JavaScript o con «reducir movimiento», cada una enseña su propio fondo.
 
 ## Tipografía
 

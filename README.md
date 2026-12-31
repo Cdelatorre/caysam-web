@@ -8,7 +8,7 @@ Web de CAYSAM, una empresa que revisa cómo trabajan otras empresas y construye 
 
 | Ruta | Contenido |
 |---|---|
-| `/` | Portada con el anillo del 360, qué hacemos (con el fondo que pasa a noche), los partners, los seis servicios en carrusel, el método sobre una curva, los casos y la llamada |
+| `/` | Portada con el anillo del 360, qué hacemos (con el fondo que pasa a noche), los partners (ocultos por ahora: `mostrarSocios` en `index.astro`), los seis servicios en carrusel, el método sobre una curva, los casos y la llamada |
 | `/servicios/` | Los seis servicios con su «hoy / con CAYSAM», la tabla de áreas y servicios, los principios y preguntas |
 | `/servicios/<servicio>/` | Seis páginas, una por servicio: ejemplo, señales, qué construimos, cómo lo hacemos, con qué se conecta, qué medimos, un caso y preguntas. Salen de `src/data/servicios.ts` |
 | `/metodo/` | El 360 al bajar, qué pasa en cada fase, tres formas de trabajar y lo que no hacemos |
